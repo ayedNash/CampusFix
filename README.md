@@ -1,17 +1,68 @@
-# campus_fix
+# CampusFix
 
-A new Flutter project.
+**Report. Review. Route.**
 
-## Getting Started
+CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campus Fault Report Triage). A campus user enters a location and describes a facility fault. The planned AI service classifies and prioritizes the fault, summarizes the submitted report, routes it to the appropriate maintenance unit, and flags cases that need human review. CampusFix is scoped to facility fault triage and excludes general-purpose chat.
 
-This project is a starting point for a Flutter application.
+## Technology and planned architecture
 
-A few resources to get you started if this is your first Flutter project:
+- **Mobile app** uses Flutter and null-safe Dart. The planned interface uses Material 3 with primary colour `#0F766E`.
+- **Private AI service** uses Open WebUI and Ollama in Docker containers. The Android app reaches Open WebUI over a private network and sends an authenticated `POST /api/chat/completions` request. The service URL and Bearer token will be configurable at runtime.
+- **Response handling** extracts `choices[0].message.content`, decodes it as JSON, and validates `category`, `priority`, `assigned_unit`, `summary`, and `needs_review` before display. The summary must reflect the submitted report. Unknown categories or priorities require human review, and an unknown category has no assigned unit. The maintenance routing table is provisional pending group confirmation.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Development environment
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Item | Project baseline |
+| --- | --- |
+| Host and workspace | Windows, `C:\Projects\CampusFix` |
+| Editor and version control | Visual Studio Code with Flutter and Dart extensions, Git |
+| Flutter SDK | `C:\src\flutter`, Flutter 3.50.3 stable |
+| Dart SDK | Dart 3.14.3, bundled with Flutter |
+| Android SDK | `C:\src\Android\Sdk` |
+| Test device | Pixel 7 emulator, Android 16 (API 36) |
+| Flutter package | `campus_fix` |
+| Android application ID | `com.campusfix.campus_fix` |
+
+## Install and run
+
+1. Install the project baseline Flutter SDK, Android Studio with the Android SDK and emulator, and Git. Add the Flutter SDK `bin` directory to `PATH`. Set `ANDROID_HOME` to your local Android SDK path. If `flutter doctor -v` reports pending Android SDK licences, run `flutter doctor --android-licenses` and review them.
+2. Open the project root in VS Code. In PowerShell, verify the toolchain and resolve the project's dependencies.
+
+   ```powershell
+   flutter doctor -v
+   flutter pub get
+   ```
+
+3. Start the Pixel 7 Android 16 (API 36) virtual device in Android Studio Device Manager. Use the Android device ID reported by Flutter, such as `emulator-5554`, in the run command.
+
+   ```powershell
+   flutter devices
+   flutter run -d emulator-5554
+   ```
+
+4. Run the baseline static analysis and counter widget test.
+
+   ```powershell
+   flutter analyze
+   flutter test
+   ```
+
+## Development phases
+
+| Phase | Scope |
+| --- | --- |
+| 1 | Project foundation and environment verification |
+| 2 | UI/UX, Material 3 branding, navigation, and application screens |
+| 3 | Mock service, application logic, structured data models, and validation |
+| 4 | Live AI service integration, authentication, and private connectivity |
+| 5 | Testing, documentation, demonstration, and final submission |
+
+## Security guidelines
+
+- Keep real API tokens out of source, build-time configuration, logs, screenshots, and commits. For live integration, supply the service URL and token at runtime and keep credentials local.
+- Keep local environment and secret files out of Git. Use placeholder values in any shared configuration examples.
+- Use the private network and Bearer authentication for live API requests. Validate every service response before displaying it.
+
+## Current status
+
+Phase 1 is the current authorized phase. The repository contains the Flutter counter application and its widget smoke test. The baseline app was previously built, installed, and tested on the Android emulator. CampusFix screens, triage logic, and AI connectivity are scheduled for later phases. Each subsequent phase requires explicit approval. [Project instructions](AGENTS.md)
