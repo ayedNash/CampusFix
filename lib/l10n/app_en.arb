@@ -1,6 +1,8 @@
 {
   "@@locale": "en",
   "appName": "CampusFix",
+  "logoLabel": "CampusFix logo",
+  "initializing": "Initializing CampusFix...",
   "tagline": "Report. Review. Route.",
   "welcome": "Welcome to CampusFix",
   "home": "Home",

@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. The current implementation is Phase 2, Checkpoint 2.3.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. The current implementation is Phase 2, Checkpoint 2.4.
 
 | Phase | Scope |
 | --- | --- |
@@ -72,3 +72,9 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 - Use `AppLocalizations` for user-facing copy. Update both ARB files, run `flutter gen-l10n`, and include the generated files with translation changes. Keep API fields, enum values and routing identifiers in English.
 - Use `SettingsController` for in-memory appearance and language. Preference persistence is scheduled for Checkpoint 2.9. Preserve entered text when settings change.
 - The temporary foundation preview demonstrates components and local form validation. Final screens and Home, Report and Settings navigation require later authorization. See [architecture](docs/architecture.md) and [UI design](docs/ui_design.md).
+
+## Branding and startup
+
+- Use the CampusFix mark from `assets/branding` and the shared `CampusFixLogo` widget. The mark combines a white campus building with a wrench on teal. Preserve the separate adaptive icon layers and safe area when editing them.
+- Edit the SVG masters and rerun `assets/branding/export_branding.ps1` to refresh the Flutter PNG, legacy launcher PNGs and Android vectors. See [UI design](docs/ui_design.md) for the export command and resource locations.
+- Use the native Android splash for cold startup. Display the Flutter startup screen only while real initialization is pending. Keep the foundation preview as the current destination and retain the localized English and Bahasa Melayu taglines.

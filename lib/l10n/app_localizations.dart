@@ -101,6 +101,18 @@ abstract class AppLocalizations {
   /// **'CampusFix'**
   String get appName;
 
+  /// No description provided for @logoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CampusFix logo'**
+  String get logoLabel;
+
+  /// No description provided for @initializing.
+  ///
+  /// In en, this message translates to:
+  /// **'Initializing CampusFix...'**
+  String get initializing;
+
   /// No description provided for @tagline.
   ///
   /// In en, this message translates to:

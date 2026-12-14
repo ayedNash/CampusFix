@@ -1,6 +1,8 @@
 {
   "@@locale": "ms",
   "appName": "CampusFix",
+  "logoLabel": "Logo CampusFix",
+  "initializing": "Memulakan CampusFix...",
   "tagline": "Lapor. Semak. Salur.",
   "welcome": "Selamat datang ke CampusFix",
   "home": "Utama",

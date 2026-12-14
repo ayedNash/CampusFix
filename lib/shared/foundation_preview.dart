@@ -6,6 +6,7 @@ import '../features/settings/settings_controller.dart';
 import '../l10n/app_localizations.dart';
 import 'widgets/app_card.dart';
 import 'widgets/app_text_field.dart';
+import 'widgets/campusfix_logo.dart';
 import 'widgets/primary_button.dart';
 
 class FoundationPreview extends StatefulWidget {
@@ -80,10 +81,7 @@ class _FoundationPreviewState extends State<FoundationPreview> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         spacing: AppSpacing.small,
                         children: [
-                          Icon(
-                            Icons.handyman_outlined,
-                            color: scheme.onPrimaryContainer,
-                          ),
+                          const CampusFixLogo(size: 48),
                           Text(
                             strings.welcome,
                             style: theme.textTheme.displaySmall?.copyWith(

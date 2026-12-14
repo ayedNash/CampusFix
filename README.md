@@ -66,6 +66,8 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
 ## Current status
 
-Phase 2, Checkpoint 2.3 provides a temporary foundation preview. It opens in English and follows system appearance by default. Select English or Bahasa Melayu and System, Light, or Dark to see the app update during the session. Enter sample location and fault text and choose **Validate Sample** to exercise local form validation. Preferences reset when the app restarts. Final screens, navigation, triage and service integration are planned for later checkpoints and phases.
+Phase 2, Checkpoint 2.4 adds the CampusFix building-and-wrench logo, Android launcher icons and native splash. The app opens directly to the temporary foundation preview. A branded Flutter startup screen is available when initialization is pending. The app defaults to English and System appearance, and session preferences reset at restart.
+
+The localized tagline is **Report. Review. Route.** in English and **Lapor. Semak. Salur.** in Bahasa Melayu. The SVG masters and PNG exports are under `assets/branding`. Re-export them with `powershell.exe -NoProfile -STA -File assets/branding/export_branding.ps1`. The Android launcher and splash resource locations are documented in the [UI design](docs/ui_design.md).
 
 Edit matching translation keys in `lib/l10n/app_en.arb` and `lib/l10n/app_ms.arb`, then run `flutter gen-l10n` and include the generated Dart files with the change. [Project instructions](AGENTS.md) · [Architecture](docs/architecture.md) · [UI design](docs/ui_design.md)

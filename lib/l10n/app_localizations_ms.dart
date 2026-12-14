@@ -13,6 +13,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get appName => 'CampusFix';
 
   @override
+  String get logoLabel => 'Logo CampusFix';
+
+  @override
+  String get initializing => 'Memulakan CampusFix...';
+
+  @override
   String get tagline => 'Lapor. Semak. Salur.';
 
   @override
