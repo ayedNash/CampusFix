@@ -6,7 +6,7 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
 ## Technology and planned architecture
 
-- **Mobile app** uses Flutter and null-safe Dart. The planned interface uses Material 3 with primary colour `#0F766E`.
+- **Mobile app** uses Flutter, null-safe Dart, and Material 3 with primary colour `#0F766E`.
 - **Private AI service** uses Open WebUI and Ollama in Docker containers. The Android app reaches Open WebUI over a private network and sends an authenticated `POST /api/chat/completions` request. The service URL and Bearer token will be configurable at runtime.
 - **Response handling** extracts `choices[0].message.content`, decodes it as JSON, and validates `category`, `priority`, `assigned_unit`, `summary`, and `needs_review` before display. The summary must reflect the submitted report. Unknown categories or priorities require human review, and an unknown category has no assigned unit. The maintenance routing table is provisional pending group confirmation.
 
@@ -31,6 +31,7 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
    ```powershell
    flutter doctor -v
    flutter pub get
+   flutter gen-l10n
    ```
 
 3. Start the Pixel 7 Android 16 (API 36) virtual device in Android Studio Device Manager. Use the Android device ID reported by Flutter, such as `emulator-5554`, in the run command.
@@ -40,7 +41,7 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
    flutter run -d emulator-5554
    ```
 
-4. Run the baseline static analysis and counter widget test.
+4. Run static analysis and the foundation tests.
 
    ```powershell
    flutter analyze
@@ -65,4 +66,6 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
 ## Current status
 
-Phase 1 is the current authorized phase. The repository contains the Flutter counter application and its widget smoke test. The baseline app was previously built, installed, and tested on the Android emulator. CampusFix screens, triage logic, and AI connectivity are scheduled for later phases. Each subsequent phase requires explicit approval. [Project instructions](AGENTS.md)
+Phase 2, Checkpoint 2.3 provides a temporary foundation preview. It opens in English and follows system appearance by default. Select English or Bahasa Melayu and System, Light, or Dark to see the app update during the session. Enter sample location and fault text and choose **Validate Sample** to exercise local form validation. Preferences reset when the app restarts. Final screens, navigation, triage and service integration are planned for later checkpoints and phases.
+
+Edit matching translation keys in `lib/l10n/app_en.arb` and `lib/l10n/app_ms.arb`, then run `flutter gen-l10n` and include the generated Dart files with the change. [Project instructions](AGENTS.md) · [Architecture](docs/architecture.md) · [UI design](docs/ui_design.md)

@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase explicitly authorized by the user. At the initial baseline, only Phase 1 is authorized. Stop after completing the authorized phase and wait for explicit approval before advancing.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. The current implementation is Phase 2, Checkpoint 2.3.
 
 | Phase | Scope |
 | --- | --- |
@@ -65,3 +65,10 @@ Implement only the phase explicitly authorized by the user. At the initial basel
 During Phase 1, preserve the Flutter counter app and its default widget test. Limit work to inspecting the project and Git baseline, verifying Flutter, Dart, the Android toolchain and testing devices, updating the project documentation, and reviewing ignore rules for local settings and credentials. Do not build CampusFix screens, data models, or service classes, implement mock or live services, or set up Docker, Open WebUI, Ollama, or Tailscale. Preserve the baseline dependencies and Android build configuration.
 
 Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the final Git diff. Report completed work, files created and modified, commands and results, warnings or blockers, Git working tree status, remaining tasks, and whether Phase 1 is ready for approval.
+
+## Phase 2 foundation
+
+- Use the global Material 3 light and dark themes in `lib/core/theme`. Default to System appearance and English. Support English and Bahasa Melayu, including the localized tagline “Lapor. Semak. Salur.”
+- Use `AppLocalizations` for user-facing copy. Update both ARB files, run `flutter gen-l10n`, and include the generated files with translation changes. Keep API fields, enum values and routing identifiers in English.
+- Use `SettingsController` for in-memory appearance and language. Preference persistence is scheduled for Checkpoint 2.9. Preserve entered text when settings change.
+- The temporary foundation preview demonstrates components and local form validation. Final screens and Home, Report and Settings navigation require later authorization. See [architecture](docs/architecture.md) and [UI design](docs/ui_design.md).
