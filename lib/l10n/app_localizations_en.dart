@@ -113,6 +113,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faultDescription => 'Fault Description';
 
   @override
+  String get newFaultReport => 'NEW FAULT REPORT';
+
+  @override
+  String get reportHeading => 'Tell us what happened.';
+
+  @override
+  String get reportInstructions =>
+      'Provide clear details to help identify the maintenance issue.';
+
+  @override
+  String get reportLocationHint => 'e.g. Block A, Room 204';
+
+  @override
+  String get reportLocationHelper => 'Include the building, floor or room.';
+
+  @override
+  String get reportLocationRequired => 'Please enter the campus location.';
+
+  @override
+  String get reportDescriptionHint => 'Describe the maintenance issue...';
+
+  @override
+  String get reportDescriptionHelper => 'Provide specific details.';
+
+  @override
+  String get reportDescriptionRequired => 'Please describe the fault.';
+
+  @override
+  String reportCharacterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count characters',
+      one: '$count character',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportingTips => 'Reporting Tips';
+
+  @override
+  String get reportingTipEquipment => 'Identify the affected equipment.';
+
+  @override
+  String get reportingTipDamage => 'Describe visible damage or symptoms.';
+
+  @override
+  String get reportingTipSafety => 'Mention any immediate safety concerns.';
+
+  @override
+  String get reportValidated => 'Report Validated';
+
+  @override
+  String get reportValidatedMessage =>
+      'Your report is ready for analysis. No AI request has been sent.';
+
+  @override
+  String get clearReport => 'Clear Report';
+
+  @override
+  String get clearReportTitle => 'Clear this report?';
+
+  @override
+  String get clearReportMessage =>
+      'Your entered location and description will be removed.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
   String get analyzeReport => 'Analyze Report';
 
   @override

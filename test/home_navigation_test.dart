@@ -54,7 +54,7 @@ void main() {
     },
   );
 
-  testWidgets('Home action and Report tab open the same placeholder', (
+  testWidgets('Home action and Report tab open the same fault form', (
     tester,
   ) async {
     await tester.pumpWidget(const CampusFixApp());
@@ -64,15 +64,14 @@ void main() {
     );
     expect(selectedDestination(tester), 1);
     expect(find.byType(ReportScreen), findsOneWidget);
-    expect(
-      find.text('The fault report form is not yet available.'),
-      findsOneWidget,
-    );
-    expect(find.byType(TextFormField), findsNothing);
-    await tapVisible(tester, find.text('Back to Home'));
+    expect(find.text('Tell us what happened.'), findsOneWidget);
+    expect(find.byType(TextFormField), findsNWidgets(2));
+    final reportState = tester.state(find.byType(ReportScreen));
+    await selectDestination(tester, 'Home');
     expect(selectedDestination(tester), 0);
     await selectDestination(tester, 'Report');
     expect(find.byType(ReportScreen), findsOneWidget);
+    expect(tester.state(find.byType(ReportScreen)), same(reportState));
     expect(
       Navigator.of(tester.element(find.byType(ReportScreen))).canPop(),
       isFalse,
@@ -117,11 +116,7 @@ void main() {
       expect(find.text('Cara Ia Berfungsi'), findsOneWidget);
       expect(find.text('Maklumat Penting'), findsOneWidget);
       await selectDestination(tester, 'Laporan');
-      expect(
-        find.text('Borang laporan kerosakan belum tersedia.'),
-        findsOneWidget,
-      );
-      await tapVisible(tester, find.text('Kembali ke Laman Utama'));
+      expect(find.text('Beritahu kami apa yang berlaku.'), findsOneWidget);
       await selectDestination(tester, 'Tetapan');
       await tapVisible(tester, find.text('English'));
       expect(selectedDestination(tester), 2);

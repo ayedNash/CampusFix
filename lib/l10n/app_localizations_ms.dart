@@ -112,6 +112,76 @@ class AppLocalizationsMs extends AppLocalizations {
   String get faultDescription => 'Butiran Kerosakan';
 
   @override
+  String get newFaultReport => 'LAPORAN KEROSAKAN BAHARU';
+
+  @override
+  String get reportHeading => 'Beritahu kami apa yang berlaku.';
+
+  @override
+  String get reportInstructions =>
+      'Berikan maklumat yang jelas untuk membantu mengenal pasti masalah penyelenggaraan.';
+
+  @override
+  String get reportLocationHint => 'cth. Blok A, Bilik 204';
+
+  @override
+  String get reportLocationHelper => 'Nyatakan bangunan, tingkat atau bilik.';
+
+  @override
+  String get reportLocationRequired => 'Sila masukkan lokasi kampus.';
+
+  @override
+  String get reportDescriptionHint => 'Terangkan masalah kerosakan...';
+
+  @override
+  String get reportDescriptionHelper => 'Berikan maklumat khusus.';
+
+  @override
+  String get reportDescriptionRequired => 'Sila terangkan kerosakan.';
+
+  @override
+  String reportCharacterCount(int count) {
+    return '$count aksara';
+  }
+
+  @override
+  String get reportingTips => 'Panduan Laporan';
+
+  @override
+  String get reportingTipEquipment => 'Kenal pasti peralatan yang terjejas.';
+
+  @override
+  String get reportingTipDamage =>
+      'Terangkan kerosakan atau tanda yang kelihatan.';
+
+  @override
+  String get reportingTipSafety =>
+      'Nyatakan sebarang risiko keselamatan segera.';
+
+  @override
+  String get reportValidated => 'Laporan Disahkan';
+
+  @override
+  String get reportValidatedMessage =>
+      'Laporan anda sedia untuk dianalisis. Tiada permintaan AI dihantar.';
+
+  @override
+  String get clearReport => 'Kosongkan Laporan';
+
+  @override
+  String get clearReportTitle => 'Kosongkan laporan ini?';
+
+  @override
+  String get clearReportMessage =>
+      'Lokasi dan butiran yang dimasukkan akan dipadamkan.';
+
+  @override
+  String get cancel => 'Batal';
+
+  @override
+  String get clear => 'Kosongkan';
+
+  @override
   String get analyzeReport => 'Analisis Laporan';
 
   @override

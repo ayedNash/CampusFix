@@ -5,10 +5,12 @@ class AppTextField extends StatelessWidget {
     super.key,
     required this.controller,
     required this.label,
+    this.focusNode,
     this.hint,
     this.helperText,
     this.prefixIcon,
     this.validator,
+    this.autovalidateMode = AutovalidateMode.disabled,
     this.keyboardType,
     this.textInputAction,
     this.maxLines = 1,
@@ -18,10 +20,12 @@ class AppTextField extends StatelessWidget {
 
   final TextEditingController controller;
   final String label;
+  final FocusNode? focusNode;
   final String? hint;
   final String? helperText;
   final IconData? prefixIcon;
   final FormFieldValidator<String>? validator;
+  final AutovalidateMode autovalidateMode;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final int maxLines;
@@ -32,6 +36,7 @@ class AppTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
+      focusNode: focusNode,
       maxLines: maxLines,
       obscureText: obscureText,
       autocorrect: !obscureText,
@@ -39,6 +44,7 @@ class AppTextField extends StatelessWidget {
       keyboardType: keyboardType,
       textInputAction: textInputAction,
       validator: validator,
+      autovalidateMode: autovalidateMode,
       onChanged: onChanged,
       decoration: InputDecoration(
         labelText: label,

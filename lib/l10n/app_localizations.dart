@@ -287,6 +287,132 @@ abstract class AppLocalizations {
   /// **'Fault Description'**
   String get faultDescription;
 
+  /// No description provided for @newFaultReport.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW FAULT REPORT'**
+  String get newFaultReport;
+
+  /// No description provided for @reportHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what happened.'**
+  String get reportHeading;
+
+  /// No description provided for @reportInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide clear details to help identify the maintenance issue.'**
+  String get reportInstructions;
+
+  /// No description provided for @reportLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Block A, Room 204'**
+  String get reportLocationHint;
+
+  /// No description provided for @reportLocationHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Include the building, floor or room.'**
+  String get reportLocationHelper;
+
+  /// No description provided for @reportLocationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the campus location.'**
+  String get reportLocationRequired;
+
+  /// No description provided for @reportDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the maintenance issue...'**
+  String get reportDescriptionHint;
+
+  /// No description provided for @reportDescriptionHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide specific details.'**
+  String get reportDescriptionHelper;
+
+  /// No description provided for @reportDescriptionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please describe the fault.'**
+  String get reportDescriptionRequired;
+
+  /// Number of user-perceived characters in the draft description
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} character} other{{count} characters}}'**
+  String reportCharacterCount(int count);
+
+  /// No description provided for @reportingTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporting Tips'**
+  String get reportingTips;
+
+  /// No description provided for @reportingTipEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Identify the affected equipment.'**
+  String get reportingTipEquipment;
+
+  /// No description provided for @reportingTipDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe visible damage or symptoms.'**
+  String get reportingTipDamage;
+
+  /// No description provided for @reportingTipSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention any immediate safety concerns.'**
+  String get reportingTipSafety;
+
+  /// No description provided for @reportValidated.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Validated'**
+  String get reportValidated;
+
+  /// No description provided for @reportValidatedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report is ready for analysis. No AI request has been sent.'**
+  String get reportValidatedMessage;
+
+  /// No description provided for @clearReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Report'**
+  String get clearReport;
+
+  /// No description provided for @clearReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this report?'**
+  String get clearReportTitle;
+
+  /// No description provided for @clearReportMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entered location and description will be removed.'**
+  String get clearReportMessage;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
   /// No description provided for @analyzeReport.
   ///
   /// In en, this message translates to:

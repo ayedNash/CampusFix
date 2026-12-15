@@ -6,7 +6,13 @@ CampusFix uses a teal Material 3 palette anchored by `#0F766E`. Light and dark c
 
 Checkpoint 2.5 uses the original campus building and maintenance wrench in the Home app bar. The app bar includes the localized tagline where it fits and a Settings shortcut. The welcome copy leads into a teal reporting card with a 52dp primary action. Electrical, Plumbing and Facilities cards wrap into fewer columns on narrower screens and at larger text sizes. The workflow is marked as planned, followed by a notice that directs users to campus security or emergency services for immediate hazards.
 
-The Material 3 navigation bar defaults to Home. Report links and the reporting card select the same temporary Report destination. Temporary Settings applies language and appearance immediately using session state. Controls wrap, pages scroll, and system text scaling remains enabled. The foundation preview is retained for tests.
+The Material 3 navigation bar defaults to Home. The Report tab and the reporting card open the same fault report form. Temporary Settings applies language and appearance immediately using session state. Controls wrap, pages scroll, and system text scaling remains enabled. The foundation preview is retained for tests.
+
+## Fault report form
+
+Checkpoint 2.6 uses a single-line location field with a Next keyboard action and a five-line description field that scrolls for longer input. The live counter counts grapheme clusters without imposing a character limit. A reporting tips card covers equipment, visible damage or symptoms, and immediate safety concerns. Home carries the emergency guidance.
+
+Analyze focuses the first empty or whitespace-only field and shows a localized error. Valid input displays a local confirmation and stays in the form. Clear asks for confirmation, then resets the draft, counter, errors and success message. Field labels, hints, validation, and dialog actions are available in English and Bahasa Melayu. The page scrolls with the keyboard open and respects system text scaling.
 
 ## Translations
 

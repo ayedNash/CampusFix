@@ -66,9 +66,9 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
 ## Current status
 
-Phase 2, Checkpoint 2.5 opens the CampusFix Home screen through a Material 3 shell. Home introduces the reporting action, supported fault categories, the planned triage workflow, and immediate-hazard guidance. The reporting action opens the same temporary Report screen as the bottom navigation tab. Temporary Settings switches between English and Bahasa Melayu and System, Light, and Dark without leaving the tab.
+Phase 2, Checkpoint 2.6 adds the bilingual fault report form. Open it from **Report a Fault** on Home or from the Report tab. Enter a campus location and a multiline fault description. Reporting Tips suggest useful details, and the description counter tracks user-perceived characters. **Analyze Report** checks both fields locally and rejects empty or whitespace-only entries. The confirmation explains that no AI request was sent.
 
-The app defaults to English and System appearance. Preferences last for the current session. Report submission and AI triage are planned for later work. Checkpoint 2.6 will replace the Report placeholder with the fault report form after approval.
+Draft text survives navigation and changes to language and appearance within the same app session. **Clear Report** asks for confirmation, then resets the fields, counter, and validation feedback. The app defaults to English and System appearance. The draft and preferences reset when the app restarts. Checkpoint 2.7 covers processing and result screens and requires explicit approval. AI triage and service integration are planned for later phases.
 
 The official CampusFix logo remains the original campus building and maintenance wrench from Checkpoint 2.4. Home reuses the logo and the native Android splash. The localized tagline is **Report. Review. Route.** in English and **Lapor. Semak. Salur.** in Bahasa Melayu. Find the existing masters, exports, and launcher resources in the [UI design](docs/ui_design.md).
 

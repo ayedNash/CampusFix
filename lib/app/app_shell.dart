@@ -26,6 +26,7 @@ class _AppShellState extends State<AppShell> {
 
   void _select(_Destination destination) {
     if (_destination == destination) return;
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _destination = destination);
   }
 
@@ -52,7 +53,7 @@ class _AppShellState extends State<AppShell> {
           : AppBar(
               title: Text(
                 _destination == _Destination.report
-                    ? strings.report
+                    ? strings.reportFault
                     : strings.settings,
               ),
             ),
@@ -60,7 +61,7 @@ class _AppShellState extends State<AppShell> {
         index: _destination.index,
         children: [
           HomeScreen(onReport: () => _select(_Destination.report)),
-          ReportScreen(onBackToHome: () => _select(_Destination.home)),
+          const ReportScreen(),
           SettingsScreen(settings: widget.settings),
         ],
       ),
