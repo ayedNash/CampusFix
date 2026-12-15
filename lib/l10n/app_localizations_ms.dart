@@ -34,6 +34,75 @@ class AppLocalizationsMs extends AppLocalizations {
   String get settings => 'Tetapan';
 
   @override
+  String get campusMaintenance => 'PENYELENGGARAAN KAMPUS';
+
+  @override
+  String get homeHeading => 'Kampus yang lebih baik bermula dengan anda.';
+
+  @override
+  String get homeDescription =>
+      'Laporkan masalah kemudahan dan kenal pasti unit penyelenggaraan yang sesuai.';
+
+  @override
+  String get reportActionHeading => 'Nampak sebarang kerosakan?';
+
+  @override
+  String get reportActionDescription =>
+      'Hantar laporan kerosakan untuk penilaian berbantukan AI.';
+
+  @override
+  String get supportedFaultCategories => 'Kategori Kerosakan yang Disokong';
+
+  @override
+  String get electricalDescription =>
+      'Lampu, suis, soket dan peralatan elektrik.';
+
+  @override
+  String get plumbingDescription =>
+      'Paip bocor, pili, tandas dan masalah saliran.';
+
+  @override
+  String get facilitiesDescription =>
+      'Pintu, perabot dan kelengkapan bangunan yang rosak.';
+
+  @override
+  String get howItWorks => 'Cara Ia Berfungsi';
+
+  @override
+  String get plannedWorkflow => 'Aliran kerja yang dirancang';
+
+  @override
+  String get workflowReport => 'Lapor';
+
+  @override
+  String get workflowReportDescription => 'Nyatakan lokasi dan kerosakan.';
+
+  @override
+  String get workflowReview => 'Semak';
+
+  @override
+  String get workflowReviewDescription => 'AI menilai kategori dan keutamaan.';
+
+  @override
+  String get workflowRoute => 'Salur';
+
+  @override
+  String get workflowRouteDescription => 'Kenal pasti unit penyelenggaraan.';
+
+  @override
+  String get importantInformation => 'Maklumat Penting';
+
+  @override
+  String get safetyNotice =>
+      'CampusFix memberikan cadangan penyaluran. Jika terdapat bahaya segera, hubungi pihak keselamatan kampus atau perkhidmatan kecemasan secara langsung.';
+
+  @override
+  String get reportComingSoon => 'Borang laporan kerosakan belum tersedia.';
+
+  @override
+  String get interimSettings => 'Tetapan sementara untuk sesi ini.';
+
+  @override
   String get reportFault => 'Lapor Kerosakan';
 
   @override

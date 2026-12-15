@@ -143,6 +143,132 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings;
 
+  /// No description provided for @campusMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'CAMPUS MAINTENANCE'**
+  String get campusMaintenance;
+
+  /// No description provided for @homeHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'A better campus starts with you.'**
+  String get homeHeading;
+
+  /// No description provided for @homeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Report facility issues and identify the appropriate maintenance unit.'**
+  String get homeDescription;
+
+  /// No description provided for @reportActionHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice something broken?'**
+  String get reportActionHeading;
+
+  /// No description provided for @reportActionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit a fault report for AI-assisted triage.'**
+  String get reportActionDescription;
+
+  /// No description provided for @supportedFaultCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported Fault Categories'**
+  String get supportedFaultCategories;
+
+  /// No description provided for @electricalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Lights, switches, sockets and electrical equipment.'**
+  String get electricalDescription;
+
+  /// No description provided for @plumbingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaking pipes, taps, toilets and drainage issues.'**
+  String get plumbingDescription;
+
+  /// No description provided for @facilitiesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged doors, furniture and building fixtures.'**
+  String get facilitiesDescription;
+
+  /// No description provided for @howItWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How It Works'**
+  String get howItWorks;
+
+  /// No description provided for @plannedWorkflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned workflow'**
+  String get plannedWorkflow;
+
+  /// No description provided for @workflowReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get workflowReport;
+
+  /// No description provided for @workflowReportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the location and fault.'**
+  String get workflowReportDescription;
+
+  /// No description provided for @workflowReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get workflowReview;
+
+  /// No description provided for @workflowReviewDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assesses the category and priority.'**
+  String get workflowReviewDescription;
+
+  /// No description provided for @workflowRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get workflowRoute;
+
+  /// No description provided for @workflowRouteDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Identify the maintenance unit.'**
+  String get workflowRouteDescription;
+
+  /// No description provided for @importantInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Important Information'**
+  String get importantInformation;
+
+  /// No description provided for @safetyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'CampusFix provides routing suggestions. For immediate hazards, contact campus security or emergency services directly.'**
+  String get safetyNotice;
+
+  /// No description provided for @reportComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The fault report form is not yet available.'**
+  String get reportComingSoon;
+
+  /// No description provided for @interimSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary settings for this session.'**
+  String get interimSettings;
+
   /// No description provided for @reportFault.
   ///
   /// In en, this message translates to:

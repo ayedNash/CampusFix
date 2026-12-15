@@ -34,6 +34,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
+  String get campusMaintenance => 'CAMPUS MAINTENANCE';
+
+  @override
+  String get homeHeading => 'A better campus starts with you.';
+
+  @override
+  String get homeDescription =>
+      'Report facility issues and identify the appropriate maintenance unit.';
+
+  @override
+  String get reportActionHeading => 'Notice something broken?';
+
+  @override
+  String get reportActionDescription =>
+      'Submit a fault report for AI-assisted triage.';
+
+  @override
+  String get supportedFaultCategories => 'Supported Fault Categories';
+
+  @override
+  String get electricalDescription =>
+      'Lights, switches, sockets and electrical equipment.';
+
+  @override
+  String get plumbingDescription =>
+      'Leaking pipes, taps, toilets and drainage issues.';
+
+  @override
+  String get facilitiesDescription =>
+      'Damaged doors, furniture and building fixtures.';
+
+  @override
+  String get howItWorks => 'How It Works';
+
+  @override
+  String get plannedWorkflow => 'Planned workflow';
+
+  @override
+  String get workflowReport => 'Report';
+
+  @override
+  String get workflowReportDescription => 'Describe the location and fault.';
+
+  @override
+  String get workflowReview => 'Review';
+
+  @override
+  String get workflowReviewDescription =>
+      'AI assesses the category and priority.';
+
+  @override
+  String get workflowRoute => 'Route';
+
+  @override
+  String get workflowRouteDescription => 'Identify the maintenance unit.';
+
+  @override
+  String get importantInformation => 'Important Information';
+
+  @override
+  String get safetyNotice =>
+      'CampusFix provides routing suggestions. For immediate hazards, contact campus security or emergency services directly.';
+
+  @override
+  String get reportComingSoon => 'The fault report form is not yet available.';
+
+  @override
+  String get interimSettings => 'Temporary settings for this session.';
+
+  @override
   String get reportFault => 'Report a Fault';
 
   @override

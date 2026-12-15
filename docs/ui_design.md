@@ -1,10 +1,12 @@
 # CampusFix UI design
 
-## Foundation preview
+## Home and navigation
 
 CampusFix uses a teal Material 3 palette anchored by `#0F766E`. Light and dark colour schemes control text, surfaces, interactive states and component styling. The theme uses the default Material font, with 32sp display, 24sp screen and 20sp section heading styles. The spacing scale and component radii live in `AppSpacing`. The primary action uses a 52dp minimum height.
 
-The temporary preview includes a localized welcome, language and appearance controls, two sample inputs with localized validation, and four labelled status examples. Controls wrap on narrow screens, content scrolls, and system text scaling remains enabled. Filled buttons, text fields and cards are available as small shared widgets. The future Home, Report and Settings navigation is outside this checkpoint.
+Checkpoint 2.5 uses the original campus building and maintenance wrench in the Home app bar. The app bar includes the localized tagline where it fits and a Settings shortcut. The welcome copy leads into a teal reporting card with a 52dp primary action. Electrical, Plumbing and Facilities cards wrap into fewer columns on narrower screens and at larger text sizes. The workflow is marked as planned, followed by a notice that directs users to campus security or emergency services for immediate hazards.
+
+The Material 3 navigation bar defaults to Home. Report links and the reporting card select the same temporary Report destination. Temporary Settings applies language and appearance immediately using session state. Controls wrap, pages scroll, and system text scaling remains enabled. The foundation preview is retained for tests.
 
 ## Translations
 
@@ -22,10 +24,10 @@ Edit the SVG masters in `assets/branding`. The variants cover the rounded presen
 powershell.exe -NoProfile -STA -File assets/branding/export_branding.ps1
 ```
 
-Only `campusfix_logo.png` is bundled as a Flutter asset. `CampusFixLogo` sizes it proportionally and reads its accessibility label from the active locale. The preview and startup screen use that widget.
+Only `campusfix_logo.png` is bundled as a Flutter asset. `CampusFixLogo` sizes it proportionally and reads its accessibility label from the active locale when the image stands alone. The Home app bar and startup screen use that widget.
 
 The Android manifest points to `@mipmap/ic_launcher`. Density-specific PNGs cover older devices, `mipmap-anydpi-v26` provides adaptive layers, and `mipmap-anydpi-v33` adds a monochrome layer for themed launchers. The central artwork fits within the adaptive mask safe area. [Android adaptive icon guide](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive)
 
 Android 12 and later use the system splash attributes in `values-v31`. Older devices use the centered vector layer in `drawable/launch_background.xml`. Both use the same brand teal across light and dark appearance, including the Flutter normal window background during handoff. Native splash artwork is text-free. [Android splash guide](https://developer.android.com/develop/ui/views/launch/splash-screen) · [Flutter Android splash guide](https://docs.flutter.dev/platform-integration/android/splash-screen)
 
-The Flutter startup screen contains the localized name, tagline and initialization status. `CampusFixApp` can receive a readiness listenable when there is initialization work. A ready app opens the preview on the first frame. While readiness is pending, the splash occupies the same route that will contain the preview, so Back cannot reopen it.
+The Flutter startup screen contains the localized name, tagline and initialization status. `CampusFixApp` can receive a readiness listenable when there is initialization work. A ready app opens Home on the first frame. While readiness is pending, the splash occupies the same route that will contain the shell, so Back cannot reopen it.

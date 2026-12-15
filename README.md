@@ -41,7 +41,7 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
    flutter run -d emulator-5554
    ```
 
-4. Run static analysis and the foundation tests.
+4. Run static analysis and the widget and regression tests.
 
    ```powershell
    flutter analyze
@@ -66,8 +66,10 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
 ## Current status
 
-Phase 2, Checkpoint 2.4 adds the CampusFix building-and-wrench logo, Android launcher icons and native splash. The app opens directly to the temporary foundation preview. A branded Flutter startup screen is available when initialization is pending. The app defaults to English and System appearance, and session preferences reset at restart.
+Phase 2, Checkpoint 2.5 opens the CampusFix Home screen through a Material 3 shell. Home introduces the reporting action, supported fault categories, the planned triage workflow, and immediate-hazard guidance. The reporting action opens the same temporary Report screen as the bottom navigation tab. Temporary Settings switches between English and Bahasa Melayu and System, Light, and Dark without leaving the tab.
 
-The localized tagline is **Report. Review. Route.** in English and **Lapor. Semak. Salur.** in Bahasa Melayu. The SVG masters and PNG exports are under `assets/branding`. Re-export them with `powershell.exe -NoProfile -STA -File assets/branding/export_branding.ps1`. The Android launcher and splash resource locations are documented in the [UI design](docs/ui_design.md).
+The app defaults to English and System appearance. Preferences last for the current session. Report submission and AI triage are planned for later work. Checkpoint 2.6 will replace the Report placeholder with the fault report form after approval.
+
+The official CampusFix logo remains the original campus building and maintenance wrench from Checkpoint 2.4. Home reuses the logo and the native Android splash. The localized tagline is **Report. Review. Route.** in English and **Lapor. Semak. Salur.** in Bahasa Melayu. Find the existing masters, exports, and launcher resources in the [UI design](docs/ui_design.md).
 
 Edit matching translation keys in `lib/l10n/app_en.arb` and `lib/l10n/app_ms.arb`, then run `flutter gen-l10n` and include the generated Dart files with the change. [Project instructions](AGENTS.md) · [Architecture](docs/architecture.md) · [UI design](docs/ui_design.md)

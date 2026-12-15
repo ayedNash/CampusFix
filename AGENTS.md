@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. The current implementation is Phase 2, Checkpoint 2.4.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. The current implementation is Phase 2, Checkpoint 2.5.
 
 | Phase | Scope |
 | --- | --- |
@@ -71,10 +71,11 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 - Use the global Material 3 light and dark themes in `lib/core/theme`. Default to System appearance and English. Support English and Bahasa Melayu, including the localized tagline “Lapor. Semak. Salur.”
 - Use `AppLocalizations` for user-facing copy. Update both ARB files, run `flutter gen-l10n`, and include the generated files with translation changes. Keep API fields, enum values and routing identifiers in English.
 - Use `SettingsController` for in-memory appearance and language. Preference persistence is scheduled for Checkpoint 2.9. Preserve entered text when settings change.
-- The temporary foundation preview demonstrates components and local form validation. Final screens and Home, Report and Settings navigation require later authorization. See [architecture](docs/architecture.md) and [UI design](docs/ui_design.md).
+- The application shell owns the localized Home, Report and Settings navigation. The foundation preview is retained for component and local validation regression tests. See [architecture](docs/architecture.md) and [UI design](docs/ui_design.md).
+- Checkpoint 2.6 requires explicit approval before replacing the Report placeholder with the fault report form. The full Settings screen is planned for 2.8. Final navigation and preference persistence are planned for 2.9.
 
 ## Branding and startup
 
-- Use the CampusFix mark from `assets/branding` and the shared `CampusFixLogo` widget. The mark combines a white campus building with a wrench on teal. Preserve the separate adaptive icon layers and safe area when editing them.
+- The official CampusFix mark is the original white campus building and maintenance wrench on teal. Reuse the existing assets, launcher icon, and shared `CampusFixLogo` widget.
 - Edit the SVG masters and rerun `assets/branding/export_branding.ps1` to refresh the Flutter PNG, legacy launcher PNGs and Android vectors. See [UI design](docs/ui_design.md) for the export command and resource locations.
-- Use the native Android splash for cold startup. Display the Flutter startup screen only while real initialization is pending. Keep the foundation preview as the current destination and retain the localized English and Bahasa Melayu taglines.
+- Use the native Android splash for cold startup. Display the Flutter startup screen only while real initialization is pending, then open Home in the application shell. Retain the localized English and Bahasa Melayu taglines.

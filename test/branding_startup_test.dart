@@ -1,9 +1,9 @@
 import 'dart:ui' as ui;
 
 import 'package:campus_fix/app/app.dart';
+import 'package:campus_fix/features/home/home_screen.dart';
 import 'package:campus_fix/features/splash/splash_screen.dart';
 import 'package:campus_fix/l10n/app_localizations.dart';
-import 'package:campus_fix/shared/foundation_preview.dart';
 import 'package:campus_fix/shared/widgets/campusfix_logo.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -61,7 +61,7 @@ void main() {
     expect(find.text('Report. Review. Route.'), findsOneWidget);
     expect(find.text('Initializing CampusFix...'), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    expect(find.byType(FoundationPreview), findsNothing);
+    expect(find.byType(HomeScreen), findsNothing);
   });
 
   testWidgets('Malay startup fits a narrow viewport with scaled text', (
@@ -94,14 +94,14 @@ void main() {
       await tester.pumpWidget(CampusFixApp(startupReady: ready));
       ready.value = true;
       await tester.pumpAndSettle();
-      final preview = find.byType(FoundationPreview);
-      expect(preview, findsOneWidget);
+      final home = find.byType(HomeScreen);
+      expect(home, findsOneWidget);
       expect(find.byType(SplashScreen, skipOffstage: false), findsNothing);
-      expect(Navigator.of(tester.element(preview)).canPop(), isFalse);
+      expect(Navigator.of(tester.element(home)).canPop(), isFalse);
     },
   );
 
-  testWidgets('Ready and default startup open the preview on the first frame', (
+  testWidgets('Ready and default startup open Home on the first frame', (
     tester,
   ) async {
     final ready = ValueNotifier(true);
@@ -111,7 +111,7 @@ void main() {
       const CampusFixApp(),
     ]) {
       await tester.pumpWidget(app);
-      expect(find.byType(FoundationPreview), findsOneWidget);
+      expect(find.byType(HomeScreen), findsOneWidget);
       expect(find.byType(SplashScreen), findsNothing);
     }
   });

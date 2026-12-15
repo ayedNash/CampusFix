@@ -3,10 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_spacing.dart';
 
 class AppCard extends StatelessWidget {
-  const AppCard({super.key, required this.child, this.showBorder = true});
+  const AppCard({
+    super.key,
+    required this.child,
+    this.showBorder = true,
+    this.color,
+  });
 
   final Widget child;
   final bool showBorder;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +24,7 @@ class AppCard extends StatelessWidget {
           : BorderSide.none,
     );
     return Card(
+      color: color,
       shape: shape,
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.standard),

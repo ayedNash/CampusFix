@@ -1,15 +1,17 @@
 # CampusFix architecture
 
-## Checkpoint 2.3
+## Checkpoint 2.5
 
 `lib/main.dart` starts `CampusFixApp`. The application root owns a `SettingsController` and uses a `ListenableBuilder` to apply its locale and appearance to `MaterialApp`. The controller defaults to English and system appearance, rejects unsupported locales, and notifies listeners only when a setting changes.
 
-The preview owns its form and text controllers. The application keeps the preview in the same widget tree position, so locale and theme updates preserve form input. Settings and sample input live in memory for the current app session. Preference storage is planned for Checkpoint 2.9.
+After startup, `CampusFixApp` renders a single `AppShell`. The shell owns the selected destination and uses an `IndexedStack` to preserve each destination's widget state. Report and Settings shortcuts select a destination in the shell. Theme and locale changes rebuild the inherited configuration while preserving the selected destination. Preference persistence and final navigation are planned for Checkpoint 2.9.
 
-`lib/core/theme` contains the palette, spacing and Material 3 theme definitions. Shared widgets use the active theme. Preview strings come from generated `AppLocalizations`, with English and Bahasa Melayu resources in `lib/l10n`.
+`lib/features/home` presents the welcome, reporting action, informational categories, planned workflow and safety notice. `lib/features/report` hosts the temporary destination for the Checkpoint 2.6 form. `lib/features/settings` contains the interim controls and the shared settings controller. The full Settings screen is planned for Checkpoint 2.8.
+
+`lib/core/theme` contains the palette, spacing and Material 3 theme definitions. Shared widgets use the active theme. Screen strings come from generated `AppLocalizations`, with English and Bahasa Melayu resources in `lib/l10n`. The foundation preview is kept for regression tests of form text retention and local sample validation.
 
 ## Planned triage architecture
 
 Later phases will separate the report screens, triage logic and service communication. The private AI service will use Open WebUI and Ollama in Docker over a private network. The client will send `location` and `report`, decode the structured response, validate it against the assignment contract, and display the result. English and Bahasa Melayu are the planned report languages. See [project instructions](../AGENTS.md) for the response fields, routing table and credential handling.
 
-The preview checks only whether the sample fields contain text. Navigation, final screens, triage and service integration belong to later checkpoints or phases.
+The Home workflow describes planned triage. Live service integration and maintenance routing belong to later phases.

@@ -1,0 +1,144 @@
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../core/theme/app_spacing.dart';
+import '../features/home/home_screen.dart';
+import '../features/report/report_screen.dart';
+import '../features/settings/settings_controller.dart';
+import '../features/settings/settings_screen.dart';
+import '../l10n/app_localizations.dart';
+import '../shared/widgets/campusfix_logo.dart';
+
+enum _Destination { home, report, settings }
+
+class AppShell extends StatefulWidget {
+  const AppShell({super.key, required this.settings});
+
+  final SettingsController settings;
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  var _destination = _Destination.home;
+
+  void _select(_Destination destination) {
+    if (_destination == destination) return;
+    setState(() => _destination = destination);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context)!;
+    final isHome = _destination == _Destination.home;
+
+    return Scaffold(
+      appBar: isHome
+          ? AppBar(
+              titleSpacing: AppSpacing.standard,
+              toolbarHeight: _brandBarHeight(context),
+              title: const _HomeBrand(),
+              actions: [
+                IconButton(
+                  tooltip: strings.settings,
+                  onPressed: () => _select(_Destination.settings),
+                  icon: const Icon(Icons.settings_outlined),
+                ),
+                const SizedBox(width: AppSpacing.extraSmall),
+              ],
+            )
+          : AppBar(
+              title: Text(
+                _destination == _Destination.report
+                    ? strings.report
+                    : strings.settings,
+              ),
+            ),
+      body: IndexedStack(
+        index: _destination.index,
+        children: [
+          HomeScreen(onReport: () => _select(_Destination.report)),
+          ReportScreen(onBackToHome: () => _select(_Destination.home)),
+          SettingsScreen(settings: widget.settings),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _destination.index,
+        onDestinationSelected: (index) => _select(_Destination.values[index]),
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home),
+            label: strings.home,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.assignment_outlined),
+            selectedIcon: const Icon(Icons.assignment),
+            label: strings.report,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.settings_outlined),
+            selectedIcon: const Icon(Icons.settings),
+            label: strings.settings,
+          ),
+        ],
+      ),
+    );
+  }
+
+  double _brandBarHeight(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context);
+    return math.max(
+      kToolbarHeight,
+      scale.scale(20) * 1.3 + scale.scale(12) * 1.35 + AppSpacing.standard,
+    );
+  }
+}
+
+class _HomeBrand extends StatelessWidget {
+  const _HomeBrand();
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Row(
+      spacing: AppSpacing.medium,
+      children: [
+        const CampusFixLogo(size: 40, decorative: true),
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final showTagline =
+                  constraints.maxWidth >=
+                  MediaQuery.textScalerOf(context).scale(140);
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    strings.appName,
+                    style: theme.textTheme.titleLarge,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (showTagline)
+                    Text(
+                      strings.tagline,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}

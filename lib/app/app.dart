@@ -5,7 +5,7 @@ import '../core/theme/app_theme.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/splash/splash_screen.dart';
 import '../l10n/app_localizations.dart';
-import '../shared/foundation_preview.dart';
+import 'app_shell.dart';
 
 class CampusFixApp extends StatefulWidget {
   const CampusFixApp({super.key, this.startupReady});
@@ -30,14 +30,14 @@ class _CampusFixAppState extends State<CampusFixApp> {
   @override
   Widget build(BuildContext context) {
     final readiness = widget.startupReady;
-    final preview = FoundationPreview(settings: _settings);
+    final shell = AppShell(settings: _settings);
     return ListenableBuilder(
       listenable: _settings,
       child: readiness == null
-          ? preview
+          ? shell
           : ValueListenableBuilder(
               valueListenable: readiness,
-              child: preview,
+              child: shell,
               builder: (context, ready, child) =>
                   ready ? child! : const SplashScreen(),
             ),

@@ -1,8 +1,30 @@
-import 'package:campus_fix/app/app.dart';
+import 'package:campus_fix/core/theme/app_theme.dart';
+import 'package:campus_fix/l10n/app_localizations.dart';
+import 'package:campus_fix/shared/foundation_preview.dart';
 import 'package:campus_fix/features/settings/settings_controller.dart';
 import 'package:campus_fix/shared/widgets/primary_button.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+Future<void> pumpFoundationPreview(WidgetTester tester) async {
+  final settings = SettingsController();
+  addTearDown(settings.dispose);
+  await tester.pumpWidget(
+    ListenableBuilder(
+      listenable: settings,
+      child: FoundationPreview(settings: settings),
+      builder: (context, child) => MaterialApp(
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: settings.themeMode,
+        locale: settings.locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: child,
+      ),
+    ),
+  );
+}
 
 Future<void> tapLabel(WidgetTester tester, String label) async {
   final target = find.text(label);
@@ -20,7 +42,7 @@ void main() {
     addTearDown(
       tester.binding.platformDispatcher.clearPlatformBrightnessTestValue,
     );
-    await tester.pumpWidget(const CampusFixApp());
+    await pumpFoundationPreview(tester);
     expect(find.text('Welcome to CampusFix'), findsOneWidget);
     expect(
       tester.widget<MaterialApp>(find.byType(MaterialApp)).locale,
@@ -37,7 +59,7 @@ void main() {
   });
 
   testWidgets('Switches between English and Bahasa Melayu', (tester) async {
-    await tester.pumpWidget(const CampusFixApp());
+    await pumpFoundationPreview(tester);
     await tapLabel(tester, 'Bahasa Melayu');
     expect(find.text('Selamat datang ke CampusFix'), findsOneWidget);
     await tapLabel(tester, 'English');
@@ -52,7 +74,7 @@ void main() {
     addTearDown(
       tester.binding.platformDispatcher.clearPlatformBrightnessTestValue,
     );
-    await tester.pumpWidget(const CampusFixApp());
+    await pumpFoundationPreview(tester);
     for (final (label, mode, brightness) in [
       ('Light', ThemeMode.light, Brightness.light),
       ('Dark', ThemeMode.dark, Brightness.dark),
@@ -73,7 +95,7 @@ void main() {
   testWidgets('Preserves report fields across locale and appearance changes', (
     tester,
   ) async {
-    await tester.pumpWidget(const CampusFixApp());
+    await pumpFoundationPreview(tester);
     final inputs = find.byType(TextFormField);
     for (final (index, value) in [(0, 'Block A'), (1, 'The light flickers.')]) {
       await tester.ensureVisible(inputs.at(index));
@@ -102,7 +124,7 @@ void main() {
   testWidgets('Validates empty and whitespace inputs in both languages', (
     tester,
   ) async {
-    await tester.pumpWidget(const CampusFixApp());
+    await pumpFoundationPreview(tester);
     await tapLabel(tester, 'Validate Sample');
     expect(find.text('Enter a campus location.'), findsOneWidget);
     expect(find.text('Enter a fault description.'), findsOneWidget);
@@ -116,7 +138,7 @@ void main() {
   });
 
   testWidgets('Shows preview-only feedback for valid samples', (tester) async {
-    await tester.pumpWidget(const CampusFixApp());
+    await pumpFoundationPreview(tester);
     final inputs = find.byType(TextFormField);
     for (final (index, value) in [(0, 'Block A'), (1, 'The light flickers.')]) {
       await tester.ensureVisible(inputs.at(index));
@@ -177,7 +199,7 @@ void main() {
     addTearDown(
       tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
     );
-    await tester.pumpWidget(const CampusFixApp());
+    await pumpFoundationPreview(tester);
     for (final (button, status) in [
       ('Validate Sample', 'Status indicators'),
       ('Semak Contoh', 'Penunjuk status'),
