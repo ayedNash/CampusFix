@@ -6,7 +6,7 @@ CampusFix uses a teal Material 3 palette anchored by `#0F766E`. Light and dark c
 
 Checkpoint 2.5 uses the original campus building and maintenance wrench in the Home app bar. The app bar includes the localized tagline where it fits and a Settings shortcut. The welcome copy leads into a teal reporting card with a 52dp primary action. Electrical, Plumbing and Facilities cards wrap into fewer columns on narrower screens and at larger text sizes. The workflow is marked as planned, followed by a notice that directs users to campus security or emergency services for immediate hazards.
 
-The Material 3 navigation bar defaults to Home. The Report tab and the reporting card open the same fault report form. Settings applies language and appearance immediately using session state. Controls wrap, pages scroll, and system text scaling remains enabled. The foundation preview is retained for tests.
+The Material 3 navigation bar starts on Home after a process restart. Each shortcut and navigation item selects the existing tab. Android Back dismisses the keyboard or topmost route as appropriate. In the shell, Back selects Home from Report or Settings, and Home follows Android's default Back behavior. Controls wrap, pages scroll, and system text scaling remains enabled.
 
 ## Fault report form
 
@@ -34,7 +34,9 @@ The Settings page scrolls within the shell and constrains its width on wider scr
 
 English and Bahasa Melayu use native language names. System, Light, and Dark share the global appearance state, with wrapping selection chips for narrow screens and larger text. About reuses the original logo and shows the version from Flutter's `FLUTTER_BUILD_NAME` and `FLUTTER_BUILD_NUMBER` defines. Keep the test and fallback values consistent with `pubspec.yaml` when changing the version.
 
-Reset Settings asks for confirmation, clears the draft and saved configuration, hides the token, and restores English and System. Cancel keeps the current settings. The unfinished report stays in its own tab throughout.
+Language and appearance save automatically. Settings explains this separately from saving service configuration for the session. Localized feedback reports saves, defaults restored, and storage failures.
+
+Reset Settings asks for confirmation, clears the draft and saved service configuration, hides the token, restores English and System, and clears the saved preference keys. Cancel and Android Back dismiss the confirmation and leave settings intact. The unfinished report stays in its own tab throughout.
 
 ## Branding and startup
 

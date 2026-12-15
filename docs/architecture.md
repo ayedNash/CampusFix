@@ -1,20 +1,31 @@
 # CampusFix architecture
 
-## Checkpoint 2.8
+## Checkpoint 2.9
 
-`lib/main.dart` starts `CampusFixApp`. The application root owns a `SettingsController` and uses a `ListenableBuilder` to apply its locale and appearance to `MaterialApp`. The controller defaults to English and system appearance, rejects unsupported locales, and notifies listeners only when a setting changes.
+`lib/main.dart` initializes Flutter bindings and supplies a `PreferencesService` to `CampusFixApp`. The root owns one `SettingsController` and listens for settings changes. The existing Flutter splash covers preference loading. The first Home frame uses the restored locale and theme, with a three-second read limit and English/System fallback on failure. The localized storage notice appears after startup.
 
-After startup, `CampusFixApp` renders a single `AppShell`. The shell owns the selected destination and uses an `IndexedStack` to preserve each destination's widget state. Report and Settings shortcuts select a destination in the shell. Theme and locale changes rebuild the inherited configuration while preserving the selected destination. Preference persistence and final navigation are planned for Checkpoint 2.9.
+After startup, one `AppShell` starts on Home and uses an `IndexedStack` to preserve tab state. Shortcuts and error recovery select the existing destination. The shell uses `PopScope` to return from Report or Settings to Home. Home follows the platform Back behavior. Android opts in to Flutter predictive Back callbacks through `android:enableOnBackInvokedCallback`.
 
 `lib/features/home` presents the welcome, reporting action, informational categories, planned workflow and safety notice. `lib/features/report` owns the text controllers, focus nodes and validation state for the `location` and `report` fields. The shell retains the same Report screen for both entry points. Leaving Report dismisses the keyboard, and the draft stays in memory until the user confirms Clear or ends the session.
 
 The Report form validates required text, prepares edge-trimmed strings, and shows local confirmation while retaining the original multiline draft. `lib/features/triage` contains presentation widgets for processing, results and errors. Results receive the supplied category, priority, maintenance unit, summary and manual review status. The widgets display those values directly and localize known unit names for presentation.
 
-`lib/features/triage/preview` provides six predefined results and five error cases. The debug-only entry opens one guarded route, which replaces its contents when a user selects an outcome or retries. No report text is passed to the fixture code. Cancel, Android Back and Edit return to the existing Report screen. Home and Settings actions select tabs through the shell. The processing screen is a presentation for future asynchronous work. The current route has no requests or timers.
+`lib/features/triage/preview` provides six predefined results and five error cases. The debug-only entry opens one guarded route, which replaces its contents when a user selects an outcome or retries. No report text is passed to the fixture code. Cancel, Android Back and Edit return to Report. Recovery waits for the preview route's exit transition to finish and verifies the report route is still current before acting on the exit. A future asynchronous service will need to guard results after cancellation or disposal. The current preview runs without requests or timers.
 
 `SettingsScreen` owns a `ServiceConfigController` for the lifetime of the shell destination. The controller owns three draft text controllers and an optional immutable snapshot of the last valid save. It normalizes base URLs and trims token and model input before replacing that snapshot. Invalid saves leave the previous snapshot available. Connection status derives from the snapshot, and an unsaved indicator compares the current draft to it.
 
-`SettingsController` continues to own language and appearance. Applying preferences keeps the active tab, report draft, and service configuration. Confirmed reset clears Settings state and restores English and System. The report has its own controllers and is unaffected.
+### Preference storage
+
+`lib/services/preferences_service.dart` uses `SharedPreferencesAsync` with Android's default DataStore backend. The service filters reads and resets to the same two keys and accepts only these stored values:
+
+| Key | Values | Default |
+| --- | --- | --- |
+| `campusfix.locale` | `en`, `ms` | `en` |
+| `campusfix.theme_mode` | `system`, `light`, `dark` | `system` |
+
+Each invalid or missing value falls back independently. The controller applies changes in memory immediately and queues a snapshot of both preferences. Each operation completes before the next begins. A confirmed reset clears the approved keys after all earlier writes, restores English and System, and clears the session service form. The latest operation reports its result in the active language. A failed write leaves the current UI usable and does not establish that the new choices will survive restart.
+
+The storage service never receives the API token, URL, model identifier, report input, triage state, or tab selection. The Home destination, blank report, and unconfigured service are recreated on process restart.
 
 Token values exist in session memory only. The editing controller redacts its diagnostic description. The UI masks the token by default and after a save, disables text assistance, and clears the draft and saved reference on reset. Secure token storage and connection testing are Phase 4 work.
 

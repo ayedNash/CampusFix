@@ -881,6 +881,42 @@ abstract class AppLocalizations {
   /// **'Save Settings'**
   String get saveSettings;
 
+  /// No description provided for @preferencesAutoSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Language and appearance are saved automatically.'**
+  String get preferencesAutoSave;
+
+  /// No description provided for @preferencesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences saved.'**
+  String get preferencesSaved;
+
+  /// No description provided for @preferencesSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save preferences. Your changes apply for this session only.'**
+  String get preferencesSaveFailed;
+
+  /// No description provided for @preferencesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved preferences could not be loaded. Default settings will be used.'**
+  String get preferencesLoadFailed;
+
+  /// No description provided for @preferencesReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Default preferences restored.'**
+  String get preferencesReset;
+
+  /// No description provided for @preferencesResetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Defaults apply for this session. Saved preferences could not be reset.'**
+  String get preferencesResetFailed;
+
   /// No description provided for @settingsIntroduction.
   ///
   /// In en, this message translates to:

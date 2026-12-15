@@ -444,6 +444,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveSettings => 'Save Settings';
 
   @override
+  String get preferencesAutoSave =>
+      'Language and appearance are saved automatically.';
+
+  @override
+  String get preferencesSaved => 'Preferences saved.';
+
+  @override
+  String get preferencesSaveFailed =>
+      'Unable to save preferences. Your changes apply for this session only.';
+
+  @override
+  String get preferencesLoadFailed =>
+      'Saved preferences could not be loaded. Default settings will be used.';
+
+  @override
+  String get preferencesReset => 'Default preferences restored.';
+
+  @override
+  String get preferencesResetFailed =>
+      'Defaults apply for this session. Saved preferences could not be reset.';
+
+  @override
   String get settingsIntroduction =>
       'Manage your service connection and application preferences.';
 

@@ -439,6 +439,28 @@ class AppLocalizationsMs extends AppLocalizations {
   String get saveSettings => 'Simpan Tetapan';
 
   @override
+  String get preferencesAutoSave =>
+      'Bahasa dan paparan disimpan secara automatik.';
+
+  @override
+  String get preferencesSaved => 'Keutamaan disimpan.';
+
+  @override
+  String get preferencesSaveFailed =>
+      'Keutamaan tidak dapat disimpan. Perubahan anda hanya digunakan untuk sesi ini.';
+
+  @override
+  String get preferencesLoadFailed =>
+      'Keutamaan yang disimpan tidak dapat dimuatkan. Tetapan lalai akan digunakan.';
+
+  @override
+  String get preferencesReset => 'Keutamaan lalai dipulihkan.';
+
+  @override
+  String get preferencesResetFailed =>
+      'Tetapan lalai digunakan untuk sesi ini. Keutamaan yang disimpan tidak dapat ditetapkan semula.';
+
+  @override
   String get settingsIntroduction =>
       'Urus sambungan perkhidmatan dan keutamaan aplikasi anda.';
 

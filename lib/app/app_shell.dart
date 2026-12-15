@@ -23,6 +23,43 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   var _destination = _Destination.home;
+  PreferenceNotice? _shownNotice;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.settings.addListener(_showPreferenceNotice);
+    _showPreferenceNotice();
+  }
+
+  @override
+  void dispose() {
+    widget.settings.removeListener(_showPreferenceNotice);
+    super.dispose();
+  }
+
+  void _showPreferenceNotice() {
+    final notice = widget.settings.notice;
+    if (notice == _shownNotice) return;
+    _shownNotice = notice;
+    if (notice == null) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || notice != widget.settings.notice) return;
+      final strings = AppLocalizations.of(context)!;
+      final message = switch (notice) {
+        PreferenceNotice.loadFailed => strings.preferencesLoadFailed,
+        PreferenceNotice.saved => strings.preferencesSaved,
+        PreferenceNotice.saveFailed => strings.preferencesSaveFailed,
+        PreferenceNotice.reset => strings.preferencesReset,
+        PreferenceNotice.resetFailed => strings.preferencesResetFailed,
+      };
+      ScaffoldMessenger.of(context)
+        ..removeCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
 
   void _select(_Destination destination) {
     if (_destination == destination) return;
@@ -35,59 +72,65 @@ class _AppShellState extends State<AppShell> {
     final strings = AppLocalizations.of(context)!;
     final isHome = _destination == _Destination.home;
 
-    return Scaffold(
-      appBar: isHome
-          ? AppBar(
-              titleSpacing: AppSpacing.standard,
-              toolbarHeight: _brandBarHeight(context),
-              title: const _HomeBrand(),
-              actions: [
-                IconButton(
-                  tooltip: strings.settings,
-                  onPressed: () => _select(_Destination.settings),
-                  icon: const Icon(Icons.settings_outlined),
+    return PopScope<Object?>(
+      canPop: isHome,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _select(_Destination.home);
+      },
+      child: Scaffold(
+        appBar: isHome
+            ? AppBar(
+                titleSpacing: AppSpacing.standard,
+                toolbarHeight: _brandBarHeight(context),
+                title: const _HomeBrand(),
+                actions: [
+                  IconButton(
+                    tooltip: strings.settings,
+                    onPressed: () => _select(_Destination.settings),
+                    icon: const Icon(Icons.settings_outlined),
+                  ),
+                  const SizedBox(width: AppSpacing.extraSmall),
+                ],
+              )
+            : AppBar(
+                title: Text(
+                  _destination == _Destination.report
+                      ? strings.reportFault
+                      : strings.settings,
                 ),
-                const SizedBox(width: AppSpacing.extraSmall),
-              ],
-            )
-          : AppBar(
-              title: Text(
-                _destination == _Destination.report
-                    ? strings.reportFault
-                    : strings.settings,
               ),
+        body: IndexedStack(
+          index: _destination.index,
+          children: [
+            HomeScreen(onReport: () => _select(_Destination.report)),
+            ReportScreen(
+              onHome: () => _select(_Destination.home),
+              onOpenSettings: () => _select(_Destination.settings),
             ),
-      body: IndexedStack(
-        index: _destination.index,
-        children: [
-          HomeScreen(onReport: () => _select(_Destination.report)),
-          ReportScreen(
-            onHome: () => _select(_Destination.home),
-            onOpenSettings: () => _select(_Destination.settings),
-          ),
-          SettingsScreen(settings: widget.settings),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _destination.index,
-        onDestinationSelected: (index) => _select(_Destination.values[index]),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home),
-            label: strings.home,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.assignment_outlined),
-            selectedIcon: const Icon(Icons.assignment),
-            label: strings.report,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.settings_outlined),
-            selectedIcon: const Icon(Icons.settings),
-            label: strings.settings,
-          ),
-        ],
+            SettingsScreen(settings: widget.settings),
+          ],
+        ),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _destination.index,
+          onDestinationSelected: (index) => _select(_Destination.values[index]),
+          destinations: [
+            NavigationDestination(
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home),
+              label: strings.home,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.assignment_outlined),
+              selectedIcon: const Icon(Icons.assignment),
+              label: strings.report,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.settings_outlined),
+              selectedIcon: const Icon(Icons.settings),
+              label: strings.settings,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -2,6 +2,7 @@ import 'package:campus_fix/app/app.dart';
 import 'package:campus_fix/features/home/home_screen.dart';
 import 'package:campus_fix/features/report/report_screen.dart';
 import 'package:campus_fix/features/settings/settings_screen.dart';
+import 'package:campus_fix/shared/widgets/app_text_field.dart';
 import 'package:campus_fix/shared/widgets/campusfix_logo.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,6 +24,73 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
+  testWidgets(
+    'Android Back returns to Home and preserves both forms and the shell route',
+    (tester) async {
+      await tester.pumpWidget(const CampusFixApp());
+      await selectDestination(tester, 'Report');
+      await selectDestination(tester, 'Report');
+      final location = find.byKey(const ValueKey('location'));
+      await tester.enterText(location, 'Fixture Hall');
+      await tester.pumpAndSettle();
+      final report = tester.state(find.byType(ReportScreen));
+
+      await tapVisible(tester, find.text('Clear Report'));
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await tester.pumpAndSettle();
+      expect(selectedDestination(tester), 1);
+      expect(
+        tester.widget<AppTextField>(location).controller.text,
+        'Fixture Hall',
+      );
+
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await tester.pumpAndSettle();
+      expect(selectedDestination(tester), 0);
+      await selectDestination(tester, 'Report');
+      expect(tester.state(find.byType(ReportScreen)), same(report));
+      expect(
+        tester.widget<AppTextField>(location).controller.text,
+        'Fixture Hall',
+      );
+
+      await selectDestination(tester, 'Settings');
+      await selectDestination(tester, 'Settings');
+      final settings = tester.state(find.byType(SettingsScreen));
+      final baseUrl = find.byKey(const ValueKey('baseUrl'));
+      await tester.enterText(baseUrl, 'https://campusfix.example');
+      await tester.pumpAndSettle();
+
+      final reset = find.text('Reset Settings');
+      await tester.ensureVisible(reset);
+      await tester.tap(reset);
+      await tester.tap(reset, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog, skipOffstage: false), findsOneWidget);
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await tester.pumpAndSettle();
+      expect(selectedDestination(tester), 2);
+      expect(
+        tester.widget<AppTextField>(baseUrl).controller.text,
+        'https://campusfix.example',
+      );
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await tester.pumpAndSettle();
+      expect(selectedDestination(tester), 0);
+
+      await selectDestination(tester, 'Settings');
+      expect(tester.state(find.byType(SettingsScreen)), same(settings));
+      expect(
+        tester.widget<AppTextField>(baseUrl).controller.text,
+        'https://campusfix.example',
+      );
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await tester.pumpAndSettle();
+      expect(await tester.binding.handlePopRoute(), isFalse);
+    },
+  );
+
   testWidgets(
     'Home opens with the original brand, reporting action, and guidance',
     (tester) async {

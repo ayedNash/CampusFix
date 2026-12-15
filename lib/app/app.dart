@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
@@ -5,10 +7,13 @@ import '../core/theme/app_theme.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/splash/splash_screen.dart';
 import '../l10n/app_localizations.dart';
+import '../services/preferences_service.dart';
 import 'app_shell.dart';
 
 class CampusFixApp extends StatefulWidget {
-  const CampusFixApp({super.key, this.startupReady});
+  const CampusFixApp({super.key, this.preferences, this.startupReady});
+
+  final PreferencesService? preferences;
 
   /// Supply this only when startup has work to finish. Readiness is permanent
   /// for this app session. The caller owns the listenable.
@@ -19,7 +24,13 @@ class CampusFixApp extends StatefulWidget {
 }
 
 class _CampusFixAppState extends State<CampusFixApp> {
-  final _settings = SettingsController();
+  late final _settings = SettingsController(preferences: widget.preferences);
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_settings.initialize());
+  }
 
   @override
   void dispose() {
@@ -47,10 +58,11 @@ class _CampusFixAppState extends State<CampusFixApp> {
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: _settings.themeMode,
+        themeAnimationDuration: Duration.zero,
         locale: _settings.locale,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        home: child,
+        home: _settings.isInitialized ? child : const SplashScreen(),
       ),
     );
   }

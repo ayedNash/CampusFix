@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_spacing.dart';
@@ -23,6 +25,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   int _formRevision = 0;
 
   Future<void> _confirmReset() async {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
     final strings = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
@@ -45,7 +48,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (confirmed != true || !mounted) return;
     FocusScope.of(context).unfocus();
     _service.reset();
-    widget.settings.reset();
+    unawaited(widget.settings.reset());
     setState(() => _formRevision++);
   }
 
@@ -84,6 +87,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     controller: _service,
                   ),
                   ConnectionStatusCard(controller: _service),
+                  Text(strings.preferencesAutoSave),
                   _SettingsChoices(
                     heading: strings.language,
                     helper: strings.languagePreferenceHelper,

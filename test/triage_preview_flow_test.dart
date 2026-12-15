@@ -74,6 +74,35 @@ Future<void> _choose(WidgetTester tester, String label) async {
 }
 
 void main() {
+  for (final outcome in [
+    'Electrical · High',
+    'Unknown category and priority',
+    'Unable to Connect',
+  ]) {
+    testWidgets(
+      'Android Back from $outcome returns directly to the original report',
+      (tester) async {
+        await _validateDraft(tester);
+        await _open(tester);
+        await _choose(tester, outcome);
+        expect(await tester.binding.handlePopRoute(), isTrue);
+        await _finishTransition(tester);
+        expect(
+          find.byType(TriagePreviewFlow, skipOffstage: false),
+          findsNothing,
+        );
+        _expectDraft(tester);
+        expect(
+          tester
+              .widget<NavigationBar>(find.byType(NavigationBar))
+              .selectedIndex,
+          1,
+        );
+      },
+      skip: !kDebugMode,
+    );
+  }
+
   testWidgets(
     'Preview entry follows the debug-only policy and requires valid input',
     (tester) async {

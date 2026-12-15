@@ -85,6 +85,7 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Future<void> _confirmClear() async {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
     final strings = AppLocalizations.of(context)!;
     final clear = await showDialog<bool>(
       context: context,
@@ -117,17 +118,24 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Future<void> _openPreview() async {
-    if (!kDebugMode || _previewOpen || !_showConfirmation) return;
+    if (!kDebugMode ||
+        _previewOpen ||
+        !_showConfirmation ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
     _previewOpen = true;
+    final route = MaterialPageRoute<TriagePreviewExit>(
+      builder: (_) => const TriagePreviewFlow(),
+    );
     final TriagePreviewExit? exit;
     try {
-      exit = await Navigator.of(context).push<TriagePreviewExit>(
-        MaterialPageRoute(builder: (_) => const TriagePreviewFlow()),
-      );
+      exit = await Navigator.of(context).push(route);
+      await route.completed;
     } finally {
       _previewOpen = false;
     }
-    if (!mounted) return;
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
     switch (exit) {
       case TriagePreviewExit.home:
         widget.onHome();

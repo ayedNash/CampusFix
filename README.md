@@ -66,14 +66,23 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
 ## Current status
 
-Phase 2, Checkpoint 2.8 adds bilingual Settings. Open it from the navigation bar or the Home shortcut. Enter a service base URL such as `https://campusfix.example`, a dummy API token, and the model identifier provided by the service host. **Save Settings** validates all three fields and keeps the last valid save in session memory. The URL must use HTTP or HTTPS and have a valid host and optional port. Deployment paths are supported. Embedded credentials, queries, fragments, and the full chat completions endpoint are rejected. HTTP shows an encryption warning.
+Phase 2, Checkpoint 2.9 restores saved language and appearance at startup and always opens Home. Settings automatically saves the selected language and appearance in Android DataStore. When preference storage fails, the app shows localized feedback and remains usable for the session.
 
-**Configured — Not Tested** means the last save passed local validation. **Test Connection** is disabled. English, Bahasa Melayu, and System, Light, and Dark appearance apply immediately. **About CampusFix** shows the build version, course, and routing disclaimer. **Reset Settings** asks before clearing service inputs and restoring English and System. An unfinished Report survives Settings changes and resets. Closing the application process clears the session configuration, preferences, and report draft.
+Enter a service base URL such as `https://campusfix.example`, a dummy API token, and a model identifier in Settings. **Save Settings** validates the three fields and keeps the last valid save in session memory. HTTP shows an encryption warning. **Configured — Not Tested** means local validation passed. **Test Connection** is disabled.
 
-In a debug build, validate a report and tap **Open UI Preview** to choose a predefined result or error. Connection, authentication, and configuration errors can open the same Settings tab. Return to Report to continue editing the original draft. Release builds provide local report validation.
+**Reset Settings** asks before clearing session service configuration and restoring English and System. It also removes the two saved preference keys. Report drafts survive Settings changes, Back navigation, and reset within a session. Restarting the process clears the report draft, service configuration, and tab selection.
 
-Checkpoint 2.9 requires explicit approval for navigation refinement and language and appearance persistence. Classification and structured response validation are scheduled for Phase 3. Live requests, connection testing, and secure token storage are scheduled for Phase 4.
+In a debug build, validate a report and tap **Open UI Preview** to choose a predefined result or error. Android Back closes the preview and returns to the original report. Connection, authentication, and configuration errors can open the same Settings tab. Back from Report or Settings selects Home. Release builds provide local report validation.
+
+Checkpoint 2.10 awaits explicit approval and its scope brief. Classification and structured response validation are scheduled for Phase 3. Live requests, connection testing, and secure token storage are scheduled for Phase 4.
 
 The official CampusFix logo remains the original campus building and maintenance wrench from Checkpoint 2.4. Home reuses the logo and the native Android splash. The localized tagline is **Report. Review. Route.** in English and **Lapor. Semak. Salur.** in Bahasa Melayu. Find the existing masters, exports, and launcher resources in the [UI design](docs/ui_design.md).
 
 Edit matching translation keys in `lib/l10n/app_en.arb` and `lib/l10n/app_ms.arb`, then run `flutter gen-l10n` and include the generated Dart files with the change. [Project instructions](AGENTS.md) · [Architecture](docs/architecture.md) · [UI design](docs/ui_design.md)
+
+## Verify preferences on Android
+
+1. Enter a sample report and dummy service configuration. Choose Bahasa Melayu and Dark and wait for the save confirmation.
+2. Run `adb shell am force-stop com.campusfix.campus_fix`. Use `adb shell pidof com.campusfix.campus_fix` to confirm the process stopped. Launch CampusFix again from the launcher.
+3. Check that Home opens in Malay with Dark appearance. Open Report and Settings and check for empty form fields and the **Belum Dikonfigurasi** status.
+4. Confirm **Tetapkan Semula Tetapan**, wait for the reset confirmation, and repeat the process restart. Check for English and System. Press Android Back from Report or Settings to check that it returns to Home with drafts intact within the session.
