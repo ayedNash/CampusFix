@@ -193,6 +193,197 @@ class AppLocalizationsEn extends AppLocalizations {
   String get analyzingReport => 'Analyzing your report';
 
   @override
+  String get analyzingReportTitle => 'Analyzing Report';
+
+  @override
+  String get processingDescription =>
+      'Identifying the fault category, priority and appropriate maintenance unit.';
+
+  @override
+  String get processingReport => 'Processing report...';
+
+  @override
+  String get cancelAnalysis => 'Cancel Analysis';
+
+  @override
+  String get triagePreview => 'UI Preview';
+
+  @override
+  String get triagePreviewNotice =>
+      'Predefined sample data. Your report has not been sent or analyzed.';
+
+  @override
+  String get previewWaiting => 'Waiting for a sample outcome';
+
+  @override
+  String get previewProcessingDescription =>
+      'This screen previews how analysis will identify the fault category, priority and maintenance unit.';
+
+  @override
+  String get openTriagePreview => 'Open UI Preview';
+
+  @override
+  String get previewOutcome => 'Sample outcome';
+
+  @override
+  String get showPreviewOutcome => 'Show Sample Outcome';
+
+  @override
+  String get suggestedMaintenanceUnit => 'Suggested Maintenance Unit';
+
+  @override
+  String get electricalMaintenance => 'Electrical Maintenance';
+
+  @override
+  String get plumbingMaintenance => 'Plumbing Maintenance';
+
+  @override
+  String get facilitiesMaintenance => 'Facilities Maintenance';
+
+  @override
+  String get notAssigned => 'Not Assigned';
+
+  @override
+  String get manualReviewNotRequired => 'Manual Review Not Required';
+
+  @override
+  String get manualReviewExplanation =>
+      'Additional information may be needed before routing this report.';
+
+  @override
+  String get editReport => 'Edit Report';
+
+  @override
+  String get routingDisclaimer =>
+      'Routing suggestion only. No maintenance ticket has been submitted.';
+
+  @override
+  String get analysisError => 'Analysis Error';
+
+  @override
+  String get unableToConnect => 'Unable to Connect';
+
+  @override
+  String get connectionErrorDescription =>
+      'The CampusFix AI service could not be reached. Check your network connection and service settings.';
+
+  @override
+  String get requestTimedOut => 'Request Timed Out';
+
+  @override
+  String get timeoutErrorDescription =>
+      'The service took too long to respond. Please try again.';
+
+  @override
+  String get authenticationErrorDescription =>
+      'The service could not authenticate your request. Check the API token in Settings.';
+
+  @override
+  String get invalidAiResponse => 'Invalid AI Response';
+
+  @override
+  String get invalidAiResponseDescription =>
+      'The returned result could not be validated. No classification has been displayed.';
+
+  @override
+  String get serviceNotConfigured => 'Service Not Configured';
+
+  @override
+  String get notConfiguredDescription =>
+      'Configure the service URL and API token before analyzing a report.';
+
+  @override
+  String get originalReportAvailable =>
+      'Your original report is still available to edit.';
+
+  @override
+  String get openSettings => 'Open Settings';
+
+  @override
+  String get previewElectricalHigh => 'Electrical · High';
+
+  @override
+  String get previewElectricalLocation => 'Block A, ground-floor corridor';
+
+  @override
+  String get previewElectricalDescription =>
+      'Smoke is coming from the electrical panel beside the stairwell.';
+
+  @override
+  String get previewElectricalSummary =>
+      'Smoke reported at the electrical panel beside the stairwell.';
+
+  @override
+  String get previewPlumbingMedium => 'Plumbing · Medium';
+
+  @override
+  String get previewPlumbingLocation => 'Block B, second-floor washroom';
+
+  @override
+  String get previewPlumbingDescription =>
+      'Water is pooling under the sink. The pipe below it is dripping.';
+
+  @override
+  String get previewPlumbingSummary =>
+      'A pipe is dripping beneath the washroom sink and water is pooling below it.';
+
+  @override
+  String get previewFacilitiesLow => 'Facilities · Low';
+
+  @override
+  String get previewFacilitiesLocation => 'Library, study room 3';
+
+  @override
+  String get previewFacilitiesDescription =>
+      'A cupboard door in the study room has a loose hinge.';
+
+  @override
+  String get previewFacilitiesSummary =>
+      'A study room cupboard door has a loose hinge.';
+
+  @override
+  String get previewUnknown => 'Unknown category and priority';
+
+  @override
+  String get previewUnknownLocation => 'Block C, east entrance';
+
+  @override
+  String get previewUnknownDescription =>
+      'There is a problem near the east entrance. I did not see what broke.';
+
+  @override
+  String get previewUnknownSummary =>
+      'A problem was reported near the east entrance. The affected equipment and symptoms were not specified.';
+
+  @override
+  String get previewUnknownPriority => 'Electrical · Unknown priority';
+
+  @override
+  String get previewUnknownPriorityLocation => 'Science block, stair landing';
+
+  @override
+  String get previewUnknownPriorityDescription =>
+      'One light on the stair landing flickers. I could not check the other lights.';
+
+  @override
+  String get previewUnknownPrioritySummary =>
+      'One stair landing light flickers. The condition of the other lights is unknown.';
+
+  @override
+  String get previewKnownReview => 'Facilities · Low · Manual review';
+
+  @override
+  String get previewKnownReviewLocation => 'Cafeteria, north seating area';
+
+  @override
+  String get previewKnownReviewDescription =>
+      'One unoccupied chair has a loose backrest. I did not note its table number.';
+
+  @override
+  String get previewKnownReviewSummary =>
+      'An unoccupied chair has a loose backrest. Its table number was not reported.';
+
+  @override
   String get analysisComplete => 'Analysis Complete';
 
   @override

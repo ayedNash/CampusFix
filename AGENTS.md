@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. The current implementation is Phase 2, Checkpoint 2.6.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. The current implementation is Phase 2, Checkpoint 2.7.
 
 | Phase | Scope |
 | --- | --- |
@@ -73,7 +73,8 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 - Use `SettingsController` for in-memory appearance and language. Preference persistence is scheduled for Checkpoint 2.9. Preserve entered text when settings change.
 - The application shell owns the localized Home, Report and Settings navigation. The foundation preview is retained for component and local validation regression tests. See [architecture](docs/architecture.md) and [UI design](docs/ui_design.md).
 - Keep the Report draft in memory for the app session. Require non-blank `location` and `report`, trim their edges for the prepared values, and preserve what the user typed. Analyze confirms local validation. Clear requires confirmation and resets both fields and their feedback.
-- Checkpoint 2.7 requires explicit approval before adding processing and triage result screens. The full Settings screen is planned for 2.8. Final navigation and preference persistence are planned for 2.9.
+- Keep the Checkpoint 2.7 processing, result, and error screens presentation-only. Restrict the explicitly labelled sample workflow to debug builds and keep its fixtures separate from report drafts. Display the supplied result fields and treat unknown category or priority as a review state in the fixtures.
+- Checkpoint 2.8 requires explicit approval before completing the Settings screen. Final navigation and preference persistence are planned for 2.9. Implement production response validation and mock and live services only in their authorized phases.
 
 ## Branding and startup
 

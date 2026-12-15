@@ -188,6 +188,197 @@ class AppLocalizationsMs extends AppLocalizations {
   String get analyzingReport => 'Sedang menganalisis laporan anda';
 
   @override
+  String get analyzingReportTitle => 'Analisis Laporan';
+
+  @override
+  String get processingDescription =>
+      'Mengenal pasti kategori kerosakan, keutamaan dan unit penyelenggaraan yang sesuai.';
+
+  @override
+  String get processingReport => 'Sedang memproses laporan...';
+
+  @override
+  String get cancelAnalysis => 'Batalkan Analisis';
+
+  @override
+  String get triagePreview => 'Pratonton Antara Muka';
+
+  @override
+  String get triagePreviewNotice =>
+      'Data contoh yang telah ditetapkan. Laporan anda tidak dihantar atau dianalisis.';
+
+  @override
+  String get previewWaiting => 'Menunggu hasil contoh';
+
+  @override
+  String get previewProcessingDescription =>
+      'Skrin ini menunjukkan cara analisis akan mengenal pasti kategori kerosakan, keutamaan dan unit penyelenggaraan.';
+
+  @override
+  String get openTriagePreview => 'Buka Pratonton Antara Muka';
+
+  @override
+  String get previewOutcome => 'Hasil contoh';
+
+  @override
+  String get showPreviewOutcome => 'Papar Hasil Contoh';
+
+  @override
+  String get suggestedMaintenanceUnit => 'Cadangan Unit Penyelenggaraan';
+
+  @override
+  String get electricalMaintenance => 'Penyelenggaraan Elektrik';
+
+  @override
+  String get plumbingMaintenance => 'Penyelenggaraan Sistem Paip';
+
+  @override
+  String get facilitiesMaintenance => 'Penyelenggaraan Kemudahan';
+
+  @override
+  String get notAssigned => 'Belum Ditugaskan';
+
+  @override
+  String get manualReviewNotRequired => 'Semakan Manual Tidak Diperlukan';
+
+  @override
+  String get manualReviewExplanation =>
+      'Maklumat tambahan mungkin diperlukan sebelum laporan ini disalurkan.';
+
+  @override
+  String get editReport => 'Edit Laporan';
+
+  @override
+  String get routingDisclaimer =>
+      'Cadangan penyaluran sahaja. Tiada tiket penyelenggaraan dihantar.';
+
+  @override
+  String get analysisError => 'Ralat Analisis';
+
+  @override
+  String get unableToConnect => 'Tidak Dapat Menyambung';
+
+  @override
+  String get connectionErrorDescription =>
+      'Perkhidmatan AI CampusFix tidak dapat dihubungi. Semak sambungan rangkaian dan tetapan perkhidmatan.';
+
+  @override
+  String get requestTimedOut => 'Permintaan Melebihi Had Masa';
+
+  @override
+  String get timeoutErrorDescription =>
+      'Perkhidmatan mengambil masa terlalu lama untuk memberikan respons. Sila cuba lagi.';
+
+  @override
+  String get authenticationErrorDescription =>
+      'Perkhidmatan tidak dapat mengesahkan permintaan anda. Semak token API dalam Tetapan.';
+
+  @override
+  String get invalidAiResponse => 'Respons AI Tidak Sah';
+
+  @override
+  String get invalidAiResponseDescription =>
+      'Hasil yang diterima tidak dapat disahkan. Tiada pengelasan dipaparkan.';
+
+  @override
+  String get serviceNotConfigured => 'Perkhidmatan Belum Dikonfigurasi';
+
+  @override
+  String get notConfiguredDescription =>
+      'Konfigurasikan URL perkhidmatan dan token API sebelum menganalisis laporan.';
+
+  @override
+  String get originalReportAvailable => 'Laporan asal anda masih boleh diedit.';
+
+  @override
+  String get openSettings => 'Buka Tetapan';
+
+  @override
+  String get previewElectricalHigh => 'Elektrik · Tinggi';
+
+  @override
+  String get previewElectricalLocation => 'Blok A, koridor tingkat bawah';
+
+  @override
+  String get previewElectricalDescription =>
+      'Asap keluar dari panel elektrik di sebelah tangga.';
+
+  @override
+  String get previewElectricalSummary =>
+      'Asap dilaporkan pada panel elektrik di sebelah tangga.';
+
+  @override
+  String get previewPlumbingMedium => 'Sistem Paip · Sederhana';
+
+  @override
+  String get previewPlumbingLocation => 'Blok B, tandas tingkat dua';
+
+  @override
+  String get previewPlumbingDescription =>
+      'Air bertakung di bawah singki. Paip di bawahnya menitis.';
+
+  @override
+  String get previewPlumbingSummary =>
+      'Paip di bawah singki tandas menitis dan air bertakung di bawahnya.';
+
+  @override
+  String get previewFacilitiesLow => 'Kemudahan · Rendah';
+
+  @override
+  String get previewFacilitiesLocation => 'Perpustakaan, bilik belajar 3';
+
+  @override
+  String get previewFacilitiesDescription =>
+      'Satu pintu almari di bilik belajar mempunyai engsel longgar.';
+
+  @override
+  String get previewFacilitiesSummary =>
+      'Engsel pintu almari di bilik belajar longgar.';
+
+  @override
+  String get previewUnknown => 'Kategori dan keutamaan tidak diketahui';
+
+  @override
+  String get previewUnknownLocation => 'Blok C, pintu masuk timur';
+
+  @override
+  String get previewUnknownDescription =>
+      'Ada masalah berhampiran pintu masuk timur. Saya tidak nampak apa yang rosak.';
+
+  @override
+  String get previewUnknownSummary =>
+      'Masalah dilaporkan berhampiran pintu masuk timur. Peralatan yang terjejas dan tanda kerosakan tidak dinyatakan.';
+
+  @override
+  String get previewUnknownPriority => 'Elektrik · Keutamaan tidak diketahui';
+
+  @override
+  String get previewUnknownPriorityLocation => 'Blok sains, pelantar tangga';
+
+  @override
+  String get previewUnknownPriorityDescription =>
+      'Satu lampu di pelantar tangga berkelip. Saya tidak dapat memeriksa lampu lain.';
+
+  @override
+  String get previewUnknownPrioritySummary =>
+      'Satu lampu di pelantar tangga berkelip. Keadaan lampu lain tidak diketahui.';
+
+  @override
+  String get previewKnownReview => 'Kemudahan · Rendah · Semakan manual';
+
+  @override
+  String get previewKnownReviewLocation =>
+      'Kafeteria, ruang tempat duduk utara';
+
+  @override
+  String get previewKnownReviewDescription =>
+      'Penyandar sebuah kerusi yang tidak digunakan longgar. Saya tidak mencatat nombor mejanya.';
+
+  @override
+  String get previewKnownReviewSummary =>
+      'Penyandar sebuah kerusi yang tidak digunakan longgar. Nombor mejanya tidak dilaporkan.';
+
+  @override
   String get analysisComplete => 'Analisis Selesai';
 
   @override

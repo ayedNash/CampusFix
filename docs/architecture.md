@@ -1,6 +1,6 @@
 # CampusFix architecture
 
-## Checkpoint 2.6
+## Checkpoint 2.7
 
 `lib/main.dart` starts `CampusFixApp`. The application root owns a `SettingsController` and uses a `ListenableBuilder` to apply its locale and appearance to `MaterialApp`. The controller defaults to English and system appearance, rejects unsupported locales, and notifies listeners only when a setting changes.
 
@@ -8,7 +8,11 @@ After startup, `CampusFixApp` renders a single `AppShell`. The shell owns the se
 
 `lib/features/home` presents the welcome, reporting action, informational categories, planned workflow and safety notice. `lib/features/report` owns the text controllers, focus nodes and validation state for the `location` and `report` fields. The shell retains the same Report screen for both entry points. Leaving Report dismisses the keyboard, and the draft stays in memory until the user confirms Clear or ends the session.
 
-The Report form validates required text, prepares edge-trimmed strings, and shows local confirmation while retaining the original multiline draft. Checkpoint 2.7 is planned to add processing and result presentation. Service calls and triage models remain in later phases. `lib/features/settings` contains interim controls and the shared settings controller, with the full Settings screen planned for Checkpoint 2.8.
+The Report form validates required text, prepares edge-trimmed strings, and shows local confirmation while retaining the original multiline draft. `lib/features/triage` contains presentation widgets for processing, results and errors. Results receive the supplied category, priority, maintenance unit, summary and manual review status. The widgets display those values directly and localize known unit names for presentation.
+
+`lib/features/triage/preview` provides six predefined results and five error cases. The debug-only entry opens one guarded route, which replaces its contents when a user selects an outcome or retries. No report text is passed to the fixture code. Cancel, Android Back and Edit return to the existing Report screen. Home and Settings actions select tabs through the shell. The processing screen is a presentation for future asynchronous work. The current route has no requests or timers.
+
+`lib/features/settings` contains interim controls and the shared settings controller. The full Settings screen is planned for Checkpoint 2.8. Response validation and mock and live services belong to Phases 3 and 4.
 
 `lib/core/theme` contains the palette, spacing and Material 3 theme definitions. Shared widgets use the active theme. Screen strings come from generated `AppLocalizations`, with English and Bahasa Melayu resources in `lib/l10n`. The foundation preview is kept for regression tests of form text retention and local sample validation.
 

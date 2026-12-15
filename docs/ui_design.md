@@ -20,6 +20,14 @@ Update matching keys in `lib/l10n/app_en.arb` and `lib/l10n/app_ms.arb`. Add pla
 
 Flutter generates the application localizations and the framework delegates together. [Flutter internationalization guide](https://docs.flutter.dev/ui/internationalization)
 
+## Processing, results and recovery
+
+Checkpoint 2.7 provides an indeterminate progress indicator, a spoken status label, and a Cancel action. The debug-only preview explains that it uses predefined sample reports. Choosing an outcome replaces the processing screen on the same route.
+
+The result uses text and icons alongside category and priority colours. It shows the supplied suggested maintenance unit, a wrapping summary, and whether manual review is needed. Unknown values and unassigned units have explicit labels. The routing disclaimer explains that no maintenance ticket was submitted.
+
+Connection, timeout, authentication, invalid response, and service setup previews show localized explanations and relevant recovery actions. Retry returns to the preview selector. Edit and Settings preserve the existing report. Report Another Fault asks for confirmation before clearing it. The app still validates drafts locally, and the full Settings screen is planned for Checkpoint 2.8.
+
 ## Branding and startup
 
 The Checkpoint 2.4 mark uses a white campus building with a triangular roof and three columns, a white wrench, a dark teal accent, and a primary teal tile. The English tagline is “Report. Review. Route.” The Bahasa Melayu tagline is “Lapor. Semak. Salur.”

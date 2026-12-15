@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -6,10 +7,18 @@ import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/app_card.dart';
 import '../../shared/widgets/app_text_field.dart';
 import '../../shared/widgets/primary_button.dart';
+import '../triage/preview/triage_preview_flow.dart';
 import 'widgets/reporting_tips.dart';
 
 class ReportScreen extends StatefulWidget {
-  const ReportScreen({super.key});
+  const ReportScreen({
+    super.key,
+    required this.onHome,
+    required this.onOpenSettings,
+  });
+
+  final VoidCallback onHome;
+  final VoidCallback onOpenSettings;
 
   @override
   State<ReportScreen> createState() => _ReportScreenState();
@@ -26,6 +35,7 @@ class _ReportScreenState extends State<ReportScreen> {
 
   bool _attemptedAnalysis = false;
   bool _showConfirmation = false;
+  bool _previewOpen = false;
 
   @override
   void dispose() {
@@ -104,6 +114,30 @@ class _ReportScreenState extends State<ReportScreen> {
       _attemptedAnalysis = false;
       _showConfirmation = false;
     });
+  }
+
+  Future<void> _openPreview() async {
+    if (!kDebugMode || _previewOpen || !_showConfirmation) return;
+    _previewOpen = true;
+    final TriagePreviewExit? exit;
+    try {
+      exit = await Navigator.of(context).push<TriagePreviewExit>(
+        MaterialPageRoute(builder: (_) => const TriagePreviewFlow()),
+      );
+    } finally {
+      _previewOpen = false;
+    }
+    if (!mounted) return;
+    switch (exit) {
+      case TriagePreviewExit.home:
+        widget.onHome();
+      case TriagePreviewExit.settings:
+        widget.onOpenSettings();
+      case TriagePreviewExit.newReport:
+        await _confirmClear();
+      case null:
+        break;
+    }
   }
 
   @override
@@ -273,6 +307,15 @@ class _ReportScreenState extends State<ReportScreen> {
                           ),
                         ],
                       ),
+                    ),
+                  ),
+                if (kDebugMode && _showConfirmation)
+                  OutlinedButton.icon(
+                    onPressed: _openPreview,
+                    icon: const Icon(Icons.preview_outlined),
+                    label: Text(
+                      strings.openTriagePreview,
+                      textAlign: TextAlign.center,
                     ),
                   ),
               ],

@@ -425,6 +425,342 @@ abstract class AppLocalizations {
   /// **'Analyzing your report'**
   String get analyzingReport;
 
+  /// No description provided for @analyzingReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing Report'**
+  String get analyzingReportTitle;
+
+  /// No description provided for @processingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Identifying the fault category, priority and appropriate maintenance unit.'**
+  String get processingDescription;
+
+  /// No description provided for @processingReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing report...'**
+  String get processingReport;
+
+  /// No description provided for @cancelAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Analysis'**
+  String get cancelAnalysis;
+
+  /// No description provided for @triagePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'UI Preview'**
+  String get triagePreview;
+
+  /// No description provided for @triagePreviewNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Predefined sample data. Your report has not been sent or analyzed.'**
+  String get triagePreviewNotice;
+
+  /// No description provided for @previewWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a sample outcome'**
+  String get previewWaiting;
+
+  /// No description provided for @previewProcessingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen previews how analysis will identify the fault category, priority and maintenance unit.'**
+  String get previewProcessingDescription;
+
+  /// No description provided for @openTriagePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Open UI Preview'**
+  String get openTriagePreview;
+
+  /// No description provided for @previewOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample outcome'**
+  String get previewOutcome;
+
+  /// No description provided for @showPreviewOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Sample Outcome'**
+  String get showPreviewOutcome;
+
+  /// No description provided for @suggestedMaintenanceUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested Maintenance Unit'**
+  String get suggestedMaintenanceUnit;
+
+  /// No description provided for @electricalMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Electrical Maintenance'**
+  String get electricalMaintenance;
+
+  /// No description provided for @plumbingMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Plumbing Maintenance'**
+  String get plumbingMaintenance;
+
+  /// No description provided for @facilitiesMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Facilities Maintenance'**
+  String get facilitiesMaintenance;
+
+  /// No description provided for @notAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Assigned'**
+  String get notAssigned;
+
+  /// No description provided for @manualReviewNotRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual Review Not Required'**
+  String get manualReviewNotRequired;
+
+  /// No description provided for @manualReviewExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional information may be needed before routing this report.'**
+  String get manualReviewExplanation;
+
+  /// No description provided for @editReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Report'**
+  String get editReport;
+
+  /// No description provided for @routingDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Routing suggestion only. No maintenance ticket has been submitted.'**
+  String get routingDisclaimer;
+
+  /// No description provided for @analysisError.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis Error'**
+  String get analysisError;
+
+  /// No description provided for @unableToConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to Connect'**
+  String get unableToConnect;
+
+  /// No description provided for @connectionErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The CampusFix AI service could not be reached. Check your network connection and service settings.'**
+  String get connectionErrorDescription;
+
+  /// No description provided for @requestTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Timed Out'**
+  String get requestTimedOut;
+
+  /// No description provided for @timeoutErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The service took too long to respond. Please try again.'**
+  String get timeoutErrorDescription;
+
+  /// No description provided for @authenticationErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The service could not authenticate your request. Check the API token in Settings.'**
+  String get authenticationErrorDescription;
+
+  /// No description provided for @invalidAiResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid AI Response'**
+  String get invalidAiResponse;
+
+  /// No description provided for @invalidAiResponseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The returned result could not be validated. No classification has been displayed.'**
+  String get invalidAiResponseDescription;
+
+  /// No description provided for @serviceNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Not Configured'**
+  String get serviceNotConfigured;
+
+  /// No description provided for @notConfiguredDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure the service URL and API token before analyzing a report.'**
+  String get notConfiguredDescription;
+
+  /// No description provided for @originalReportAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your original report is still available to edit.'**
+  String get originalReportAvailable;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get openSettings;
+
+  /// No description provided for @previewElectricalHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Electrical · High'**
+  String get previewElectricalHigh;
+
+  /// No description provided for @previewElectricalLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Block A, ground-floor corridor'**
+  String get previewElectricalLocation;
+
+  /// No description provided for @previewElectricalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoke is coming from the electrical panel beside the stairwell.'**
+  String get previewElectricalDescription;
+
+  /// No description provided for @previewElectricalSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoke reported at the electrical panel beside the stairwell.'**
+  String get previewElectricalSummary;
+
+  /// No description provided for @previewPlumbingMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Plumbing · Medium'**
+  String get previewPlumbingMedium;
+
+  /// No description provided for @previewPlumbingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Block B, second-floor washroom'**
+  String get previewPlumbingLocation;
+
+  /// No description provided for @previewPlumbingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Water is pooling under the sink. The pipe below it is dripping.'**
+  String get previewPlumbingDescription;
+
+  /// No description provided for @previewPlumbingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'A pipe is dripping beneath the washroom sink and water is pooling below it.'**
+  String get previewPlumbingSummary;
+
+  /// No description provided for @previewFacilitiesLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Facilities · Low'**
+  String get previewFacilitiesLow;
+
+  /// No description provided for @previewFacilitiesLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Library, study room 3'**
+  String get previewFacilitiesLocation;
+
+  /// No description provided for @previewFacilitiesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A cupboard door in the study room has a loose hinge.'**
+  String get previewFacilitiesDescription;
+
+  /// No description provided for @previewFacilitiesSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'A study room cupboard door has a loose hinge.'**
+  String get previewFacilitiesSummary;
+
+  /// No description provided for @previewUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown category and priority'**
+  String get previewUnknown;
+
+  /// No description provided for @previewUnknownLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Block C, east entrance'**
+  String get previewUnknownLocation;
+
+  /// No description provided for @previewUnknownDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'There is a problem near the east entrance. I did not see what broke.'**
+  String get previewUnknownDescription;
+
+  /// No description provided for @previewUnknownSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'A problem was reported near the east entrance. The affected equipment and symptoms were not specified.'**
+  String get previewUnknownSummary;
+
+  /// No description provided for @previewUnknownPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Electrical · Unknown priority'**
+  String get previewUnknownPriority;
+
+  /// No description provided for @previewUnknownPriorityLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Science block, stair landing'**
+  String get previewUnknownPriorityLocation;
+
+  /// No description provided for @previewUnknownPriorityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'One light on the stair landing flickers. I could not check the other lights.'**
+  String get previewUnknownPriorityDescription;
+
+  /// No description provided for @previewUnknownPrioritySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'One stair landing light flickers. The condition of the other lights is unknown.'**
+  String get previewUnknownPrioritySummary;
+
+  /// No description provided for @previewKnownReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Facilities · Low · Manual review'**
+  String get previewKnownReview;
+
+  /// No description provided for @previewKnownReviewLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cafeteria, north seating area'**
+  String get previewKnownReviewLocation;
+
+  /// No description provided for @previewKnownReviewDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'One unoccupied chair has a loose backrest. I did not note its table number.'**
+  String get previewKnownReviewDescription;
+
+  /// No description provided for @previewKnownReviewSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'An unoccupied chair has a loose backrest. Its table number was not reported.'**
+  String get previewKnownReviewSummary;
+
   /// No description provided for @analysisComplete.
   ///
   /// In en, this message translates to:

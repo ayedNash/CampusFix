@@ -61,7 +61,10 @@ class _AppShellState extends State<AppShell> {
         index: _destination.index,
         children: [
           HomeScreen(onReport: () => _select(_Destination.report)),
-          const ReportScreen(),
+          ReportScreen(
+            onHome: () => _select(_Destination.home),
+            onOpenSettings: () => _select(_Destination.settings),
+          ),
           SettingsScreen(settings: widget.settings),
         ],
       ),
