@@ -167,7 +167,7 @@ void main() {
       expect(_value(tester, 'report'), description);
       await _selectTab(tester, 'Settings');
       await _tap(tester, 'Bahasa Melayu');
-      await _tap(tester, 'Gelap');
+      await _tap(tester, 'Mod Gelap');
       await _selectTab(tester, 'Laporan');
 
       expect(_value(tester, 'location'), '  Blok A / Room 204  ');

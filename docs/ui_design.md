@@ -6,7 +6,7 @@ CampusFix uses a teal Material 3 palette anchored by `#0F766E`. Light and dark c
 
 Checkpoint 2.5 uses the original campus building and maintenance wrench in the Home app bar. The app bar includes the localized tagline where it fits and a Settings shortcut. The welcome copy leads into a teal reporting card with a 52dp primary action. Electrical, Plumbing and Facilities cards wrap into fewer columns on narrower screens and at larger text sizes. The workflow is marked as planned, followed by a notice that directs users to campus security or emergency services for immediate hazards.
 
-The Material 3 navigation bar defaults to Home. The Report tab and the reporting card open the same fault report form. Temporary Settings applies language and appearance immediately using session state. Controls wrap, pages scroll, and system text scaling remains enabled. The foundation preview is retained for tests.
+The Material 3 navigation bar defaults to Home. The Report tab and the reporting card open the same fault report form. Settings applies language and appearance immediately using session state. Controls wrap, pages scroll, and system text scaling remains enabled. The foundation preview is retained for tests.
 
 ## Fault report form
 
@@ -26,7 +26,15 @@ Checkpoint 2.7 provides an indeterminate progress indicator, a spoken status lab
 
 The result uses text and icons alongside category and priority colours. It shows the supplied suggested maintenance unit, a wrapping summary, and whether manual review is needed. Unknown values and unassigned units have explicit labels. The routing disclaimer explains that no maintenance ticket was submitted.
 
-Connection, timeout, authentication, invalid response, and service setup previews show localized explanations and relevant recovery actions. Retry returns to the preview selector. Edit and Settings preserve the existing report. Report Another Fault asks for confirmation before clearing it. The app still validates drafts locally, and the full Settings screen is planned for Checkpoint 2.8.
+Connection, timeout, authentication, invalid response, and service setup previews show localized explanations and relevant recovery actions. Retry returns to the preview selector. The connection, authentication and service setup previews open the same Settings tab from their recovery action. Edit and Settings preserve the existing report. Report Another Fault asks for confirmation before clearing it.
+
+## Settings
+
+The Settings page scrolls within the shell and constrains its width on wider screens. Service fields use single-line inputs and localized validation. The token has a localized visibility toggle and returns to masked mode after a successful save. HTTP displays a text warning alongside its icon. Status uses text and a live region, and the disabled Test Connection action includes an explanation.
+
+English and Bahasa Melayu use native language names. System, Light, and Dark share the global appearance state, with wrapping selection chips for narrow screens and larger text. About reuses the original logo and shows the version from Flutter's `FLUTTER_BUILD_NAME` and `FLUTTER_BUILD_NUMBER` defines. Keep the test and fallback values consistent with `pubspec.yaml` when changing the version.
+
+Reset Settings asks for confirmation, clears the draft and saved configuration, hides the token, and restores English and System. Cancel keeps the current settings. The unfinished report stays in its own tab throughout.
 
 ## Branding and startup
 

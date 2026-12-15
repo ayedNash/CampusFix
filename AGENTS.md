@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. The current implementation is Phase 2, Checkpoint 2.7.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. The current implementation is Phase 2, Checkpoint 2.8.
 
 | Phase | Scope |
 | --- | --- |
@@ -74,7 +74,9 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 - The application shell owns the localized Home, Report and Settings navigation. The foundation preview is retained for component and local validation regression tests. See [architecture](docs/architecture.md) and [UI design](docs/ui_design.md).
 - Keep the Report draft in memory for the app session. Require non-blank `location` and `report`, trim their edges for the prepared values, and preserve what the user typed. Analyze confirms local validation. Clear requires confirmation and resets both fields and their feedback.
 - Keep the Checkpoint 2.7 processing, result, and error screens presentation-only. Restrict the explicitly labelled sample workflow to debug builds and keep its fixtures separate from report drafts. Display the supplied result fields and treat unknown category or priority as a review state in the fixtures.
-- Checkpoint 2.8 requires explicit approval before completing the Settings screen. Final navigation and preference persistence are planned for 2.9. Implement production response validation and mock and live services only in their authorized phases.
+- Keep the Settings configuration draft and the last locally validated save in session memory. Validate an HTTP or HTTPS base URL, an API token, and a model identifier before replacing a save. Keep the token masked by default, use dummy credentials for development, and keep token values out of diagnostics, files, and screenshots.
+- Settings displays Not Configured or Configured — Not Tested. Keep Test Connection disabled until Phase 4. Confirm before resetting Settings, restore English and System, and preserve the Report draft.
+- Checkpoint 2.9 requires explicit approval for final navigation and language and appearance preference persistence. Production response validation, mock services, live requests, connection testing, and secure token storage belong to their authorized phases.
 
 ## Branding and startup
 

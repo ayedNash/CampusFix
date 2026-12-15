@@ -881,6 +881,252 @@ abstract class AppLocalizations {
   /// **'Save Settings'**
   String get saveSettings;
 
+  /// No description provided for @settingsIntroduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your service connection and application preferences.'**
+  String get settingsIntroduction;
+
+  /// No description provided for @serviceConfiguration.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Configuration'**
+  String get serviceConfiguration;
+
+  /// No description provided for @serviceBaseUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Base URL'**
+  String get serviceBaseUrl;
+
+  /// No description provided for @serviceBaseUrlExample.
+  ///
+  /// In en, this message translates to:
+  /// **'https://campusfix.example'**
+  String get serviceBaseUrlExample;
+
+  /// No description provided for @serviceBaseUrlHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the base URL provided by your service host.'**
+  String get serviceBaseUrlHelper;
+
+  /// No description provided for @serviceBaseUrlRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a service base URL.'**
+  String get serviceBaseUrlRequired;
+
+  /// No description provided for @serviceBaseUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid HTTP or HTTPS base URL.'**
+  String get serviceBaseUrlInvalid;
+
+  /// No description provided for @serviceBaseUrlEndpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the base URL without /api/chat/completions.'**
+  String get serviceBaseUrlEndpoint;
+
+  /// No description provided for @httpServiceWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTP does not encrypt credentials or report data.'**
+  String get httpServiceWarning;
+
+  /// No description provided for @apiToken.
+  ///
+  /// In en, this message translates to:
+  /// **'API Token'**
+  String get apiToken;
+
+  /// No description provided for @apiTokenHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Use dummy credentials during this development stage.'**
+  String get apiTokenHelper;
+
+  /// No description provided for @apiTokenRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an API token.'**
+  String get apiTokenRequired;
+
+  /// No description provided for @apiTokenInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a token without internal spaces or control characters.'**
+  String get apiTokenInvalid;
+
+  /// No description provided for @showApiToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Show API token'**
+  String get showApiToken;
+
+  /// No description provided for @hideApiToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide API token'**
+  String get hideApiToken;
+
+  /// No description provided for @modelIdentifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Model Identifier'**
+  String get modelIdentifier;
+
+  /// No description provided for @modelIdentifierExample.
+  ///
+  /// In en, this message translates to:
+  /// **'campusfix-triage'**
+  String get modelIdentifierExample;
+
+  /// No description provided for @modelIdentifierHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the exact model ID provided by your service host.'**
+  String get modelIdentifierHelper;
+
+  /// No description provided for @modelIdentifierRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a model identifier.'**
+  String get modelIdentifierRequired;
+
+  /// No description provided for @serviceConfigurationSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration saved for this session. Connection has not been tested.'**
+  String get serviceConfigurationSaved;
+
+  /// No description provided for @connectionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection Status'**
+  String get connectionStatus;
+
+  /// No description provided for @notConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Configured'**
+  String get notConfigured;
+
+  /// No description provided for @configuredNotTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Configured — Not Tested'**
+  String get configuredNotTested;
+
+  /// No description provided for @unsavedServiceChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved configuration changes.'**
+  String get unsavedServiceChanges;
+
+  /// No description provided for @testConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Connection'**
+  String get testConnection;
+
+  /// No description provided for @testConnectionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection testing will be available after live service integration.'**
+  String get testConnectionUnavailable;
+
+  /// No description provided for @languagePreferenceHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the language used throughout CampusFix.'**
+  String get languagePreferenceHelper;
+
+  /// No description provided for @appearancePreferenceHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a theme or follow your device settings.'**
+  String get appearancePreferenceHelper;
+
+  /// No description provided for @systemAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get systemAppearance;
+
+  /// No description provided for @lightAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get lightAppearance;
+
+  /// No description provided for @darkAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get darkAppearance;
+
+  /// No description provided for @aboutCampusFix.
+  ///
+  /// In en, this message translates to:
+  /// **'About CampusFix'**
+  String get aboutCampusFix;
+
+  /// No description provided for @applicationVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} ({buildNumber})'**
+  String applicationVersion(String version, String buildNumber);
+
+  /// No description provided for @campusFixCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'ITT632 Mobile Computing'**
+  String get campusFixCourse;
+
+  /// No description provided for @campusFixProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Campus Fault Report Triage'**
+  String get campusFixProject;
+
+  /// No description provided for @aboutCampusFixDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'CampusFix provides AI-assisted campus maintenance classification and routing suggestions.'**
+  String get aboutCampusFixDescription;
+
+  /// No description provided for @campusFixDevelopmentPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Development preview'**
+  String get campusFixDevelopmentPreview;
+
+  /// No description provided for @resetSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Settings'**
+  String get resetSettings;
+
+  /// No description provided for @resetSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset settings?'**
+  String get resetSettingsTitle;
+
+  /// No description provided for @resetSettingsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will clear the current service configuration and restore the default language and appearance.'**
+  String get resetSettingsMessage;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
   /// No description provided for @electrical.
   ///
   /// In en, this message translates to:

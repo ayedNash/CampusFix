@@ -88,7 +88,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(selectedDestination(tester), 2);
       expect(find.byType(SettingsScreen), findsOneWidget);
-      expect(find.text('Temporary settings for this session.'), findsOneWidget);
+      expect(
+        find.text(
+          'Manage your service connection and application preferences.',
+        ),
+        findsOneWidget,
+      );
       await selectDestination(tester, 'Home');
       await selectDestination(tester, 'Settings');
       expect(find.byType(SettingsScreen), findsOneWidget);
@@ -102,7 +107,10 @@ void main() {
       await selectDestination(tester, 'Settings');
       await tapVisible(tester, find.text('Bahasa Melayu'));
       expect(selectedDestination(tester), 2);
-      expect(find.text('Tetapan sementara untuk sesi ini.'), findsOneWidget);
+      expect(
+        find.text('Urus sambungan perkhidmatan dan keutamaan aplikasi anda.'),
+        findsOneWidget,
+      );
       await selectDestination(tester, 'Utama');
       expect(
         find.text('Kampus yang lebih baik bermula dengan anda.'),

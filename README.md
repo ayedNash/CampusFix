@@ -66,11 +66,13 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
 ## Current status
 
-Phase 2, Checkpoint 2.7 adds bilingual processing, triage result, and recovery screens. Open **Report a Fault**, enter a campus location and fault description, and tap **Analyze Report** to check both fields locally. In a debug build, **Open UI Preview** then opens the processing screen. Choose a predefined result or error and tap **Show Sample Outcome**. The preview uses its own sample reports and keeps the actual draft in memory.
+Phase 2, Checkpoint 2.8 adds bilingual Settings. Open it from the navigation bar or the Home shortcut. Enter a service base URL such as `https://campusfix.example`, a dummy API token, and the model identifier provided by the service host. **Save Settings** validates all three fields and keeps the last valid save in session memory. The URL must use HTTP or HTTPS and have a valid host and optional port. Deployment paths are supported. Embedded credentials, queries, fragments, and the full chat completions endpoint are rejected. HTTP shows an encryption warning.
 
-The result displays category, priority, suggested maintenance unit, summary, and manual review status. The error screens offer recovery actions appropriate to each error type. Returning from the preview, opening Settings, and retrying preserve the report. **Report Another Fault** asks before clearing the draft. Release builds provide the existing local validation confirmation. The draft and preferences reset when the app restarts.
+**Configured — Not Tested** means the last save passed local validation. **Test Connection** is disabled. English, Bahasa Melayu, and System, Light, and Dark appearance apply immediately. **About CampusFix** shows the build version, course, and routing disclaimer. **Reset Settings** asks before clearing service inputs and restoring English and System. An unfinished Report survives Settings changes and resets. Closing the application process clears the session configuration, preferences, and report draft.
 
-Checkpoint 2.8 covers the full Settings screen and requires explicit approval. Classification, response validation, and service integration are scheduled for later phases.
+In a debug build, validate a report and tap **Open UI Preview** to choose a predefined result or error. Connection, authentication, and configuration errors can open the same Settings tab. Return to Report to continue editing the original draft. Release builds provide local report validation.
+
+Checkpoint 2.9 requires explicit approval for navigation refinement and language and appearance persistence. Classification and structured response validation are scheduled for Phase 3. Live requests, connection testing, and secure token storage are scheduled for Phase 4.
 
 The official CampusFix logo remains the original campus building and maintenance wrench from Checkpoint 2.4. Home reuses the logo and the native Android splash. The localized tagline is **Report. Review. Route.** in English and **Lapor. Semak. Salur.** in Bahasa Melayu. Find the existing masters, exports, and launcher resources in the [UI design](docs/ui_design.md).
 

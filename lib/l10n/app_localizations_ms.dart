@@ -439,6 +439,146 @@ class AppLocalizationsMs extends AppLocalizations {
   String get saveSettings => 'Simpan Tetapan';
 
   @override
+  String get settingsIntroduction =>
+      'Urus sambungan perkhidmatan dan keutamaan aplikasi anda.';
+
+  @override
+  String get serviceConfiguration => 'Konfigurasi Perkhidmatan';
+
+  @override
+  String get serviceBaseUrl => 'URL Asas Perkhidmatan';
+
+  @override
+  String get serviceBaseUrlExample => 'https://campusfix.example';
+
+  @override
+  String get serviceBaseUrlHelper =>
+      'Masukkan URL asas yang diberikan oleh hos perkhidmatan anda.';
+
+  @override
+  String get serviceBaseUrlRequired => 'Masukkan URL asas perkhidmatan.';
+
+  @override
+  String get serviceBaseUrlInvalid =>
+      'Masukkan URL asas HTTP atau HTTPS yang sah.';
+
+  @override
+  String get serviceBaseUrlEndpoint =>
+      'Masukkan URL asas tanpa /api/chat/completions.';
+
+  @override
+  String get httpServiceWarning =>
+      'HTTP tidak menyulitkan bukti kelayakan atau data laporan.';
+
+  @override
+  String get apiToken => 'Token API';
+
+  @override
+  String get apiTokenHelper =>
+      'Gunakan bukti kelayakan contoh semasa peringkat pembangunan ini.';
+
+  @override
+  String get apiTokenRequired => 'Masukkan token API.';
+
+  @override
+  String get apiTokenInvalid =>
+      'Gunakan token tanpa ruang di tengah atau aksara kawalan.';
+
+  @override
+  String get showApiToken => 'Tunjukkan token API';
+
+  @override
+  String get hideApiToken => 'Sembunyikan token API';
+
+  @override
+  String get modelIdentifier => 'Pengecam Model';
+
+  @override
+  String get modelIdentifierExample => 'campusfix-triage';
+
+  @override
+  String get modelIdentifierHelper =>
+      'Gunakan ID model yang tepat daripada hos perkhidmatan.';
+
+  @override
+  String get modelIdentifierRequired => 'Masukkan pengecam model.';
+
+  @override
+  String get serviceConfigurationSaved =>
+      'Konfigurasi disimpan untuk sesi ini. Sambungan belum diuji.';
+
+  @override
+  String get connectionStatus => 'Status Sambungan';
+
+  @override
+  String get notConfigured => 'Belum Dikonfigurasi';
+
+  @override
+  String get configuredNotTested => 'Dikonfigurasi — Belum Diuji';
+
+  @override
+  String get unsavedServiceChanges =>
+      'Perubahan konfigurasi anda belum disimpan.';
+
+  @override
+  String get testConnection => 'Uji Sambungan';
+
+  @override
+  String get testConnectionUnavailable =>
+      'Ujian sambungan akan tersedia selepas integrasi perkhidmatan langsung.';
+
+  @override
+  String get languagePreferenceHelper =>
+      'Pilih bahasa yang digunakan dalam CampusFix.';
+
+  @override
+  String get appearancePreferenceHelper =>
+      'Pilih tema atau ikut tetapan peranti anda.';
+
+  @override
+  String get systemAppearance => 'Ikut Sistem';
+
+  @override
+  String get lightAppearance => 'Mod Cerah';
+
+  @override
+  String get darkAppearance => 'Mod Gelap';
+
+  @override
+  String get aboutCampusFix => 'Tentang CampusFix';
+
+  @override
+  String applicationVersion(String version, String buildNumber) {
+    return 'Versi $version ($buildNumber)';
+  }
+
+  @override
+  String get campusFixCourse => 'ITT632 Mobile Computing';
+
+  @override
+  String get campusFixProject => 'Penilaian Laporan Kerosakan Kampus';
+
+  @override
+  String get aboutCampusFixDescription =>
+      'CampusFix menyediakan pengelasan dan cadangan penyaluran penyelenggaraan kampus berbantukan AI.';
+
+  @override
+  String get campusFixDevelopmentPreview => 'Pratonton pembangunan';
+
+  @override
+  String get resetSettings => 'Tetapkan Semula Tetapan';
+
+  @override
+  String get resetSettingsTitle => 'Tetapkan semula tetapan?';
+
+  @override
+  String get resetSettingsMessage =>
+      'Tindakan ini akan mengosongkan konfigurasi perkhidmatan semasa dan memulihkan bahasa serta paparan lalai.';
+
+  @override
+  String get reset => 'Tetapkan Semula';
+
+  @override
   String get electrical => 'Elektrik';
 
   @override

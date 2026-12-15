@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 
 class SettingsController extends ChangeNotifier {
-  Locale _locale = const Locale('en');
+  static const _defaultLocale = Locale('en');
+  Locale _locale = _defaultLocale;
   ThemeMode _themeMode = ThemeMode.system;
 
   Locale get locale => _locale;
@@ -21,6 +22,13 @@ class SettingsController extends ChangeNotifier {
   void setThemeMode(ThemeMode mode) {
     if (_themeMode == mode) return;
     _themeMode = mode;
+    notifyListeners();
+  }
+
+  void reset() {
+    if (_locale == _defaultLocale && _themeMode == ThemeMode.system) return;
+    _locale = _defaultLocale;
+    _themeMode = ThemeMode.system;
     notifyListeners();
   }
 }

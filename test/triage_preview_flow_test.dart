@@ -1,4 +1,5 @@
 import 'package:campus_fix/app/app.dart';
+import 'package:campus_fix/features/settings/settings_screen.dart';
 import 'package:campus_fix/features/triage/preview/triage_preview_flow.dart';
 import 'package:campus_fix/features/triage/processing_screen.dart';
 import 'package:campus_fix/features/triage/result_screen.dart';
@@ -136,6 +137,8 @@ void main() {
       );
       await _tap(tester, find.text('Show Sample Outcome'));
       await _tap(tester, find.text('Open Settings'));
+      expect(find.byType(SettingsScreen), findsOneWidget);
+      expect(find.text('Service Configuration'), findsOneWidget);
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         2,
@@ -152,6 +155,31 @@ void main() {
     },
     skip: !kDebugMode,
   );
+
+  for (final outcome in ['Authentication Failed', 'Service Not Configured']) {
+    testWidgets(
+      '$outcome opens the existing Settings screen and keeps the report',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(900, 1000);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        addTearDown(tester.view.resetPhysicalSize);
+        await _validateDraft(tester);
+        await _open(tester);
+        await _choose(tester, outcome);
+        await _tap(tester, find.text('Open Settings'));
+        expect(find.byType(SettingsScreen), findsOneWidget);
+        expect(find.text('Service Configuration'), findsOneWidget);
+        expect(
+          Navigator.of(tester.element(find.byType(SettingsScreen))).canPop(),
+          isFalse,
+        );
+        await _tab(tester, 'Report');
+        _expectDraft(tester);
+      },
+      skip: !kDebugMode,
+    );
+  }
 
   testWidgets(
     'Samples stay separate and Home and confirmed New Report handle the draft',

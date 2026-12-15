@@ -444,6 +444,144 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveSettings => 'Save Settings';
 
   @override
+  String get settingsIntroduction =>
+      'Manage your service connection and application preferences.';
+
+  @override
+  String get serviceConfiguration => 'Service Configuration';
+
+  @override
+  String get serviceBaseUrl => 'Service Base URL';
+
+  @override
+  String get serviceBaseUrlExample => 'https://campusfix.example';
+
+  @override
+  String get serviceBaseUrlHelper =>
+      'Enter the base URL provided by your service host.';
+
+  @override
+  String get serviceBaseUrlRequired => 'Enter a service base URL.';
+
+  @override
+  String get serviceBaseUrlInvalid => 'Enter a valid HTTP or HTTPS base URL.';
+
+  @override
+  String get serviceBaseUrlEndpoint =>
+      'Enter the base URL without /api/chat/completions.';
+
+  @override
+  String get httpServiceWarning =>
+      'HTTP does not encrypt credentials or report data.';
+
+  @override
+  String get apiToken => 'API Token';
+
+  @override
+  String get apiTokenHelper =>
+      'Use dummy credentials during this development stage.';
+
+  @override
+  String get apiTokenRequired => 'Enter an API token.';
+
+  @override
+  String get apiTokenInvalid =>
+      'Use a token without internal spaces or control characters.';
+
+  @override
+  String get showApiToken => 'Show API token';
+
+  @override
+  String get hideApiToken => 'Hide API token';
+
+  @override
+  String get modelIdentifier => 'Model Identifier';
+
+  @override
+  String get modelIdentifierExample => 'campusfix-triage';
+
+  @override
+  String get modelIdentifierHelper =>
+      'Use the exact model ID provided by your service host.';
+
+  @override
+  String get modelIdentifierRequired => 'Enter a model identifier.';
+
+  @override
+  String get serviceConfigurationSaved =>
+      'Configuration saved for this session. Connection has not been tested.';
+
+  @override
+  String get connectionStatus => 'Connection Status';
+
+  @override
+  String get notConfigured => 'Not Configured';
+
+  @override
+  String get configuredNotTested => 'Configured — Not Tested';
+
+  @override
+  String get unsavedServiceChanges => 'You have unsaved configuration changes.';
+
+  @override
+  String get testConnection => 'Test Connection';
+
+  @override
+  String get testConnectionUnavailable =>
+      'Connection testing will be available after live service integration.';
+
+  @override
+  String get languagePreferenceHelper =>
+      'Choose the language used throughout CampusFix.';
+
+  @override
+  String get appearancePreferenceHelper =>
+      'Choose a theme or follow your device settings.';
+
+  @override
+  String get systemAppearance => 'System';
+
+  @override
+  String get lightAppearance => 'Light';
+
+  @override
+  String get darkAppearance => 'Dark';
+
+  @override
+  String get aboutCampusFix => 'About CampusFix';
+
+  @override
+  String applicationVersion(String version, String buildNumber) {
+    return 'Version $version ($buildNumber)';
+  }
+
+  @override
+  String get campusFixCourse => 'ITT632 Mobile Computing';
+
+  @override
+  String get campusFixProject => 'Campus Fault Report Triage';
+
+  @override
+  String get aboutCampusFixDescription =>
+      'CampusFix provides AI-assisted campus maintenance classification and routing suggestions.';
+
+  @override
+  String get campusFixDevelopmentPreview => 'Development preview';
+
+  @override
+  String get resetSettings => 'Reset Settings';
+
+  @override
+  String get resetSettingsTitle => 'Reset settings?';
+
+  @override
+  String get resetSettingsMessage =>
+      'This will clear the current service configuration and restore the default language and appearance.';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
   String get electrical => 'Electrical';
 
   @override
