@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. The current implementation is Phase 2, Checkpoint 2.9.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 3 is authorized through Checkpoint 3.1 only. Final Phase 2 manual QA is tracked independently by the user.
 
 | Phase | Scope |
 | --- | --- |
@@ -79,6 +79,12 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 - Settings displays Not Configured or Configured — Not Tested. Keep Test Connection disabled until Phase 4. Confirm before resetting Settings, restore English and System, and preserve the Report draft.
 - Within the shell, Android Back from Report or Settings selects Home and preserves the tab state. Back on Home follows Android behavior. Back dismisses the current preview or dialog first. The preview uses one route and returns to the existing Report or Settings tab.
 - Checkpoint 2.10 requires explicit approval and its own brief. Production response validation, mock services, live requests, connection testing, and secure token storage belong to their authorized phases.
+
+## Phase 3 domain models
+
+- Checkpoint 3.1 adds pure Dart models in `lib/models/` and unit tests in `test/unit/models/`. `FaultReport` trims the edges of required `location` and `report` strings and rejects blank values without exposing input in errors.
+- Use the canonical lowercase `FaultCategory` and `FaultPriority` enum names. `TriageResult` stores the supplied typed fields, including nullable `assignedUnit`. Routing and service response validation belong to Checkpoints 3.2 and 3.3.
+- Keep the Report form and debug preview on their Phase 2 presentation paths until UI integration in Checkpoints 3.7 and 3.8. Checkpoint 3.2 requires explicit approval.
 
 ## Branding and startup
 

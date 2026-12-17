@@ -1,5 +1,27 @@
 # CampusFix architecture
 
+## Checkpoint 3.1 domain models
+
+Phase 3 is authorized through Checkpoint 3.1. Final Phase 2 manual QA is tracked independently by the user.
+
+- `lib/models/fault_report.dart` defines an immutable input with required `String location` and `String report`. Construction trims surrounding whitespace and rejects either blank field with an `ArgumentError` that identifies the field without including user text. It preserves internal whitespace, line breaks, punctuation, and Unicode. Any non-blank description is accepted regardless of length or language.
+- `lib/models/enums/fault_category.dart` defines `electrical`, `plumbing`, `facilities`, and `unknown`. `lib/models/enums/fault_priority.dart` defines `low`, `medium`, `high`, and `unknown`. The lowercase enum names are the canonical identifiers. `unknown` expresses uncertainty. The future parser must reject unsupported identifiers.
+- `lib/models/triage_result.dart` defines an immutable typed output. Its constructor retains all supplied values. Validating a service response requires a separate boundary check.
+
+| Dart property | Type | Future JSON field |
+| --- | --- | --- |
+| `category` | `FaultCategory` | `category` |
+| `priority` | `FaultPriority` | `priority` |
+| `assignedUnit` | `String?` | `assigned_unit` |
+| `summary` | `String` | `summary` |
+| `needsReview` | `bool` | `needs_review` |
+
+The future contract requires a null assigned unit for an unknown category and the approved unit for each known category. Either unknown classification requires manual review. A known category and priority can also require review. The summary must be non-empty and grounded in the original report. Checkpoint 3.2 reviews the provisional maintenance units and adds routing. Checkpoint 3.3 handles structured response parsing and validation.
+
+The models are pure Dart, independent of Flutter, localization, navigation, settings, storage, service communication, and preview controls. Classification, routing, JSON handling, services, asynchronous triage, and persistence are deferred. Unit tests live in `test/unit/models/`.
+
+`PreviewResult` and the presentation enums `TriageCategory` and `TriagePriority` temporarily duplicate the domain output fields and classifications. `ResultScreen` takes those presentation fields individually, and the Report form performs its own localized validation. Checkpoints 3.7 and 3.8 will migrate the Report and result paths to domain-backed application data. The debug preview still draws from fixed localized fixtures independently of the user draft.
+
 ## Checkpoint 2.9
 
 `lib/main.dart` initializes Flutter bindings and supplies a `PreferencesService` to `CampusFixApp`. The root owns one `SettingsController` and listens for settings changes. The existing Flutter splash covers preference loading. The first Home frame uses the restored locale and theme, with a three-second read limit and English/System fallback on failure. The localized storage notice appears after startup.
