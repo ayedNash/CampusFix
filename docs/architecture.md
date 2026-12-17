@@ -1,8 +1,14 @@
 # CampusFix architecture
 
+## Checkpoint 3.2 routing and structural validation
+
+`lib/models/contracts/maintenance_routing_table.dart` is the authoritative domain lookup for provisional logical maintenance units. Its exhaustive category switch and exact string comparison keep routing independent of translations. Official campus department names remain subject to group confirmation.
+
+`lib/models/contracts/triage_contract.dart` uses that lookup to validate typed `TriageResult` values and returns ordered, unmodifiable violations defined in `triage_contract_violation.dart`. Assignment, manual review and non-blank summary checks preserve the supplied result. The contract checks structure. Summary grounding still requires semantic judgment. The six existing debug result fixtures satisfy these structural rules in both locales. See the [classification contract](classification_contract.md) and tests in `test/unit/models/contracts/`.
+
 ## Checkpoint 3.1 domain models
 
-Phase 3 is authorized through Checkpoint 3.1. Final Phase 2 manual QA is tracked independently by the user.
+Phase 3 is authorized through Checkpoint 3.2. Final Phase 2 manual QA is tracked independently by the user.
 
 - `lib/models/fault_report.dart` defines an immutable input with required `String location` and `String report`. Construction trims surrounding whitespace and rejects either blank field with an `ArgumentError` that identifies the field without including user text. It preserves internal whitespace, line breaks, punctuation, and Unicode. Any non-blank description is accepted regardless of length or language.
 - `lib/models/enums/fault_category.dart` defines `electrical`, `plumbing`, `facilities`, and `unknown`. `lib/models/enums/fault_priority.dart` defines `low`, `medium`, `high`, and `unknown`. The lowercase enum names are the canonical identifiers. `unknown` expresses uncertainty. The future parser must reject unsupported identifiers.
@@ -16,9 +22,9 @@ Phase 3 is authorized through Checkpoint 3.1. Final Phase 2 manual QA is tracked
 | `summary` | `String` | `summary` |
 | `needsReview` | `bool` | `needs_review` |
 
-The future contract requires a null assigned unit for an unknown category and the approved unit for each known category. Either unknown classification requires manual review. A known category and priority can also require review. The summary must be non-empty and grounded in the original report. Checkpoint 3.2 reviews the provisional maintenance units and adds routing. Checkpoint 3.3 handles structured response parsing and validation.
+The contract requires a null assigned unit for an unknown category and the approved unit for each known category. Either unknown classification requires manual review. A known category and priority can also require review. The summary must be non-empty and grounded in the original report. Checkpoint 3.3 will add structured response parsing and validation at the service boundary.
 
-The models are pure Dart, independent of Flutter, localization, navigation, settings, storage, service communication, and preview controls. Classification, routing, JSON handling, services, asynchronous triage, and persistence are deferred. Unit tests live in `test/unit/models/`.
+The models are pure Dart, independent of Flutter, localization, navigation, settings, storage, service communication, and preview controls. Classification, JSON handling, services, asynchronous triage, and persistence are deferred. Unit tests live in `test/unit/models/`.
 
 `PreviewResult` and the presentation enums `TriageCategory` and `TriagePriority` temporarily duplicate the domain output fields and classifications. `ResultScreen` takes those presentation fields individually, and the Report form performs its own localized validation. Checkpoints 3.7 and 3.8 will migrate the Report and result paths to domain-backed application data. The debug preview still draws from fixed localized fixtures independently of the user draft.
 
@@ -57,4 +63,4 @@ Token values exist in session memory only. The editing controller redacts its di
 
 Later phases will separate the report screens, triage logic and service communication. The private AI service will use Open WebUI and Ollama in Docker over a private network. Phase 4 will append `/api/chat/completions` to the runtime base URL and send a POST request with Bearer authentication and the configured model identifier. The client will send `location` and `report`, decode the structured response, validate it against the assignment contract, and display the result. English and Bahasa Melayu are the planned report languages. See [project instructions](../AGENTS.md) for the response fields, routing table and credential handling.
 
-The Home workflow describes planned triage. Live service integration and maintenance routing belong to later phases.
+The Home workflow describes planned triage. Live service integration and maintenance dispatch belong to later phases.

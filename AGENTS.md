@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 3 is authorized through Checkpoint 3.1 only. Final Phase 2 manual QA is tracked independently by the user.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 3 is authorized through Checkpoint 3.2 only. Final Phase 2 manual QA is tracked independently by the user.
 
 | Phase | Scope |
 | --- | --- |
@@ -83,8 +83,8 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 ## Phase 3 domain models
 
 - Checkpoint 3.1 adds pure Dart models in `lib/models/` and unit tests in `test/unit/models/`. `FaultReport` trims the edges of required `location` and `report` strings and rejects blank values without exposing input in errors.
-- Use the canonical lowercase `FaultCategory` and `FaultPriority` enum names. `TriageResult` stores the supplied typed fields, including nullable `assignedUnit`. Routing and service response validation belong to Checkpoints 3.2 and 3.3.
-- Keep the Report form and debug preview on their Phase 2 presentation paths until UI integration in Checkpoints 3.7 and 3.8. Checkpoint 3.2 requires explicit approval.
+- Use the canonical lowercase `FaultCategory` and `FaultPriority` enum names. `TriageResult` stores the supplied typed fields, including nullable `assignedUnit`. Checkpoint 3.2 centralizes provisional routing in `lib/models/contracts/maintenance_routing_table.dart` and validates typed output in `triage_contract.dart`, with identifiers in `triage_contract_violation.dart`. Confirm official department names with the group. See the [classification contract](docs/classification_contract.md).
+- Keep the Report form and debug preview on their Phase 2 presentation paths until UI integration in Checkpoints 3.7 and 3.8. Checkpoint 3.3 covers JSON parsing and requires explicit approval.
 
 ## Branding and startup
 
