@@ -371,17 +371,65 @@ abstract class AppLocalizations {
   /// **'Mention any immediate safety concerns.'**
   String get reportingTipSafety;
 
-  /// No description provided for @reportValidated.
+  /// No description provided for @mockAnalysisMode.
   ///
   /// In en, this message translates to:
-  /// **'Report Validated'**
-  String get reportValidated;
+  /// **'Mock Analysis Mode'**
+  String get mockAnalysisMode;
 
-  /// No description provided for @reportValidatedMessage.
+  /// No description provided for @mockAnalysisDescription.
   ///
   /// In en, this message translates to:
-  /// **'Your report is ready for analysis. No AI request has been sent.'**
-  String get reportValidatedMessage;
+  /// **'Reports are analyzed using offline classification rules. The live AI service is not connected.'**
+  String get mockAnalysisDescription;
+
+  /// No description provided for @mockAnalysisCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock analysis completed'**
+  String get mockAnalysisCompleted;
+
+  /// No description provided for @mockAnalysisFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock analysis failed'**
+  String get mockAnalysisFailed;
+
+  /// No description provided for @mockConfigFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The simulation returned a configuration failure.'**
+  String get mockConfigFailure;
+
+  /// No description provided for @mockConnectionFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The simulation returned a connection failure.'**
+  String get mockConnectionFailure;
+
+  /// No description provided for @mockAuthenticationFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The simulation returned an authentication failure.'**
+  String get mockAuthenticationFailure;
+
+  /// No description provided for @reportServiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis is temporarily unavailable.'**
+  String get reportServiceUnavailable;
+
+  /// No description provided for @reportUnexpectedFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected service issue prevented analysis.'**
+  String get reportUnexpectedFailure;
+
+  /// No description provided for @reportAnalysisCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis cancelled. Your draft is still available.'**
+  String get reportAnalysisCancelled;
 
   /// No description provided for @clearReport.
   ///
@@ -458,7 +506,7 @@ abstract class AppLocalizations {
   /// No description provided for @triagePreviewNotice.
   ///
   /// In en, this message translates to:
-  /// **'Predefined sample data. Your report has not been sent or analyzed.'**
+  /// **'This preview uses predefined samples separately from your report.'**
   String get triagePreviewNotice;
 
   /// No description provided for @previewWaiting.

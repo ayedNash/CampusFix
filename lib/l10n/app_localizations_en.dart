@@ -164,11 +164,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportingTipSafety => 'Mention any immediate safety concerns.';
 
   @override
-  String get reportValidated => 'Report Validated';
+  String get mockAnalysisMode => 'Mock Analysis Mode';
 
   @override
-  String get reportValidatedMessage =>
-      'Your report is ready for analysis. No AI request has been sent.';
+  String get mockAnalysisDescription =>
+      'Reports are analyzed using offline classification rules. The live AI service is not connected.';
+
+  @override
+  String get mockAnalysisCompleted => 'Mock analysis completed';
+
+  @override
+  String get mockAnalysisFailed => 'Mock analysis failed';
+
+  @override
+  String get mockConfigFailure =>
+      'The simulation returned a configuration failure.';
+
+  @override
+  String get mockConnectionFailure =>
+      'The simulation returned a connection failure.';
+
+  @override
+  String get mockAuthenticationFailure =>
+      'The simulation returned an authentication failure.';
+
+  @override
+  String get reportServiceUnavailable => 'Analysis is temporarily unavailable.';
+
+  @override
+  String get reportUnexpectedFailure =>
+      'An unexpected service issue prevented analysis.';
+
+  @override
+  String get reportAnalysisCancelled =>
+      'Analysis cancelled. Your draft is still available.';
 
   @override
   String get clearReport => 'Clear Report';
@@ -210,7 +239,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get triagePreviewNotice =>
-      'Predefined sample data. Your report has not been sent or analyzed.';
+      'This preview uses predefined samples separately from your report.';
 
   @override
   String get previewWaiting => 'Waiting for a sample outcome';

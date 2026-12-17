@@ -1,10 +1,14 @@
 # CampusFix architecture
 
+## Checkpoint 3.7 Report integration
+
+The `CampusFixApp` state owns one `TriageController`, selects the normal zero-delay mock by default, and accepts an optional externally owned service at construction. `AppShell` passes the controller and explicit presentation configuration to its existing Report destination. `ReportScreen` validates and prepares a `FaultReport`, maps the locale at submission, and observes analysis state for inline feedback. See the [Report integration](report_integration.md).
+
 ## Checkpoint 3.6 triage controller
 
 `lib/features/triage/triage_controller.dart` injects `TriageService` and publishes immutable snapshots from `triage_state.dart`. Each accepted submission captures the original report and requested summary language. An operation generation guards asynchronous success, failure, and error cleanup. Cancel, reset, and disposal invalidate pending completions. The tests in `test/unit/triage/` use controlled futures and the actual mock service.
 
-Application composition and production screen wiring await later approval. See the [triage controller](triage_controller.md).
+The current Report integration displays feedback inline. Dedicated navigation awaits Checkpoint 3.8 approval. See the [triage controller](triage_controller.md).
 
 ## Checkpoint 3.5 offline mock triage
 
@@ -22,7 +26,7 @@ The controller receives the service through its constructor. The composition lay
 
 `FaultReport.toJson()` in `lib/models/fault_report.dart` maps validated input to the report payload. In `lib/core/parsing/`, `triage_response_parser.dart` decodes model content and checks its schema before invoking `TriageContract`. `triage_result_serializer.dart` applies the same contract before encoding. `triage_parse_failure.dart` and `triage_parse_exception.dart` expose safe diagnostics. Tests live in `test/unit/parsing/`.
 
-The Report form and debug preview keep their existing presentation paths. Future live transport will pass the extracted content string to the parser. See the [JSON contract](json_contract.md).
+The Report form reaches the JSON boundary through the controller and mock service. The debug preview uses separate presentation fixtures. Future live transport will pass the extracted content string to the parser. See the [JSON contract](json_contract.md).
 
 ## Checkpoint 3.2 routing and structural validation
 
@@ -32,7 +36,7 @@ The Report form and debug preview keep their existing presentation paths. Future
 
 ## Checkpoint 3.1 domain models
 
-Phase 3 is authorized through Checkpoint 3.6. Final Phase 2 manual QA is tracked independently by the user.
+Phase 3 is authorized through Checkpoint 3.7. Final Phase 2 manual QA is tracked independently by the user.
 
 - `lib/models/fault_report.dart` defines an immutable input with required `String location` and `String report`. Construction trims surrounding whitespace and rejects either blank field with an `ArgumentError` that identifies the field without including user text. It preserves internal whitespace, line breaks, punctuation, and Unicode. Any non-blank description is accepted regardless of length or language.
 - `lib/models/enums/fault_category.dart` defines `electrical`, `plumbing`, `facilities`, and `unknown`. `lib/models/enums/fault_priority.dart` defines `low`, `medium`, `high`, and `unknown`. The lowercase enum names are the canonical identifiers. `unknown` expresses uncertainty. The future parser must reject unsupported identifiers.
@@ -50,7 +54,7 @@ The contract requires a null assigned unit for an unknown category and the appro
 
 The models are pure Dart, independent of Flutter, localization, navigation, settings, storage, service communication, and preview controls. The offline mock uses explicit heuristics. Live inference and report persistence are deferred. Unit tests live in `test/unit/models/`.
 
-`PreviewResult` and the presentation enums `TriageCategory` and `TriagePriority` temporarily duplicate the domain output fields and classifications. `ResultScreen` takes those presentation fields individually, and the Report form performs its own localized validation. Checkpoints 3.7 and 3.8 will migrate the Report and result paths to domain-backed application data. The debug preview still draws from fixed localized fixtures independently of the user draft.
+`PreviewResult` and the presentation enums `TriageCategory` and `TriagePriority` temporarily duplicate the domain output fields and classifications. `ResultScreen` takes those presentation fields individually, and the Report form performs its own localized validation. Checkpoint 3.7 displays domain-backed inline feedback. Checkpoint 3.8 covers the dedicated result path. The debug preview still draws from fixed localized fixtures independently of the user draft.
 
 ## Checkpoint 2.9
 
@@ -60,7 +64,7 @@ After startup, one `AppShell` starts on Home and uses an `IndexedStack` to prese
 
 `lib/features/home` presents the welcome, reporting action, informational categories, planned workflow and safety notice. `lib/features/report` owns the text controllers, focus nodes and validation state for the `location` and `report` fields. The shell retains the same Report screen for both entry points. Leaving Report dismisses the keyboard, and the draft stays in memory until the user confirms Clear or ends the session.
 
-The Report form validates required text, prepares edge-trimmed strings, and shows local confirmation while retaining the original multiline draft. `lib/features/triage` contains presentation widgets for processing, results and errors. Results receive the supplied category, priority, maintenance unit, summary and manual review status. The widgets display those values directly and localize known unit names for presentation.
+The Report form validates required text, prepares edge-trimmed strings, and submits to the offline mock while retaining the original multiline draft. `lib/features/triage` contains presentation widgets for processing, results and errors. Results receive the supplied category, priority, maintenance unit, summary and manual review status. The widgets display those values directly and localize known unit names for presentation.
 
 `lib/features/triage/preview` provides six predefined results and five error cases. The debug-only entry opens one guarded route, which replaces its contents when a user selects an outcome or retries. No report text is passed to the fixture code. Cancel, Android Back and Edit return to Report. Recovery waits for the preview route's exit transition to finish and verifies the report route is still current before acting on the exit. A future asynchronous service will need to guard results after cancellation or disposal. The current preview runs without requests or timers.
 

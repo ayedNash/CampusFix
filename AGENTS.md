@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 3 is authorized through Checkpoint 3.6 only. Final Phase 2 manual QA is tracked independently by the user.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 3 is authorized through Checkpoint 3.7 only. Final Phase 2 manual QA is tracked independently by the user.
 
 | Phase | Scope |
 | --- | --- |
@@ -73,7 +73,7 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 - Use one `SettingsController` for language and appearance. Apply changes immediately and serialize automatic saves through `PreferencesService` using `SharedPreferencesAsync`. Store only `campusfix.locale` (`en` or `ms`) and `campusfix.theme_mode` (`system`, `light`, or `dark`). Reset may remove only these keys.
 - Restore preferences before showing Home. Use English and System when stored values are missing or invalid, and fall back with localized feedback if the startup read fails or times out. Preserve entered text when settings change. Keep service configuration, credentials, report drafts, triage state, and the selected tab in session memory.
 - The application shell owns the localized Home, Report and Settings navigation. The foundation preview is retained for component and local validation regression tests. See [architecture](docs/architecture.md) and [UI design](docs/ui_design.md).
-- Keep the Report draft in memory for the app session. Require non-blank `location` and `report`, trim their edges for the prepared values, and preserve what the user typed. Analyze confirms local validation. Clear requires confirmation and resets both fields and their feedback.
+- Keep the Report draft in memory for the app session. Require non-blank `location` and `report`, trim their edges for the prepared values, and preserve what the user typed. Analyze validates the draft and submits it for offline mock triage. Clear requires confirmation and resets both fields and their feedback.
 - Keep the Checkpoint 2.7 processing, result, and error screens presentation-only. Restrict the explicitly labelled sample workflow to debug builds and keep its fixtures separate from report drafts. Display the supplied result fields and treat unknown category or priority as a review state in the fixtures.
 - Keep the Settings configuration draft and the last locally validated save in session memory. Validate an HTTP or HTTPS base URL, an API token, and a model identifier before replacing a save. Keep the token masked by default, use dummy credentials for development, and keep token values out of diagnostics, files, and screenshots.
 - Settings displays Not Configured or Configured — Not Tested. Keep Test Connection disabled until Phase 4. Confirm before resetting Settings, restore English and System, and preserve the Report draft.
@@ -88,7 +88,7 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 - Checkpoint 3.4 adds `lib/services/triage_service.dart` with typed failures, safe parser failure mapping, and an explicit summary language defined in `lib/models/enums/triage_language.dart`. The controller receives the service through constructor injection. See the [service contract](docs/service_contract.md).
 - Checkpoint 3.5 adds the deterministic offline `MockTriageService` in `lib/services/mock_triage_service.dart`. Its rules and templates in `lib/services/mock/` reuse canonical routing, validated serialization, and parsing. Identify the service as simulated when UI integration is authorized. See the [mock service](docs/mock_service.md).
 - Checkpoint 3.6 adds `lib/features/triage/triage_controller.dart` and immutable state in `triage_state.dart`. Use generation checks for logical cancellation and stale completions. See the [triage controller](docs/triage_controller.md).
-- Keep the Report form and debug preview on their Phase 2 presentation paths until UI integration in Checkpoints 3.7 and 3.8. Checkpoint 3.7 requires explicit approval.
+- Checkpoint 3.7 connects the Report form to the app-owned controller and clearly labelled offline mock with inline feedback. Keep the debug preview separate. Dedicated processing, result, and error navigation requires Checkpoint 3.8 approval. See the [Report integration](docs/report_integration.md).
 
 ## Branding and startup
 

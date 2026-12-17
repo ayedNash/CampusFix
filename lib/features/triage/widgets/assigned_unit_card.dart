@@ -8,19 +8,24 @@ class AssignedUnitCard extends StatelessWidget {
 
   final String? assignedUnit;
 
+  static String displayName(AppLocalizations strings, String? assignedUnit) =>
+      switch (assignedUnit) {
+        'Electrical Maintenance' => strings.electricalMaintenance,
+        'Plumbing Maintenance' => strings.plumbingMaintenance,
+        'Facilities Maintenance' => strings.facilitiesMaintenance,
+        null => strings.notAssigned,
+        final name => name,
+      };
+
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
-    final unit = switch (assignedUnit) {
-      'Electrical Maintenance' => strings.electricalMaintenance,
-      'Plumbing Maintenance' => strings.plumbingMaintenance,
-      'Facilities Maintenance' => strings.facilitiesMaintenance,
-      null => strings.notAssigned,
-      final name => name,
-    };
     return ResultDetailCard(
       label: strings.suggestedMaintenanceUnit,
-      child: Text(unit, style: Theme.of(context).textTheme.bodyLarge),
+      child: Text(
+        displayName(strings, assignedUnit),
+        style: Theme.of(context).textTheme.bodyLarge,
+      ),
     );
   }
 }

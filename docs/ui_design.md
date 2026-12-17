@@ -12,7 +12,7 @@ The Material 3 navigation bar starts on Home after a process restart. Each short
 
 Checkpoint 2.6 uses a single-line location field with a Next keyboard action and a five-line description field that scrolls for longer input. The live counter counts grapheme clusters without imposing a character limit. A reporting tips card covers equipment, visible damage or symptoms, and immediate safety concerns. Home carries the emergency guidance.
 
-Analyze focuses the first empty or whitespace-only field and shows a localized error. Valid input displays a local confirmation and stays in the form. Clear asks for confirmation, then resets the draft, counter, errors and success message. Field labels, hints, validation, and dialog actions are available in English and Bahasa Melayu. The page scrolls with the keyboard open and respects system text scaling.
+Analyze focuses the first empty or whitespace-only field and shows a localized error. Valid input starts labelled offline mock analysis and stays in the form. Inline progress disables editing and Clear until completion or logical cancellation. Results show the service fields and manual-review status. Failures offer localized feedback and explicit recovery. Clear asks for confirmation, then resets the draft, counter, validation, and analysis state. Field labels, hints, validation, and dialog actions are available in English and Bahasa Melayu. The page scrolls with the keyboard open and respects system text scaling.
 
 ## Translations
 

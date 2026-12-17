@@ -159,11 +159,41 @@ class AppLocalizationsMs extends AppLocalizations {
       'Nyatakan sebarang risiko keselamatan segera.';
 
   @override
-  String get reportValidated => 'Laporan Disahkan';
+  String get mockAnalysisMode => 'Mod Analisis Simulasi';
 
   @override
-  String get reportValidatedMessage =>
-      'Laporan anda sedia untuk dianalisis. Tiada permintaan AI dihantar.';
+  String get mockAnalysisDescription =>
+      'Laporan dianalisis menggunakan peraturan pengelasan luar talian. Perkhidmatan AI sebenar belum disambungkan.';
+
+  @override
+  String get mockAnalysisCompleted => 'Analisis simulasi selesai';
+
+  @override
+  String get mockAnalysisFailed => 'Analisis simulasi gagal';
+
+  @override
+  String get mockConfigFailure =>
+      'Simulasi menghasilkan kegagalan konfigurasi.';
+
+  @override
+  String get mockConnectionFailure =>
+      'Simulasi menghasilkan kegagalan sambungan.';
+
+  @override
+  String get mockAuthenticationFailure =>
+      'Simulasi menghasilkan kegagalan pengesahan.';
+
+  @override
+  String get reportServiceUnavailable =>
+      'Analisis tidak tersedia buat sementara waktu.';
+
+  @override
+  String get reportUnexpectedFailure =>
+      'Masalah perkhidmatan yang tidak dijangka menghalang analisis.';
+
+  @override
+  String get reportAnalysisCancelled =>
+      'Analisis dibatalkan. Draf anda masih tersedia.';
 
   @override
   String get clearReport => 'Kosongkan Laporan';
@@ -205,7 +235,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get triagePreviewNotice =>
-      'Data contoh yang telah ditetapkan. Laporan anda tidak dihantar atau dianalisis.';
+      'Pratonton ini menggunakan contoh yang ditetapkan secara berasingan daripada laporan anda.';
 
   @override
   String get previewWaiting => 'Menunggu hasil contoh';

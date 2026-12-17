@@ -17,6 +17,7 @@ class AppTextField extends StatelessWidget {
     this.maxLines = 1,
     this.obscureText = false,
     this.sensitive = false,
+    this.enabled = true,
     this.onChanged,
   }) : assert(!obscureText || maxLines == 1);
 
@@ -34,6 +35,7 @@ class AppTextField extends StatelessWidget {
   final int maxLines;
   final bool obscureText;
   final bool sensitive;
+  final bool enabled;
   final ValueChanged<String>? onChanged;
 
   @override
@@ -42,6 +44,7 @@ class AppTextField extends StatelessWidget {
         !sensitive && !obscureText && keyboardType != TextInputType.url;
     return TextFormField(
       controller: controller,
+      enabled: enabled,
       focusNode: focusNode,
       maxLines: maxLines,
       obscureText: obscureText,

@@ -116,7 +116,7 @@ void main() {
     ),
     ('short mixed-language', false, '  Blok A / Room 204  ', '  Lampu off?  '),
   ]) {
-    testWidgets('A valid $label draft is confirmed locally and kept verbatim', (
+    testWidgets('A valid $label draft is analyzed offline and kept verbatim', (
       tester,
     ) async {
       await _openReport(tester, malay: malay);
@@ -127,21 +127,20 @@ void main() {
         () => _tap(tester, malay ? 'Analisis Laporan' : 'Analyze Report'),
         createHttpClient: (_) {
           networkClients++;
-          throw StateError(
-            'Local validation should not create an HTTP client.',
-          );
+          throw StateError('Mock analysis should not create an HTTP client.');
         },
       );
       expect(networkClients, 0);
       expect(
-        find.text(malay ? 'Laporan Disahkan' : 'Report Validated'),
+        find.text(
+          malay ? 'Analisis simulasi selesai' : 'Mock analysis completed',
+        ),
         findsOneWidget,
       );
       expect(
         find.text(
-          malay
-              ? 'Laporan anda sedia untuk dianalisis. Tiada permintaan AI dihantar.'
-              : 'Your report is ready for analysis. No AI request has been sent.',
+          '${malay ? 'Kerosakan dilaporkan di' : 'Fault reported at'} '
+          '${location.trim()}: "${report.trim()}"',
         ),
         findsOneWidget,
       );
@@ -213,13 +212,13 @@ void main() {
       await _enter(tester, 'location', 'Block B');
       await _enter(tester, 'report', 'Lampu off');
       await _tap(tester, 'Analyze Report');
-      expect(find.text('Report Validated'), findsOneWidget);
+      expect(find.text('Mock analysis completed'), findsOneWidget);
       await _tap(tester, 'Clear Report');
       await _tap(tester, 'Clear');
       expect(_value(tester, 'location'), isEmpty);
       expect(_value(tester, 'report'), isEmpty);
       expect(find.text('0 characters'), findsOneWidget);
-      expect(find.text('Report Validated'), findsNothing);
+      expect(find.text('Mock analysis completed'), findsNothing);
       expect(find.text('Please enter the campus location.'), findsNothing);
     },
   );
@@ -250,7 +249,9 @@ void main() {
         await _enter(tester, 'report', 'Lampu padam.');
         await _tap(tester, malay ? 'Analisis Laporan' : 'Analyze Report');
         expect(
-          find.text(malay ? 'Laporan Disahkan' : 'Report Validated'),
+          find.text(
+            malay ? 'Analisis simulasi selesai' : 'Mock analysis completed',
+          ),
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);

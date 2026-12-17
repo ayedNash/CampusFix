@@ -112,7 +112,7 @@ void main() {
       await _tap(tester, find.text('Analyze Report'));
       expect(find.text(_openPreview), findsNothing);
       await _validateDraft(tester);
-      expect(find.text('Report Validated'), findsOneWidget);
+      expect(find.text('Mock analysis completed'), findsOneWidget);
       expect(
         find.text(_openPreview),
         kDebugMode ? findsOneWidget : findsNothing,
@@ -234,7 +234,10 @@ void main() {
         await _tap(tester, find.text('Report Another Fault'));
         expect(find.text('Clear this report?'), findsOneWidget);
         await _tap(tester, find.text(confirmation));
-        if (confirmation == 'Cancel') _expectDraft(tester);
+        if (confirmation == 'Cancel') {
+          _expectDraft(tester);
+          expect(find.text('Mock analysis completed'), findsOneWidget);
+        }
       }
       for (final field in ['location', 'report']) {
         expect(
@@ -242,7 +245,7 @@ void main() {
           isEmpty,
         );
       }
-      expect(find.text('Report Validated'), findsNothing);
+      expect(find.text('Mock analysis completed'), findsNothing);
     },
     skip: !kDebugMode,
   );

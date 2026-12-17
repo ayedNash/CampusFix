@@ -7,15 +7,23 @@ import '../features/home/home_screen.dart';
 import '../features/report/report_screen.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/triage/triage_controller.dart';
 import '../l10n/app_localizations.dart';
 import '../shared/widgets/campusfix_logo.dart';
 
 enum _Destination { home, report, settings }
 
 class AppShell extends StatefulWidget {
-  const AppShell({super.key, required this.settings});
+  const AppShell({
+    super.key,
+    required this.settings,
+    required this.triage,
+    required this.showMockAnalysis,
+  });
 
   final SettingsController settings;
+  final TriageController triage;
+  final bool showMockAnalysis;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -103,9 +111,14 @@ class _AppShellState extends State<AppShell> {
           index: _destination.index,
           children: [
             HomeScreen(onReport: () => _select(_Destination.report)),
-            ReportScreen(
-              onHome: () => _select(_Destination.home),
-              onOpenSettings: () => _select(_Destination.settings),
+            TickerMode(
+              enabled: _destination == _Destination.report,
+              child: ReportScreen(
+                triage: widget.triage,
+                showMockAnalysis: widget.showMockAnalysis,
+                onHome: () => _select(_Destination.home),
+                onOpenSettings: () => _select(_Destination.settings),
+              ),
             ),
             SettingsScreen(settings: widget.settings),
           ],
