@@ -1,5 +1,11 @@
 # CampusFix architecture
 
+## Checkpoint 3.4 triage service boundary
+
+`lib/services/triage_service.dart` defines asynchronous analysis over validated reports and results. `triage_service_failure.dart`, `triage_service_exception.dart`, and `triage_failure_mapper.dart` expose typed operational failures and translate parser failures to `invalidResponse`. `lib/models/enums/triage_language.dart` defines the summary preference independently of Flutter.
+
+The future controller will receive the service through its constructor. The composition layer will select the concrete implementation. The current implementations live in tests, with the reusable fake in `test/support/fake_triage_service.dart` and service tests in `test/unit/services/`. See the [service contract](service_contract.md).
+
 ## Checkpoint 3.3 JSON boundary
 
 `FaultReport.toJson()` in `lib/models/fault_report.dart` maps validated input to the report payload. In `lib/core/parsing/`, `triage_response_parser.dart` decodes model content and checks its schema before invoking `TriageContract`. `triage_result_serializer.dart` applies the same contract before encoding. `triage_parse_failure.dart` and `triage_parse_exception.dart` expose safe diagnostics. Tests live in `test/unit/parsing/`.
@@ -14,7 +20,7 @@ The Report form and debug preview keep their existing presentation paths. Future
 
 ## Checkpoint 3.1 domain models
 
-Phase 3 is authorized through Checkpoint 3.3. Final Phase 2 manual QA is tracked independently by the user.
+Phase 3 is authorized through Checkpoint 3.4. Final Phase 2 manual QA is tracked independently by the user.
 
 - `lib/models/fault_report.dart` defines an immutable input with required `String location` and `String report`. Construction trims surrounding whitespace and rejects either blank field with an `ArgumentError` that identifies the field without including user text. It preserves internal whitespace, line breaks, punctuation, and Unicode. Any non-blank description is accepted regardless of length or language.
 - `lib/models/enums/fault_category.dart` defines `electrical`, `plumbing`, `facilities`, and `unknown`. `lib/models/enums/fault_priority.dart` defines `low`, `medium`, `high`, and `unknown`. The lowercase enum names are the canonical identifiers. `unknown` expresses uncertainty. The future parser must reject unsupported identifiers.
@@ -30,7 +36,7 @@ Phase 3 is authorized through Checkpoint 3.3. Final Phase 2 manual QA is tracked
 
 The contract requires a null assigned unit for an unknown category and the approved unit for each known category. Either unknown classification requires manual review. A known category and priority can also require review. The summary must be non-empty and grounded in the original report. The JSON boundary applies the structural checks after decoding the response.
 
-The models are pure Dart, independent of Flutter, localization, navigation, settings, storage, service communication, and preview controls. Automatic classification, services, asynchronous triage, and persistence are deferred. Unit tests live in `test/unit/models/`.
+The models are pure Dart, independent of Flutter, localization, navigation, settings, storage, service communication, and preview controls. Automatic classification, concrete services, asynchronous controller state, and persistence are deferred. Unit tests live in `test/unit/models/`.
 
 `PreviewResult` and the presentation enums `TriageCategory` and `TriagePriority` temporarily duplicate the domain output fields and classifications. `ResultScreen` takes those presentation fields individually, and the Report form performs its own localized validation. Checkpoints 3.7 and 3.8 will migrate the Report and result paths to domain-backed application data. The debug preview still draws from fixed localized fixtures independently of the user draft.
 

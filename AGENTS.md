@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 3 is authorized through Checkpoint 3.3 only. Final Phase 2 manual QA is tracked independently by the user.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 3 is authorized through Checkpoint 3.4 only. Final Phase 2 manual QA is tracked independently by the user.
 
 | Phase | Scope |
 | --- | --- |
@@ -85,7 +85,8 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 - Checkpoint 3.1 adds pure Dart models in `lib/models/` and unit tests in `test/unit/models/`. `FaultReport` trims the edges of required `location` and `report` strings and rejects blank values without exposing input in errors.
 - Use the canonical lowercase `FaultCategory` and `FaultPriority` enum names. `TriageResult` stores the supplied typed fields, including nullable `assignedUnit`. Checkpoint 3.2 centralizes provisional routing in `lib/models/contracts/maintenance_routing_table.dart` and validates typed output in `triage_contract.dart`, with identifiers in `triage_contract_violation.dart`. Confirm official department names with the group. See the [classification contract](docs/classification_contract.md).
 - Checkpoint 3.3 adds `FaultReport.toJson()` and strict response parsing and validated result serialization in `lib/core/parsing/`. Keep diagnostics limited to trusted identifiers. See the [JSON contract](docs/json_contract.md).
-- Keep the Report form and debug preview on their Phase 2 presentation paths until UI integration in Checkpoints 3.7 and 3.8. Checkpoint 3.4 requires explicit approval.
+- Checkpoint 3.4 adds `lib/services/triage_service.dart` with typed failures, safe parser failure mapping, and an explicit summary language defined in `lib/models/enums/triage_language.dart`. Use constructor injection in the future controller. See the [service contract](docs/service_contract.md).
+- Keep the Report form and debug preview on their Phase 2 presentation paths until UI integration in Checkpoints 3.7 and 3.8. Checkpoint 3.5 requires explicit approval.
 
 ## Branding and startup
 
