@@ -25,6 +25,8 @@ Checkpoint 3.2 defines the provisional maintenance routing and the structural ch
 | Air conditioner wiring is damaged | `electrical` |
 | Wi-Fi connection is unavailable | `unknown` |
 
+Checkpoint 3.5 uses electrical for air-conditioning faults in the deterministic mock, including operational faults. The table above records the earlier provisional classification guidance. See the [mock service](mock_service.md).
+
 ## Priorities and manual review
 
 | Priority | Future classification guidance |
