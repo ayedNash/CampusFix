@@ -7,6 +7,9 @@ final class FaultReport {
   final String location;
   final String report;
 
+  /// The validated report payload for JSON encoding.
+  Map<String, String> toJson() => {'location': location, 'report': report};
+
   static String _requireText(String value, String argumentName) {
     final trimmed = value.trim();
     if (trimmed.isEmpty) {

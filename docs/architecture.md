@@ -1,5 +1,11 @@
 # CampusFix architecture
 
+## Checkpoint 3.3 JSON boundary
+
+`FaultReport.toJson()` in `lib/models/fault_report.dart` maps validated input to the report payload. In `lib/core/parsing/`, `triage_response_parser.dart` decodes model content and checks its schema before invoking `TriageContract`. `triage_result_serializer.dart` applies the same contract before encoding. `triage_parse_failure.dart` and `triage_parse_exception.dart` expose safe diagnostics. Tests live in `test/unit/parsing/`.
+
+The Report form and debug preview keep their existing presentation paths. Future live transport will pass the extracted content string to the parser. See the [JSON contract](json_contract.md).
+
 ## Checkpoint 3.2 routing and structural validation
 
 `lib/models/contracts/maintenance_routing_table.dart` is the authoritative domain lookup for provisional logical maintenance units. Its exhaustive category switch and exact string comparison keep routing independent of translations. Official campus department names remain subject to group confirmation.
@@ -8,13 +14,13 @@
 
 ## Checkpoint 3.1 domain models
 
-Phase 3 is authorized through Checkpoint 3.2. Final Phase 2 manual QA is tracked independently by the user.
+Phase 3 is authorized through Checkpoint 3.3. Final Phase 2 manual QA is tracked independently by the user.
 
 - `lib/models/fault_report.dart` defines an immutable input with required `String location` and `String report`. Construction trims surrounding whitespace and rejects either blank field with an `ArgumentError` that identifies the field without including user text. It preserves internal whitespace, line breaks, punctuation, and Unicode. Any non-blank description is accepted regardless of length or language.
 - `lib/models/enums/fault_category.dart` defines `electrical`, `plumbing`, `facilities`, and `unknown`. `lib/models/enums/fault_priority.dart` defines `low`, `medium`, `high`, and `unknown`. The lowercase enum names are the canonical identifiers. `unknown` expresses uncertainty. The future parser must reject unsupported identifiers.
 - `lib/models/triage_result.dart` defines an immutable typed output. Its constructor retains all supplied values. Validating a service response requires a separate boundary check.
 
-| Dart property | Type | Future JSON field |
+| Dart property | Type | JSON field |
 | --- | --- | --- |
 | `category` | `FaultCategory` | `category` |
 | `priority` | `FaultPriority` | `priority` |
@@ -22,9 +28,9 @@ Phase 3 is authorized through Checkpoint 3.2. Final Phase 2 manual QA is tracked
 | `summary` | `String` | `summary` |
 | `needsReview` | `bool` | `needs_review` |
 
-The contract requires a null assigned unit for an unknown category and the approved unit for each known category. Either unknown classification requires manual review. A known category and priority can also require review. The summary must be non-empty and grounded in the original report. Checkpoint 3.3 will add structured response parsing and validation at the service boundary.
+The contract requires a null assigned unit for an unknown category and the approved unit for each known category. Either unknown classification requires manual review. A known category and priority can also require review. The summary must be non-empty and grounded in the original report. The JSON boundary applies the structural checks after decoding the response.
 
-The models are pure Dart, independent of Flutter, localization, navigation, settings, storage, service communication, and preview controls. Classification, JSON handling, services, asynchronous triage, and persistence are deferred. Unit tests live in `test/unit/models/`.
+The models are pure Dart, independent of Flutter, localization, navigation, settings, storage, service communication, and preview controls. Automatic classification, services, asynchronous triage, and persistence are deferred. Unit tests live in `test/unit/models/`.
 
 `PreviewResult` and the presentation enums `TriageCategory` and `TriagePriority` temporarily duplicate the domain output fields and classifications. `ResultScreen` takes those presentation fields individually, and the Report form performs its own localized validation. Checkpoints 3.7 and 3.8 will migrate the Report and result paths to domain-backed application data. The debug preview still draws from fixed localized fixtures independently of the user draft.
 
