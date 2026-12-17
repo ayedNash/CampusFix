@@ -39,7 +39,7 @@ The localized Phase 2 preview uses `TriageError` for connection, timeout, authen
 
 ## Asynchronous responsibilities and injection
 
-The future application composition layer will select the implementation and pass it into the `TriageController` constructor as a `TriageService`. The controller will manage loading, duplicate submissions, stale responses, user cancellation state, and coordination with form and navigation state. Use constructor injection with ordinary Dart objects.
+Checkpoint 3.6 adds `TriageController` under `lib/features/triage/`. Its constructor accepts a `TriageService`, and the controller owns loading, duplicate submission prevention, retry, logical cancellation, and stale response protection. The future composition layer will select the implementation. Form state and navigation stay outside the controller. See the [triage controller](triage_controller.md).
 
 The interface supplies a single future without progress callbacks, automatic retries, or mock fallback. A future has no guarantee of cancelling the underlying work. Concrete services own timeout enforcement and transport cancellation where available.
 
@@ -49,4 +49,4 @@ The interface supplies a single future without progress callbacks, automatic ret
 
 Checkpoint 3.5 adds `MockTriageService` in `lib/services/mock_triage_service.dart`. It classifies English, Bahasa Melayu, and mixed-language reports with deterministic offline rules, uses templates in the requested summary language, and passes results through canonical routing and validated serialization and parsing. Controlled failure scenarios use the typed exception. When integrated, simulated classification will be labelled explicitly. See the [mock service](mock_service.md).
 
-Phase 4 will add `ApiTriageService` with runtime configuration, the configured model, and credential protection. It will use the private Open WebUI service with authenticated `POST /api/chat/completions`, enforce request timeouts, extract `choices[0].message.content`, and pass it to `TriageResponseParser`. It will map expected transport failures to typed exceptions and retain the same service interface. Live compatibility remains unverified. The live service, controller, and UI wiring remain future work.
+Phase 4 will add `ApiTriageService` with runtime configuration, the configured model, and credential protection. It will use the private Open WebUI service with authenticated `POST /api/chat/completions`, enforce request timeouts, extract `choices[0].message.content`, and pass it to `TriageResponseParser`. It will map expected transport failures to typed exceptions and retain the same service interface. Live compatibility remains unverified. The live service and production UI wiring remain future work.

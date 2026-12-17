@@ -1,16 +1,22 @@
 # CampusFix architecture
 
+## Checkpoint 3.6 triage controller
+
+`lib/features/triage/triage_controller.dart` injects `TriageService` and publishes immutable snapshots from `triage_state.dart`. Each accepted submission captures the original report and requested summary language. An operation generation guards asynchronous success, failure, and error cleanup. Cancel, reset, and disposal invalidate pending completions. The tests in `test/unit/triage/` use controlled futures and the actual mock service.
+
+Application composition and production screen wiring await later approval. See the [triage controller](triage_controller.md).
+
 ## Checkpoint 3.5 offline mock triage
 
 `lib/services/mock_triage_service.dart` implements `TriageService` using the bounded English and Malay classifier, templates, and scenarios in `lib/services/mock/`. Normal responses use the existing routing table and pass through validated serialization and parsing. Failure scenarios are selected during construction. The optional delay defaults to zero.
 
-`test/unit/services/mock_triage_service_test.dart` exercises the full service and the required dataset. `test/unit/services/mock/` covers classification and templates. The future controller will receive the service through constructor injection. The app shell and debug preview keep their current paths. See the [mock service](mock_service.md).
+`test/unit/services/mock_triage_service_test.dart` exercises the full service and the required dataset. `test/unit/services/mock/` covers classification and templates. The controller accepts the service through constructor injection. The app shell and debug preview keep their current paths. See the [mock service](mock_service.md).
 
 ## Checkpoint 3.4 triage service boundary
 
 `lib/services/triage_service.dart` defines asynchronous analysis over validated reports and results. `triage_service_failure.dart`, `triage_service_exception.dart`, and `triage_failure_mapper.dart` expose typed operational failures and translate parser failures to `invalidResponse`. `lib/models/enums/triage_language.dart` defines the summary preference independently of Flutter.
 
-The future controller will receive the service through its constructor. The composition layer will select the concrete implementation. The service boundary tests use a reusable fake in `test/support/fake_triage_service.dart` and service tests in `test/unit/services/`. See the [service contract](service_contract.md).
+The controller receives the service through its constructor. The composition layer will select the concrete implementation. The service boundary tests use a reusable fake in `test/support/fake_triage_service.dart` and service tests in `test/unit/services/`. See the [service contract](service_contract.md).
 
 ## Checkpoint 3.3 JSON boundary
 
@@ -26,7 +32,7 @@ The Report form and debug preview keep their existing presentation paths. Future
 
 ## Checkpoint 3.1 domain models
 
-Phase 3 is authorized through Checkpoint 3.5. Final Phase 2 manual QA is tracked independently by the user.
+Phase 3 is authorized through Checkpoint 3.6. Final Phase 2 manual QA is tracked independently by the user.
 
 - `lib/models/fault_report.dart` defines an immutable input with required `String location` and `String report`. Construction trims surrounding whitespace and rejects either blank field with an `ArgumentError` that identifies the field without including user text. It preserves internal whitespace, line breaks, punctuation, and Unicode. Any non-blank description is accepted regardless of length or language.
 - `lib/models/enums/fault_category.dart` defines `electrical`, `plumbing`, `facilities`, and `unknown`. `lib/models/enums/fault_priority.dart` defines `low`, `medium`, `high`, and `unknown`. The lowercase enum names are the canonical identifiers. `unknown` expresses uncertainty. The future parser must reject unsupported identifiers.
@@ -42,7 +48,7 @@ Phase 3 is authorized through Checkpoint 3.5. Final Phase 2 manual QA is tracked
 
 The contract requires a null assigned unit for an unknown category and the approved unit for each known category. Either unknown classification requires manual review. A known category and priority can also require review. The summary must be non-empty and grounded in the original report. The JSON boundary applies the structural checks after decoding the response.
 
-The models are pure Dart, independent of Flutter, localization, navigation, settings, storage, service communication, and preview controls. The offline mock uses explicit heuristics. Live inference, asynchronous controller state, and report persistence are deferred. Unit tests live in `test/unit/models/`.
+The models are pure Dart, independent of Flutter, localization, navigation, settings, storage, service communication, and preview controls. The offline mock uses explicit heuristics. Live inference and report persistence are deferred. Unit tests live in `test/unit/models/`.
 
 `PreviewResult` and the presentation enums `TriageCategory` and `TriagePriority` temporarily duplicate the domain output fields and classifications. `ResultScreen` takes those presentation fields individually, and the Report form performs its own localized validation. Checkpoints 3.7 and 3.8 will migrate the Report and result paths to domain-backed application data. The debug preview still draws from fixed localized fixtures independently of the user draft.
 
