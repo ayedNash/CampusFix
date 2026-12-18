@@ -48,7 +48,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get reportActionDescription =>
-      'Hantar laporan kerosakan untuk penilaian berbantukan AI.';
+      'Terangkan kerosakan di kampus untuk mendapatkan cadangan unit penyelenggaraan.';
 
   @override
   String get supportedFaultCategories => 'Kategori Kerosakan yang Disokong';
@@ -630,7 +630,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get aboutCampusFixDescription =>
-      'CampusFix menyediakan pengelasan dan cadangan penyaluran penyelenggaraan kampus berbantukan AI.';
+      'CampusFix mengelaskan kerosakan di kampus dan mencadangkan unit penyelenggaraan.';
 
   @override
   String get campusFixDevelopmentPreview => 'Pratonton pembangunan';

@@ -1,0 +1,42 @@
+> flutter --no-version-check doctor -v
+[√] Flutter (Channel stable, 3.50.3, on Microsoft Windows [Version 10.0.26300.10251], locale en-MY) [422ms]
+    • Flutter version 3.50.3 on channel stable at <local path>
+    • Upstream repository <URL omitted>
+    • Framework revision 493b58a7f9 (7 days ago), 2026-12-10 11:52:49 -0800
+    • Engine revision 9512202666
+    • Dart version 3.14.3
+    • DevTools version 2.61.0
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, enable-record-use, enable-swift-package-manager, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+
+[√] Windows Version (Windows 11 or higher, 26H2, 2009) [1,585ms]
+
+[√] Android toolchain - develop for Android devices (Android SDK version 36.0.0) [962ms]
+    • Android SDK at <local path>
+    • Emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+    • Platform android-37.0, build-tools 36.0.0
+    • ANDROID_HOME = <local path>
+    • Java binary at: <local path>
+      This is the JDK bundled with the latest Android Studio installation on this machine.
+      To manually set the JDK path, use: `flutter config --jdk-dir="path/to/jdk"`.
+    • Java version OpenJDK Runtime Environment (build 25.0.4.1+-16960414-b635.79)
+    • All Android licenses accepted.
+
+[√] Chrome - develop for the web [23ms]
+    • Chrome at <local path>
+
+[X] Visual Studio - develop Windows apps [20ms]
+    X Visual Studio not installed; this is necessary to develop Windows apps.
+      Download at <URL omitted>
+      Please install the "Desktop development with C++" workload, including all of its default components
+
+[√] Connected device (4 available) [672ms]
+    • sdk gphone64 x86 64 (mobile) • <emulator> • android-x64    • Android 16 (API 36) (emulator)
+    • Windows (desktop)            • windows       • windows-x64    • Microsoft Windows [Version 10.0.26300.10251]
+    • Chrome (web)                 • chrome        • web-javascript • Google Chrome 159.0.8154.58
+    • Edge (web)                   • edge          • web-javascript • Microsoft Edge 159.0.4402.55
+
+[√] Network resources [957ms]
+    • All expected network resources are available.
+
+! Doctor found issues in 1 category.
+Exit code: 0

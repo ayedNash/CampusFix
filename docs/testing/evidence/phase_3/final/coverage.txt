@@ -1,0 +1,3 @@
+Source: coverage/lcov.info from the final Flutter coverage run.
+Method: All LCOV DA records from that run, including generated files if present. A positive execution count is a hit.
+Line coverage: 2235/2278 (98.11%).

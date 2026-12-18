@@ -1,0 +1,4 @@
+Install debug APK: Passed
+F01 cold launch Home: Passed
+F03 Case A: Passed (all five result fields and mock / no-ticket disclosures)
+debug preview visibility after Case A: Passed

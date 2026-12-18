@@ -48,7 +48,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportActionDescription =>
-      'Submit a fault report for AI-assisted triage.';
+      'Describe a campus fault to get a suggested maintenance unit.';
 
   @override
   String get supportedFaultCategories => 'Supported Fault Categories';
@@ -632,7 +632,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutCampusFixDescription =>
-      'CampusFix provides AI-assisted campus maintenance classification and routing suggestions.';
+      'CampusFix classifies campus faults and suggests a maintenance unit.';
 
   @override
   String get campusFixDevelopmentPreview => 'Development preview';

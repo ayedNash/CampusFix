@@ -170,7 +170,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportActionDescription.
   ///
   /// In en, this message translates to:
-  /// **'Submit a fault report for AI-assisted triage.'**
+  /// **'Describe a campus fault to get a suggested maintenance unit.'**
   String get reportActionDescription;
 
   /// No description provided for @supportedFaultCategories.
@@ -1214,7 +1214,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutCampusFixDescription.
   ///
   /// In en, this message translates to:
-  /// **'CampusFix provides AI-assisted campus maintenance classification and routing suggestions.'**
+  /// **'CampusFix classifies campus faults and suggests a maintenance unit.'**
   String get aboutCampusFixDescription;
 
   /// No description provided for @campusFixDevelopmentPreview.

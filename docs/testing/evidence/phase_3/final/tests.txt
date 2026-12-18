@@ -1,0 +1,12 @@
+> flutter --no-version-check test --no-pub --coverage --reporter expanded
+00:34 +527: <local path>: Both locales fit a narrow scrolled viewport with large text
+00:35 +528: <local path>: known priority with review preserves the unknown assignment
+00:35 +529: <local path>: known priority with review preserves the electrical assignment
+00:36 +530: <local path>: actual mock case A displays the report-specific result without configuration
+00:36 +531: <local path>: actual mock case B displays the report-specific result without configuration
+00:37 +532: <local path>: actual mock case C displays the report-specific result without configuration
+00:37 +533: <local path>: actual mock case D displays the report-specific result without configuration
+00:38 +534: <local path>: actual mock case E displays the report-specific result without configuration
+00:38 +535: <local path>: actual mock case F displays the report-specific result without configuration
+00:39 +536: All tests passed!
+Exit code: 0

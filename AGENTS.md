@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 3 is authorized through Checkpoint 3.9 only. Final Phase 2 manual QA is tracked independently by the user.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 3 is authorized through Checkpoint 3.10 only. Final Phase 2 manual QA is tracked independently by the user.
 
 | Phase | Scope |
 | --- | --- |
@@ -88,7 +88,7 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 - Checkpoint 3.4 adds `lib/services/triage_service.dart` with typed failures, safe parser failure mapping, and an explicit summary language defined in `lib/models/enums/triage_language.dart`. The controller receives the service through constructor injection. See the [service contract](docs/service_contract.md).
 - Checkpoint 3.5 adds the deterministic offline `MockTriageService` in `lib/services/mock_triage_service.dart`. Its rules and templates in `lib/services/mock/` reuse canonical routing, validated serialization, and parsing. Identify the service as simulated when UI integration is authorized. See the [mock service](docs/mock_service.md).
 - Checkpoint 3.6 adds `lib/features/triage/triage_controller.dart` and immutable state in `triage_state.dart`. Use generation checks for logical cancellation and stale completions. See the [triage controller](docs/triage_controller.md).
-- Checkpoint 3.7 connects the Report form to the app-owned controller and clearly labelled offline mock with inline feedback. Keep the debug preview separate. Checkpoint 3.8 uses one state-driven route above the existing shell for processing, results and errors. Checkpoint 3.9 preserves a versioned bilingual test dataset and separately reports mismatches in proposed wording. Checkpoint 3.10 requires explicit approval. See the [Phase 3 test plan](docs/testing/phase_3_test_plan.md). See the [Report integration](docs/report_integration.md).
+- Checkpoint 3.7 connects the Report form to the app-owned controller and clearly labelled offline mock with inline feedback. Keep the debug preview separate. Checkpoint 3.8 uses one state-driven route above the existing shell for processing, results and errors. Checkpoint 3.9 preserves a versioned bilingual test dataset and separately reports mismatches in proposed wording. Checkpoint 3.10 runs the final architecture, privacy, coverage and Android build audit. Use `flutter analyze`, `flutter test --coverage`, and both APK build modes for verification. Keep evidence sanitized. User acceptance and explicit approval are required before Phase 4. See the [completion report](docs/testing/phase_3_completion_report.md). See the [Phase 3 test plan](docs/testing/phase_3_test_plan.md). See the [Report integration](docs/report_integration.md).
 
 ## Branding and startup
 

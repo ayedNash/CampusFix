@@ -1,0 +1,4 @@
+> flutter --no-version-check analyze --no-pub
+Analyzing CampusFix...
+No issues found! (ran in 3.4s)
+Exit code: 0

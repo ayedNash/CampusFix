@@ -1,0 +1,5 @@
+Install release APK: Passed
+F01 cold launch Home: Passed
+F03 Case A: Passed (all five result fields and mock / no-ticket disclosures)
+release preview visibility after Case A: Passed
+F20 release runtime smoke: Passed

@@ -1,5 +1,9 @@
 # CampusFix architecture
 
+## Checkpoint 3.10 verification
+
+The app composition owns one controller and selects the offline service. The final check covers both Android build modes, the bilingual dataset, and the UI regressions. See the [completion report](testing/phase_3_completion_report.md) and [Phase 4 handover](phase_4_handover.md).
+
 ## Checkpoint 3.9 evaluation
 
 `test/fixtures/triage/classification_cases.json` defines independent canonical expectations for English, Malay and mixed-language reports. Service tests evaluate both summary preferences, while workflow tests use representative reports. See the [Phase 3 test plan](testing/phase_3_test_plan.md).
@@ -44,7 +48,7 @@ The Report form reaches the JSON boundary through the controller and mock servic
 
 ## Checkpoint 3.1 domain models
 
-Phase 3 is authorized through Checkpoint 3.9. Final Phase 2 manual QA is tracked independently by the user.
+Phase 3 is authorized through Checkpoint 3.10. Final Phase 2 manual QA is tracked independently by the user.
 
 - `lib/models/fault_report.dart` defines an immutable input with required `String location` and `String report`. Construction trims surrounding whitespace and rejects either blank field with an `ArgumentError` that identifies the field without including user text. It preserves internal whitespace, line breaks, punctuation, and Unicode. Any non-blank description is accepted regardless of length or language.
 - `lib/models/enums/fault_category.dart` defines `electrical`, `plumbing`, `facilities`, and `unknown`. `lib/models/enums/fault_priority.dart` defines `low`, `medium`, `high`, and `unknown`. The lowercase enum names are the canonical identifiers. `unknown` expresses uncertainty. The future parser must reject unsupported identifiers.

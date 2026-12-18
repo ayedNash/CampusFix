@@ -7,8 +7,8 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 ## Technology and planned architecture
 
 - **Mobile app** uses Flutter, null-safe Dart, and Material 3 with primary colour `#0F766E`.
-- **Private AI service** uses Open WebUI and Ollama in Docker containers. The Android app reaches Open WebUI over a private network and sends an authenticated `POST /api/chat/completions` request. The service URL and Bearer token will be configurable at runtime.
-- **Response handling** extracts `choices[0].message.content`, decodes it as JSON, and validates `category`, `priority`, `assigned_unit`, `summary`, and `needs_review` before display. The summary must reflect the submitted report. Unknown categories or priorities require human review, and an unknown category has no assigned unit. The maintenance routing table is provisional pending group confirmation.
+- **Planned private AI service** will use Open WebUI and Ollama. The future Android adapter will reach Open WebUI over a private network and send an authenticated `POST /api/chat/completions` request. The service URL and Bearer token will be configurable at runtime.
+- **Response handling** already validates the structured JSON payload. A future transport will extract `choices[0].message.content` before the parser validates `category`, `priority`, `assigned_unit`, `summary`, and `needs_review` before display. The summary must reflect the submitted report. Unknown categories or priorities require human review, and an unknown category has no assigned unit. The maintenance routing table is provisional pending group confirmation.
 
 ## Development environment
 
@@ -45,8 +45,20 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
    ```powershell
    flutter analyze
-   flutter test
+   flutter test --coverage
+   flutter build apk --debug
+   flutter build apk --release
    ```
+
+   APKs are generated under `build/app/outputs/flutter-apk/`. The current release build uses debug signing for local verification. See the [Phase 4 handover](docs/phase_4_handover.md) for the future live integration.
+
+## Project structure
+
+- `lib/app/` owns composition and the Home, Report and Settings shell.
+- `lib/models/` and `lib/core/parsing/` define validated report input, routing and structured response contracts.
+- `lib/services/` contains the service interface and the deterministic offline mock.
+- `lib/features/` contains the controller and screens. `lib/l10n/` holds English and Bahasa Melayu resources.
+- `test/` contains unit and widget tests, reusable bilingual fixtures, and the test-only evaluator.
 
 ## Development phases
 
@@ -74,7 +86,7 @@ Enter a service base URL such as `https://campusfix.example`, a dummy API token,
 
 In a debug build, analyze a valid report and tap **Open UI Preview** to choose a predefined result or error. Android Back closes the preview and returns to the original report. Connection, authentication, and configuration errors can open the same Settings tab. Back from Report or Settings selects Home. Development release builds also provide labelled offline mock analysis.
 
-Phase 3 authorization covers Checkpoint 3.9. The pure Dart code in `lib/models/contracts/` defines provisional maintenance routing and validates typed results for exact assignment, required review, and non-blank summaries. Official department names remain subject to group confirmation. The Report form submits to the offline mock and opens the dedicated processing, result and error presentations on one route. The debug preview uses separate sample fixtures. Final Phase 2 manual QA is being handled independently by the user. The pure Dart code in `lib/core/parsing/` parses strict JSON responses and encodes validated results. `FaultReport.toJson()` provides the report payload. The pure Dart `TriageService` boundary in `lib/services/` defines async analysis, a summary language preference, and typed service failures. `MockTriageService` provides deterministic offline classification, English and Bahasa Melayu summary templates, and controlled failure scenarios for development. `TriageController` manages immutable analysis state, explicit retry, and logical cancellation using an injected service. Checkpoint 3.9 evaluates the bilingual mock dataset and reports measured results. Checkpoint 3.10 requires explicit approval. See the [Phase 3 results](docs/testing/phase_3_test_results.md). See the [triage workflow](docs/triage_workflow.md). See the [Report integration](docs/report_integration.md). See the [triage controller](docs/triage_controller.md). See the [mock service](docs/mock_service.md). See the [classification contract](docs/classification_contract.md), [JSON contract](docs/json_contract.md), and [service contract](docs/service_contract.md).
+Checkpoint 3.10 verifies the Phase 3 offline workflow. Analyze Report opens a dedicated route for processing, results, and typed errors. The mock uses bilingual rules and source-preserving summary templates. Results are routing suggestions and no maintenance ticket is submitted. Official maintenance unit names remain provisional. See the [completion report](docs/testing/phase_3_completion_report.md), [test results](docs/testing/phase_3_test_results.md), and [triage workflow](docs/triage_workflow.md). Phase 4 requires explicit approval.
 
 The official CampusFix logo remains the original campus building and maintenance wrench from Checkpoint 2.4. Home reuses the logo and the native Android splash. The localized tagline is **Report. Review. Route.** in English and **Lapor. Semak. Salur.** in Bahasa Melayu. Find the existing masters, exports, and launcher resources in the [UI design](docs/ui_design.md).
 

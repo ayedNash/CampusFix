@@ -1,0 +1,7 @@
+Built APK artifact checks using the installed Android build tools:
+aapt dump permissions, debug APK: android.permission.INTERNET present.
+aapt dump permissions, release APK: android.permission.INTERNET absent.
+apksigner verify --print-certs, release APK: exit 0; Android Debug certificate present.
+Git ignore check: both APKs, coverage/lcov.info, android/local.properties and android/gradlew.bat are ignored.
+Local tag check: v0.3.0-mock-complete absent.
+Git remote listing: no remotes.
