@@ -54,6 +54,9 @@ Future<void> _validateDraft(WidgetTester tester) async {
     await tester.pump();
   }
   await _tap(tester, find.text('Analyze Report'));
+  expect(find.byType(ResultScreen), findsOneWidget);
+  await tester.binding.handlePopRoute();
+  await _finishTransition(tester);
 }
 
 void _expectDraft(WidgetTester tester) {
@@ -112,7 +115,7 @@ void main() {
       await _tap(tester, find.text('Analyze Report'));
       expect(find.text(_openPreview), findsNothing);
       await _validateDraft(tester);
-      expect(find.text('Mock analysis completed'), findsOneWidget);
+      expect(find.text('Mock analysis completed'), findsNothing);
       expect(
         find.text(_openPreview),
         kDebugMode ? findsOneWidget : findsNothing,
@@ -236,7 +239,7 @@ void main() {
         await _tap(tester, find.text(confirmation));
         if (confirmation == 'Cancel') {
           _expectDraft(tester);
-          expect(find.text('Mock analysis completed'), findsOneWidget);
+          expect(find.text('Mock analysis completed'), findsNothing);
         }
       }
       for (final field in ['location', 'report']) {

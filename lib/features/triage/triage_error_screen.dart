@@ -1,23 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../services/triage_service_failure.dart';
 import '../../shared/widgets/error_state.dart';
 import '../../shared/widgets/primary_button.dart';
 import 'widgets/triage_page.dart';
 
-enum TriageError {
-  connection,
-  timeout,
-  authentication,
-  invalidResponse,
-  notConfigured;
+typedef TriageError = TriageServiceFailure;
 
+extension TriageFailureHeading on TriageServiceFailure {
   String heading(AppLocalizations strings) => switch (this) {
-    connection => strings.unableToConnect,
-    timeout => strings.requestTimedOut,
-    authentication => strings.authenticationFailed,
-    invalidResponse => strings.invalidAiResponse,
-    notConfigured => strings.serviceNotConfigured,
+    TriageServiceFailure.connection => strings.unableToConnect,
+    TriageServiceFailure.timeout => strings.requestTimedOut,
+    TriageServiceFailure.authentication => strings.authenticationFailed,
+    TriageServiceFailure.invalidResponse => strings.invalidAiResponse,
+    TriageServiceFailure.notConfigured => strings.serviceNotConfigured,
+    TriageServiceFailure.serviceUnavailable => strings.triageUnavailableTitle,
+    TriageServiceFailure.unexpected => strings.triageUnexpectedTitle,
   };
 }
 
@@ -29,13 +28,15 @@ class TriageErrorScreen extends StatelessWidget {
     required this.onOpenSettings,
     required this.onEditReport,
     this.showPreviewNotice = false,
+    this.showMockAnalysis = false,
   });
 
-  final TriageError error;
-  final VoidCallback onRetry;
+  final TriageServiceFailure error;
+  final VoidCallback? onRetry;
   final VoidCallback onOpenSettings;
   final VoidCallback onEditReport;
   final bool showPreviewNotice;
+  final bool showMockAnalysis;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +44,9 @@ class TriageErrorScreen extends StatelessWidget {
     final (icon, description) = switch (error) {
       TriageError.connection => (
         Icons.wifi_off,
-        strings.connectionErrorDescription,
+        showMockAnalysis
+            ? strings.mockConnectionFailure
+            : strings.connectionErrorDescription,
       ),
       TriageError.timeout => (
         Icons.timer_off_outlined,
@@ -51,7 +54,9 @@ class TriageErrorScreen extends StatelessWidget {
       ),
       TriageError.authentication => (
         Icons.lock_outline,
-        strings.authenticationErrorDescription,
+        showMockAnalysis
+            ? strings.mockAuthenticationFailure
+            : strings.authenticationErrorDescription,
       ),
       TriageError.invalidResponse => (
         Icons.error_outline,
@@ -59,7 +64,17 @@ class TriageErrorScreen extends StatelessWidget {
       ),
       TriageError.notConfigured => (
         Icons.settings_outlined,
-        strings.notConfiguredDescription,
+        showMockAnalysis
+            ? strings.mockConfigFailure
+            : strings.notConfiguredDescription,
+      ),
+      TriageError.serviceUnavailable => (
+        Icons.hourglass_empty,
+        strings.reportServiceUnavailable,
+      ),
+      TriageError.unexpected => (
+        Icons.error_outline,
+        strings.reportUnexpectedFailure,
       ),
     };
 
@@ -70,21 +85,40 @@ class TriageErrorScreen extends StatelessWidget {
       onOpenSettings,
     );
     final edit = (strings.editReport, Icons.edit_outlined, onEditReport);
-    final [primary, ...others] = switch (error) {
-      TriageError.connection => [retry, settings, edit],
-      TriageError.timeout || TriageError.invalidResponse => [retry, edit],
-      TriageError.authentication => [settings, retry, edit],
-      TriageError.notConfigured => [settings, edit],
-    };
+    final actions = showMockAnalysis
+        ? [retry, edit]
+        : switch (error) {
+            TriageError.connection => [retry, settings, edit],
+            TriageError.authentication => [
+              settings,
+              if (showPreviewNotice) retry,
+              edit,
+            ],
+            TriageError.notConfigured => [settings, edit],
+            _ => [retry, edit],
+          };
+    final [primary, ...others] = actions
+        .where((action) => action.$3 != null)
+        .toList();
     final (label, actionIcon, action) = primary;
 
     return TriagePage(
       title: strings.analysisError,
       children: [
         if (showPreviewNotice) const PreviewNotice(),
+        if (showMockAnalysis) Text(strings.mockAnalysisFailed),
         ErrorState(
           icon: icon,
-          heading: error.heading(strings),
+          heading: showMockAnalysis
+              ? switch (error) {
+                  TriageError.connection => strings.mockConnectionTitle,
+                  TriageError.authentication => strings.mockAuthenticationTitle,
+                  TriageError.notConfigured => strings.mockConfigTitle,
+                  TriageError.invalidResponse =>
+                    strings.mockInvalidResponseTitle,
+                  _ => error.heading(strings),
+                }
+              : error.heading(strings),
           description: description,
           detail: strings.originalReportAvailable,
         ),

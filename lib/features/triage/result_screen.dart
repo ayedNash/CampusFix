@@ -22,6 +22,8 @@ class ResultScreen extends StatelessWidget {
     required this.onNewReport,
     required this.onHome,
     this.sampleDescription,
+    this.showMockAnalysis = false,
+    this.showBothReportActions = false,
   });
 
   final String location;
@@ -34,6 +36,8 @@ class ResultScreen extends StatelessWidget {
   final VoidCallback onNewReport;
   final VoidCallback onHome;
   final String? sampleDescription;
+  final bool showMockAnalysis;
+  final bool showBothReportActions;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +47,7 @@ class ResultScreen extends StatelessWidget {
       title: strings.triageResult,
       children: [
         if (sampleDescription != null) const PreviewNotice(),
+        if (showMockAnalysis) Text(strings.mockAnalysisCompleted),
         ReviewStatusCard(needsReview: needsReview),
         ResultDetailCard(
           label: strings.campusLocation,
@@ -74,6 +79,15 @@ class ResultScreen extends StatelessWidget {
           icon: needsReview ? Icons.edit_outlined : Icons.add,
           onPressed: needsReview ? onEditReport : onNewReport,
         ),
+        if (showBothReportActions)
+          OutlinedButton.icon(
+            onPressed: needsReview ? onNewReport : onEditReport,
+            icon: Icon(needsReview ? Icons.add : Icons.edit_outlined),
+            label: Text(
+              needsReview ? strings.reportAnotherFault : strings.editReport,
+              textAlign: TextAlign.center,
+            ),
+          ),
         OutlinedButton.icon(
           onPressed: onHome,
           icon: const Icon(Icons.home_outlined),

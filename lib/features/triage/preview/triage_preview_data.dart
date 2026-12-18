@@ -98,6 +98,12 @@ List<PreviewOutcome> previewOutcomes(AppLocalizations strings) => [
     summary: strings.previewKnownReviewSummary,
     needsReview: true,
   ),
-  for (final error in TriageError.values)
+  for (final error in const [
+    TriageError.connection,
+    TriageError.timeout,
+    TriageError.authentication,
+    TriageError.invalidResponse,
+    TriageError.notConfigured,
+  ])
     PreviewError(error.heading(strings), error),
 ];

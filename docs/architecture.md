@@ -1,14 +1,18 @@
 # CampusFix architecture
 
+## Checkpoint 3.8 analysis route
+
+`TriageAnalysisFlow` observes the app-owned controller on a single route above `AppShell`. The Report destination owns route entry and the editable draft. Retry changes the content in place. Completed exits reset analysis state after the route transition and reuse the existing destinations. See the [triage workflow](triage_workflow.md).
+
 ## Checkpoint 3.7 Report integration
 
-The `CampusFixApp` state owns one `TriageController`, selects the normal zero-delay mock by default, and accepts an optional externally owned service at construction. `AppShell` passes the controller and explicit presentation configuration to its existing Report destination. `ReportScreen` validates and prepares a `FaultReport`, maps the locale at submission, and observes analysis state for inline feedback. See the [Report integration](report_integration.md).
+The `CampusFixApp` state owns one `TriageController`, selects the normal zero-delay mock by default, and accepts an optional externally owned service at construction. `AppShell` passes the controller and explicit presentation configuration to its existing Report destination. `ReportScreen` validates and prepares a `FaultReport`, maps the locale at submission, and opens the analysis route for dedicated feedback. See the [Report integration](report_integration.md).
 
 ## Checkpoint 3.6 triage controller
 
 `lib/features/triage/triage_controller.dart` injects `TriageService` and publishes immutable snapshots from `triage_state.dart`. Each accepted submission captures the original report and requested summary language. An operation generation guards asynchronous success, failure, and error cleanup. Cancel, reset, and disposal invalidate pending completions. The tests in `test/unit/triage/` use controlled futures and the actual mock service.
 
-The current Report integration displays feedback inline. Dedicated navigation awaits Checkpoint 3.8 approval. See the [triage controller](triage_controller.md).
+Checkpoint 3.8 presents analysis state on one dedicated route. See the [triage controller](triage_controller.md).
 
 ## Checkpoint 3.5 offline mock triage
 
@@ -36,7 +40,7 @@ The Report form reaches the JSON boundary through the controller and mock servic
 
 ## Checkpoint 3.1 domain models
 
-Phase 3 is authorized through Checkpoint 3.7. Final Phase 2 manual QA is tracked independently by the user.
+Phase 3 is authorized through Checkpoint 3.8. Final Phase 2 manual QA is tracked independently by the user.
 
 - `lib/models/fault_report.dart` defines an immutable input with required `String location` and `String report`. Construction trims surrounding whitespace and rejects either blank field with an `ArgumentError` that identifies the field without including user text. It preserves internal whitespace, line breaks, punctuation, and Unicode. Any non-blank description is accepted regardless of length or language.
 - `lib/models/enums/fault_category.dart` defines `electrical`, `plumbing`, `facilities`, and `unknown`. `lib/models/enums/fault_priority.dart` defines `low`, `medium`, `high`, and `unknown`. The lowercase enum names are the canonical identifiers. `unknown` expresses uncertainty. The future parser must reject unsupported identifiers.

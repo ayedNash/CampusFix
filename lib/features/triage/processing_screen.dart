@@ -10,10 +10,12 @@ class ProcessingScreen extends StatelessWidget {
     super.key,
     required this.onCancel,
     this.previewControls,
+    this.showMockAnalysis = false,
   });
 
   final VoidCallback onCancel;
   final Widget? previewControls;
+  final bool showMockAnalysis;
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +29,7 @@ class ProcessingScreen extends StatelessWidget {
       title: strings.analyzingReportTitle,
       children: [
         if (isPreview) const PreviewNotice(),
+        if (showMockAnalysis) Text(strings.mockAnalysisMode),
         AppCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -60,6 +63,8 @@ class ProcessingScreen extends StatelessWidget {
               Text(
                 isPreview
                     ? strings.previewProcessingDescription
+                    : showMockAnalysis
+                    ? strings.mockAnalysisDescription
                     : strings.processingDescription,
                 style: theme.textTheme.bodyLarge,
               ),

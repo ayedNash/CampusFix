@@ -395,6 +395,42 @@ abstract class AppLocalizations {
   /// **'Mock analysis failed'**
   String get mockAnalysisFailed;
 
+  /// No description provided for @mockConnectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated connection failure'**
+  String get mockConnectionTitle;
+
+  /// No description provided for @mockAuthenticationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated authentication failure'**
+  String get mockAuthenticationTitle;
+
+  /// No description provided for @mockConfigTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated configuration failure'**
+  String get mockConfigTitle;
+
+  /// No description provided for @mockInvalidResponseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid mock response'**
+  String get mockInvalidResponseTitle;
+
+  /// No description provided for @triageUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis unavailable'**
+  String get triageUnavailableTitle;
+
+  /// No description provided for @triageUnexpectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected analysis failure'**
+  String get triageUnexpectedTitle;
+
   /// No description provided for @mockConfigFailure.
   ///
   /// In en, this message translates to:

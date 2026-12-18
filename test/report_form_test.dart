@@ -144,6 +144,8 @@ void main() {
         ),
         findsOneWidget,
       );
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       expect(_value(tester, 'location'), location);
       expect(_value(tester, 'report'), report);
       expect(tester.testTextInput.isVisible, isFalse);
@@ -213,6 +215,8 @@ void main() {
       await _enter(tester, 'report', 'Lampu off');
       await _tap(tester, 'Analyze Report');
       expect(find.text('Mock analysis completed'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       await _tap(tester, 'Clear Report');
       await _tap(tester, 'Clear');
       expect(_value(tester, 'location'), isEmpty);

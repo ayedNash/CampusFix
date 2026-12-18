@@ -177,6 +177,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mockAnalysisFailed => 'Mock analysis failed';
 
   @override
+  String get mockConnectionTitle => 'Simulated connection failure';
+
+  @override
+  String get mockAuthenticationTitle => 'Simulated authentication failure';
+
+  @override
+  String get mockConfigTitle => 'Simulated configuration failure';
+
+  @override
+  String get mockInvalidResponseTitle => 'Invalid mock response';
+
+  @override
+  String get triageUnavailableTitle => 'Analysis unavailable';
+
+  @override
+  String get triageUnexpectedTitle => 'Unexpected analysis failure';
+
+  @override
   String get mockConfigFailure =>
       'The simulation returned a configuration failure.';
 

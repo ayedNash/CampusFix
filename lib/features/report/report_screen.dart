@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
 
@@ -9,9 +11,10 @@ import '../../shared/widgets/app_card.dart';
 import '../../shared/widgets/app_text_field.dart';
 import '../../shared/widgets/primary_button.dart';
 import '../triage/preview/triage_preview_flow.dart';
+import '../triage/triage_analysis_flow.dart';
 import '../triage/triage_controller.dart';
 import '../triage/triage_state.dart';
-import 'widgets/report_analysis_feedback.dart';
+import 'widgets/clear_report_dialog.dart';
 import 'widgets/reporting_tips.dart';
 
 class ReportScreen extends StatefulWidget {
@@ -39,7 +42,6 @@ class ReportScreen extends StatefulWidget {
 
 class _ReportScreenState extends State<ReportScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _feedbackKey = GlobalKey();
   final _location = TextEditingController();
   final _report = TextEditingController();
   final _locationFocus = FocusNode();
@@ -48,6 +50,8 @@ class _ReportScreenState extends State<ReportScreen> {
 
   bool _attemptedAnalysis = false;
   bool _previewOpen = false;
+  bool _flowOpen = false;
+  bool _submittedValidDraft = false;
 
   @override
   void dispose() {
@@ -62,6 +66,7 @@ class _ReportScreenState extends State<ReportScreen> {
       value == null || value.trim().isEmpty ? error : null;
 
   void _onEdit(String _) {
+    if (_submittedValidDraft) setState(() => _submittedValidDraft = false);
     widget.triage.reset();
   }
 
@@ -74,7 +79,12 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Future<void> _analyze() async {
-    if (widget.triage.state.isLoading) return;
+    if (_flowOpen ||
+        _previewOpen ||
+        widget.triage.state.isLoading ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
     if (!_attemptedAnalysis) setState(() => _attemptedAnalysis = true);
     if (!_formKey.currentState!.validate()) {
       final firstInvalid = _location.text.trim().isEmpty
@@ -90,8 +100,37 @@ class _ReportScreenState extends State<ReportScreen> {
       Localizations.localeOf(context),
     );
     FocusScope.of(context).unfocus();
-    _showAfterLayout(() => _feedbackKey.currentContext);
-    await widget.triage.analyze(report, language: language);
+    setState(() {
+      _flowOpen = true;
+      _submittedValidDraft = true;
+    });
+    final triage = widget.triage;
+    final route = MaterialPageRoute<TriageAnalysisExit>(
+      builder: (_) => TriageAnalysisFlow(
+        triage: triage,
+        location: report.location,
+        showMockAnalysis: widget.showMockAnalysis,
+      ),
+    );
+    unawaited(triage.analyze(report, language: language));
+    final exit = await Navigator.of(context).push(route);
+    if (mounted && triage.state.isLoading) triage.cancel();
+    await route.completed;
+    if (!mounted) return;
+    setState(() => _flowOpen = false);
+    if (triage.state.status != TriageStatus.cancelled) triage.reset();
+
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    switch (exit) {
+      case TriageAnalysisExit.home:
+        widget.onHome();
+      case TriageAnalysisExit.settings:
+        widget.onOpenSettings();
+      case TriageAnalysisExit.newReport:
+        _clearDraft();
+      case null:
+        break;
+    }
   }
 
   Future<void> _confirmClear() async {
@@ -99,38 +138,26 @@ class _ReportScreenState extends State<ReportScreen> {
         ModalRoute.of(context)?.isCurrent != true) {
       return;
     }
-    final strings = AppLocalizations.of(context)!;
-    final clear = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        scrollable: true,
-        title: Text(strings.clearReportTitle),
-        content: Text(strings.clearReportMessage),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(strings.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(strings.clear),
-          ),
-        ],
-      ),
-    );
+    final clear = await confirmClearReport(context);
+    if (!mounted || clear != true || _flowOpen) return;
+    _clearDraft();
+  }
 
-    if (!mounted || clear != true || widget.triage.state.isLoading) return;
+  void _clearDraft() {
     FocusScope.of(context).unfocus();
     _formKey.currentState!.reset();
     _location.clear();
     _report.clear();
     widget.triage.reset();
-    setState(() => _attemptedAnalysis = false);
+    setState(() {
+      _attemptedAnalysis = false;
+      _submittedValidDraft = false;
+    });
   }
 
   Future<void> _openPreview() async {
     if (_previewOpen ||
-        !_canPreview(widget.triage.state) ||
+        !_canPreview ||
         ModalRoute.of(context)?.isCurrent != true) {
       return;
     }
@@ -158,8 +185,7 @@ class _ReportScreenState extends State<ReportScreen> {
     }
   }
 
-  bool _canPreview(TriageState state) =>
-      kDebugMode && !state.isLoading && state.status != TriageStatus.idle;
+  bool get _canPreview => kDebugMode && !_flowOpen && _submittedValidDraft;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -250,7 +276,7 @@ class _ReportScreenState extends State<ReportScreen> {
                       children: [
                         AppTextField(
                           key: const ValueKey('location'),
-                          enabled: !state.isLoading,
+                          enabled: !_flowOpen,
                           controller: _location,
                           focusNode: _locationFocus,
                           label: strings.campusLocation,
@@ -271,7 +297,7 @@ class _ReportScreenState extends State<ReportScreen> {
                           children: [
                             AppTextField(
                               key: const ValueKey('report'),
-                              enabled: !state.isLoading,
+                              enabled: !_flowOpen,
                               controller: _report,
                               focusNode: _reportFocus,
                               label: strings.faultDescription,
@@ -311,17 +337,15 @@ class _ReportScreenState extends State<ReportScreen> {
                   spacing: AppSpacing.medium,
                   children: [
                     PrimaryButton(
-                      label: state.isLoading
-                          ? strings.analyzingReport
-                          : strings.analyzeReport,
+                      label: strings.analyzeReport,
                       icon: Icons.fact_check_outlined,
-                      onPressed: state.isLoading ? null : _analyze,
+                      onPressed: _flowOpen ? null : _analyze,
                     ),
                     ListenableBuilder(
                       listenable: _draft,
                       builder: (context, _) => OutlinedButton.icon(
                         onPressed:
-                            state.isLoading ||
+                            _flowOpen ||
                                 (_location.text.isEmpty && _report.text.isEmpty)
                             ? null
                             : _confirmClear,
@@ -334,18 +358,12 @@ class _ReportScreenState extends State<ReportScreen> {
                     ),
                   ],
                 ),
-                if (state.status != TriageStatus.idle)
-                  ReportAnalysisFeedback(
-                    key: _feedbackKey,
-                    state: state,
-                    showMockAnalysis: widget.showMockAnalysis,
-                    onCancel: widget.triage.cancel,
-                    onRetry: widget.triage.canRetry
-                        ? widget.triage.retry
-                        : null,
-                    onOpenSettings: widget.onOpenSettings,
+                if (!_flowOpen && state.status == TriageStatus.cancelled)
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(strings.reportAnalysisCancelled),
                   ),
-                if (_canPreview(state))
+                if (_canPreview)
                   OutlinedButton.icon(
                     onPressed: _openPreview,
                     icon: const Icon(Icons.preview_outlined),

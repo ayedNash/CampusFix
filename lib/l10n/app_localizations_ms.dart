@@ -172,6 +172,24 @@ class AppLocalizationsMs extends AppLocalizations {
   String get mockAnalysisFailed => 'Analisis simulasi gagal';
 
   @override
+  String get mockConnectionTitle => 'Kegagalan sambungan simulasi';
+
+  @override
+  String get mockAuthenticationTitle => 'Kegagalan pengesahan simulasi';
+
+  @override
+  String get mockConfigTitle => 'Kegagalan konfigurasi simulasi';
+
+  @override
+  String get mockInvalidResponseTitle => 'Respons simulasi tidak sah';
+
+  @override
+  String get triageUnavailableTitle => 'Analisis tidak tersedia';
+
+  @override
+  String get triageUnexpectedTitle => 'Kegagalan analisis tidak dijangka';
+
+  @override
   String get mockConfigFailure =>
       'Simulasi menghasilkan kegagalan konfigurasi.';
 

@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:campus_fix/app/app.dart';
 import 'package:campus_fix/features/report/report_screen.dart';
-import 'package:campus_fix/features/report/widgets/report_analysis_feedback.dart';
+import 'package:campus_fix/app/app_shell.dart';
+import 'package:campus_fix/features/triage/triage_analysis_flow.dart';
+import 'package:campus_fix/features/triage/triage_error_screen.dart';
 import 'package:campus_fix/features/triage/processing_screen.dart';
 import 'package:campus_fix/features/triage/result_screen.dart';
 import 'package:campus_fix/features/triage/triage_state.dart';
@@ -35,14 +37,14 @@ const _review = TriageResult(
   needsReview: true,
 );
 
-Finder get _feedback => find.byType(ReportAnalysisFeedback);
+Finder get _feedback => find.byType(TriageAnalysisFlow);
 Finder _field(String name) => find.byKey(ValueKey(name));
 Finder _inside(String label) =>
     find.descendant(of: _feedback, matching: find.text(label));
 ReportScreen _screen(WidgetTester tester) =>
     tester.widget<ReportScreen>(find.byType(ReportScreen, skipOffstage: false));
 AppLocalizations _strings(WidgetTester tester) =>
-    AppLocalizations.of(tester.element(find.byType(NavigationBar)))!;
+    AppLocalizations.of(tester.element(find.byType(AppBar).first))!;
 String _text(WidgetTester tester, String name) =>
     tester.widget<AppTextField>(_field(name)).controller.text;
 
@@ -50,6 +52,12 @@ Future<void> _tap(WidgetTester tester, Finder target) async {
   await tester.ensureVisible(target);
   await tester.tap(target);
   await tester.pump();
+  await tester.pump(const Duration(milliseconds: 350));
+}
+
+Future<void> _back(WidgetTester tester) async {
+  await tester.binding.handlePopRoute();
+  await tester.pumpAndSettle();
 }
 
 Future<void> _tab(WidgetTester tester, String label) => _tap(
@@ -166,13 +174,14 @@ void main() {
         service.calls.single.completion.complete(_electrical);
         await tester.pumpAndSettle();
 
-        expect(_text(tester, 'location'), location);
-        expect(_text(tester, 'report'), report);
         expect(_inside(_electrical.summary), findsOneWidget);
         expect(_inside(_strings(tester).mockAnalysisCompleted), findsOneWidget);
         expect(find.text('Report Validated'), findsNothing);
-        expect(find.byType(ResultScreen), findsNothing);
+        expect(find.byType(ResultScreen), findsOneWidget);
         expect(find.byType(ProcessingScreen), findsNothing);
+        await _back(tester);
+        expect(_text(tester, 'location'), location);
+        expect(_text(tester, 'report'), report);
       },
     );
   }
@@ -186,40 +195,25 @@ void main() {
       final submit = find.widgetWithText(FilledButton, 'Analyze Report');
       await tester.ensureVisible(submit);
       await tester.tap(submit);
-      await tester.tap(submit);
+      await tester.tap(submit, warnIfMissed: false);
       await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
 
       expect(service.calls, hasLength(1));
       expect(service.calls.single.language, TriageLanguage.english);
       expect(service.calls.single.report.report, 'Light flickers.');
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
-      expect(
-        tester
-            .widget<FilledButton>(
-              find.widgetWithText(
-                FilledButton,
-                _strings(tester).analyzingReport,
-              ),
-            )
-            .onPressed,
-        isNull,
-      );
-      expect(
-        tester
-            .widget<OutlinedButton>(
-              find.widgetWithText(OutlinedButton, _strings(tester).clearReport),
-            )
-            .onPressed,
-        isNull,
-      );
-      expect(tester.widget<AppTextField>(_field('location')).enabled, isFalse);
+      expect(find.byType(ProcessingScreen), findsOneWidget);
+      expect(_feedback, findsOneWidget);
+      expect(submit.hitTestable(), findsNothing);
+      expect(tester.widget<FilledButton>(submit).onPressed, isNull);
       expect(tester.widget<AppTextField>(_field('report')).enabled, isFalse);
       expect(_inside(_strings(tester).cancelAnalysis), findsOneWidget);
-      expect(find.text('15 characters'), findsOneWidget);
 
       service.calls.single.completion.complete(_electrical);
       await tester.pumpAndSettle();
       expect(find.byType(LinearProgressIndicator), findsNothing);
+      await _back(tester);
       expect(tester.widget<AppTextField>(_field('report')).enabled, isTrue);
     },
   );
@@ -233,7 +227,12 @@ void main() {
       await _fill(tester, 'Block A', 'Light flickers.');
       await _submit(tester);
 
-      await _changeLanguageAndTheme(tester);
+      final settings = tester
+          .widget<AppShell>(find.byType(AppShell, skipOffstage: false))
+          .settings;
+      await settings.setLocale(const Locale('ms'));
+      await settings.setThemeMode(ThemeMode.dark);
+      await tester.pump();
       expect(_screen(tester).triage, same(controller));
       expect(service.calls, hasLength(1));
       expect(service.calls.single.language, TriageLanguage.english);
@@ -241,15 +240,12 @@ void main() {
 
       service.calls.single.completion.complete(_electrical);
       await tester.pumpAndSettle();
-      expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        2,
-      );
-      await _tab(tester, 'Laporan');
+      expect(find.byType(NavigationBar), findsNothing);
       expect(_screen(tester).triage, same(controller));
-      expect(_text(tester, 'report'), 'Light flickers.');
       expect(_inside('Analisis simulasi selesai'), findsOneWidget);
       expect(_inside(_electrical.summary), findsOneWidget);
+      await _back(tester);
+      expect(_text(tester, 'report'), 'Light flickers.');
       expect(
         Theme.of(tester.element(_field('report'))).brightness,
         Brightness.dark,
@@ -281,10 +277,11 @@ void main() {
         _inside('The simulation returned a connection failure.'),
         findsOneWidget,
       );
-      expect(tester.widget<AppTextField>(_field('report')).enabled, isTrue);
-
-      await _changeLanguageAndTheme(tester);
-      await _tab(tester, 'Laporan');
+      final settings = tester
+          .widget<AppShell>(find.byType(AppShell, skipOffstage: false))
+          .settings;
+      await settings.setLocale(const Locale('ms'));
+      await tester.pump();
       await _tap(tester, _inside(_strings(tester).tryAgain));
       expect(service.calls, hasLength(2));
       expect(service.calls.last.report, same(service.calls.first.report));
@@ -296,6 +293,7 @@ void main() {
       expect(_inside(_strings(tester).plumbingMaintenance), findsOneWidget);
       expect(_inside(_strings(tester).unknown), findsOneWidget);
       expect(_inside(_strings(tester).manualReviewRequired), findsOneWidget);
+      await _back(tester);
       expect(_text(tester, 'report'), 'Paip pecah.');
     },
   );
@@ -353,13 +351,17 @@ void main() {
         expect(_inside('DUMMY_PRIVATE_MARKER'), findsNothing);
         expect(_inside('Open Settings'), findsNothing);
         expect(_inside('Try Again'), findsOneWidget);
-        expect(_text(tester, 'report'), 'DUMMY_PRIVATE_MARKER');
-
-        await _tab(tester, 'Settings');
-        await _tap(tester, find.text('Bahasa Melayu'));
-        await _tab(tester, 'Laporan');
+        expect(find.byType(TriageErrorScreen), findsOneWidget);
+        final settings = tester
+            .widget<AppShell>(find.byType(AppShell, skipOffstage: false))
+            .settings;
+        await settings.setLocale(const Locale('ms'));
+        await tester.pump();
         expect(_inside('Analisis simulasi gagal'), findsOneWidget);
         expect(_inside(malay), findsOneWidget);
+        await _tap(tester, _inside(_strings(tester).editReport));
+        await tester.pumpAndSettle();
+        expect(_text(tester, 'report'), 'DUMMY_PRIVATE_MARKER');
         await _entry(tester, 'report', 'Paip bocor.');
         expect(_feedback, findsNothing);
         expect(_screen(tester).triage.canRetry, isFalse);
@@ -383,10 +385,15 @@ void main() {
     expect(_inside('Analysis Error'), findsOneWidget);
     expect(_inside('Try Again'), findsNothing);
     await _tap(tester, _inside('Open Settings'));
+    await tester.pumpAndSettle();
     expect(
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
       2,
     );
+    await _tab(tester, 'Report');
+    expect(_text(tester, 'report'), 'Light flickers.');
+    expect(service.calls, hasLength(1));
+    expect(_screen(tester).triage.canRetry, isFalse);
   });
 
   for (final lateFailure in [false, true]) {
@@ -397,9 +404,14 @@ void main() {
         await _open(tester, service: service);
         await _fill(tester, 'Block A', 'Light flickers.');
         await _submit(tester);
-        await _tap(tester, _inside(_strings(tester).cancelAnalysis));
+        if (lateFailure) {
+          await _back(tester);
+        } else {
+          await _tap(tester, _inside(_strings(tester).cancelAnalysis));
+          await tester.pumpAndSettle();
+        }
         expect(
-          _inside(_strings(tester).reportAnalysisCancelled),
+          find.text(_strings(tester).reportAnalysisCancelled),
           findsOneWidget,
         );
         expect(_text(tester, 'location'), 'Block A');
@@ -436,6 +448,8 @@ void main() {
     service.calls.single.completion.complete(_electrical);
     await tester.pumpAndSettle();
     expect(_inside(_electrical.summary), findsOneWidget);
+    await _tap(tester, _inside(_strings(tester).editReport));
+    await tester.pumpAndSettle();
     await _entry(tester, 'location', 'Block B');
     expect(_feedback, findsNothing);
     expect(service.calls, hasLength(1));
@@ -451,17 +465,21 @@ void main() {
       service.calls.single.completion.complete(_electrical);
       await tester.pumpAndSettle();
 
-      for (final confirm in [false, true]) {
-        await _tap(tester, find.widgetWithText(OutlinedButton, 'Clear Report'));
+      for (final confirm in [false, false, true].asMap().entries) {
+        await _tap(tester, _inside(_strings(tester).reportAnotherFault));
         await tester.pumpAndSettle();
-        await _tap(
-          tester,
-          find.widgetWithText(TextButton, confirm ? 'Clear' : 'Cancel'),
-        );
+        if (confirm.key == 1) {
+          await _back(tester);
+        } else {
+          await _tap(
+            tester,
+            find.widgetWithText(TextButton, confirm.value ? 'Clear' : 'Cancel'),
+          );
+        }
         await tester.pumpAndSettle();
-        if (!confirm) {
+        if (!confirm.value) {
           expect(_inside(_electrical.summary), findsOneWidget);
-          expect(_text(tester, 'report'), 'Light flickers.');
+          expect(find.byType(ResultScreen), findsOneWidget);
         }
       }
       expect(_feedback, findsNothing);
@@ -519,8 +537,99 @@ void main() {
     await tester.ensureVisible(_inside(_strings(tester).routingDisclaimer));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+    await _back(tester);
     expect(_text(tester, 'report'), description);
   });
+
+  testWidgets('synchronous typed failure supports Back without resubmitting', (
+    tester,
+  ) async {
+    final service = _PendingService(
+      synchronousFailure: TriageServiceFailure.timeout,
+    );
+    await _open(tester, service: service);
+    await _fill(tester, 'Block A', 'Light flickers.');
+    await _submit(tester);
+    await tester.pumpAndSettle();
+    expect(find.byType(TriageErrorScreen), findsOneWidget);
+    expect(find.byType(ProcessingScreen), findsNothing);
+    expect(service.calls, hasLength(1));
+    await _back(tester);
+    expect(_feedback, findsNothing);
+    expect(_text(tester, 'report'), 'Light flickers.');
+    expect(_screen(tester).triage.canRetry, isFalse);
+  });
+
+  testWidgets(
+    'multiple retries reuse one route, then Home preserves the draft',
+    (tester) async {
+      final service = _PendingService();
+      await _open(tester, service: service);
+      await _fill(tester, 'Block A', 'Light flickers.');
+      await _submit(tester);
+      final flow = tester.element(_feedback);
+      for (final failure in [
+        TriageServiceFailure.timeout,
+        TriageServiceFailure.serviceUnavailable,
+      ]) {
+        final count = service.calls.length;
+        service.calls.last.completion.completeError(
+          TriageServiceException(failure),
+        );
+        await tester.pumpAndSettle();
+        final retry = _inside('Try Again');
+        await tester.ensureVisible(retry);
+        await tester.tap(retry);
+        await tester.tap(retry, warnIfMissed: false);
+        await tester.pump();
+        expect(service.calls, hasLength(count + 1));
+        expect(service.calls.last.report, same(service.calls.first.report));
+        expect(tester.element(_feedback), same(flow));
+        expect(find.byType(ProcessingScreen), findsOneWidget);
+      }
+      service.calls.last.completion.complete(_electrical);
+      await tester.pumpAndSettle();
+      await _tap(tester, _inside(_strings(tester).backToHome));
+      await tester.pumpAndSettle();
+      expect(_feedback, findsNothing);
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        0,
+      );
+      await _tab(tester, 'Report');
+      expect(_text(tester, 'report'), 'Light flickers.');
+      expect(service.calls, hasLength(3));
+    },
+  );
+
+  for (final (category, unit) in [
+    (FaultCategory.unknown, null),
+    (FaultCategory.electrical, 'Electrical Maintenance'),
+  ]) {
+    testWidgets(
+      'known priority with review preserves the ${category.name} assignment',
+      (tester) async {
+        final service = _PendingService();
+        await _open(tester, service: service);
+        await _fill(tester, 'Block A', 'Sparks reported.');
+        await _submit(tester);
+        service.calls.single.completion.complete(
+          TriageResult(
+            category: category,
+            priority: FaultPriority.high,
+            assignedUnit: unit,
+            summary: 'Sparks reported.',
+            needsReview: true,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(_inside(unit ?? 'Not Assigned'), findsOneWidget);
+        expect(_inside('High'), findsOneWidget);
+        expect(_inside('Manual Review Required'), findsOneWidget);
+        expect(find.byType(TriageErrorScreen), findsNothing);
+      },
+    );
+  }
 
   const cases = [
     (
@@ -611,13 +720,16 @@ void main() {
           findsOneWidget,
         );
         expect(_inside('null'), findsNothing);
-        expect(find.byType(ResultScreen), findsNothing);
+        expect(find.byType(ResultScreen), findsOneWidget);
       },
     );
   }
 }
 
 final class _PendingService implements TriageService {
+  _PendingService({this.synchronousFailure});
+
+  final TriageServiceFailure? synchronousFailure;
   final calls = <_Call>[];
   bool disposed = false;
 
@@ -628,6 +740,9 @@ final class _PendingService implements TriageService {
   }) {
     final call = _Call(report, language);
     calls.add(call);
+    if (synchronousFailure case final failure?) {
+      throw TriageServiceException(failure);
+    }
     return call.completion.future;
   }
 
