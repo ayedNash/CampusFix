@@ -1,0 +1,6 @@
+Source: coverage/lcov.info from flutter test --coverage.
+Method: Count all DA line records with a positive hit count, divided by all DA line records. Includes generated Dart sources present in the trace. No custom exclusions.
+Source records: 52
+Lines hit: 2235
+Instrumented lines: 2278
+Line coverage: 98.11%

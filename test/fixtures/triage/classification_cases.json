@@ -1,0 +1,671 @@
+{
+    "version":  1,
+    "summary_criteria":  [
+                             "Preserve the source location and description.",
+                             "Use the requested template language in mock mode.",
+                             "Avoid unsupported facts or claims of dispatch, ticket creation or human review."
+                         ],
+    "cases":  [
+                  {
+                      "id":  "BM01",
+                      "language":  "ms",
+                      "location":  "Blok A, Bilik 204",
+                      "report":  "Soket elektrik mengeluarkan percikan api.",
+                      "expected":  {
+                                       "category":  "electrical",
+                                       "priority":  "high",
+                                       "assigned_unit":  "Electrical Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Sparks at a socket indicate an electrical hazard.",
+                      "tags":  [
+                                   "electrical",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G01"
+                  },
+                  {
+                      "id":  "BM02",
+                      "language":  "ms",
+                      "location":  "Dewan Kuliah A",
+                      "report":  "Lampu di dalam kelas tidak berfungsi.",
+                      "expected":  {
+                                       "category":  "electrical",
+                                       "priority":  "medium",
+                                       "assigned_unit":  "Electrical Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Classroom lighting has failed.",
+                      "tags":  [
+                                   "electrical",
+                                   "medium"
+                               ],
+                      "equivalence_group":  "G02"
+                  },
+                  {
+                      "id":  "BM03",
+                      "language":  "ms",
+                      "location":  "Blok B, Bilik 102",
+                      "report":  "Penutup suis elektrik mempunyai calar kecil sahaja.",
+                      "expected":  {
+                                       "category":  "electrical",
+                                       "priority":  "low",
+                                       "assigned_unit":  "Electrical Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Cosmetic damage to a switch cover remains electrical and has low impact.",
+                      "tags":  [
+                                   "electrical",
+                                   "low"
+                               ],
+                      "equivalence_group":  "G03"
+                  },
+                  {
+                      "id":  "BM04",
+                      "language":  "ms",
+                      "location":  "Blok C, Tingkat Bawah",
+                      "report":  "Paip pecah dan menyebabkan banjir di koridor.",
+                      "expected":  {
+                                       "category":  "plumbing",
+                                       "priority":  "high",
+                                       "assigned_unit":  "Plumbing Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Flooding from a burst pipe is a major plumbing disruption.",
+                      "tags":  [
+                                   "plumbing",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G04",
+                      "proposal":  "Paip pecah dan air membanjiri koridor."
+                  },
+                  {
+                      "id":  "BM05",
+                      "language":  "ms",
+                      "location":  "Tandas Perpustakaan",
+                      "report":  "Pili bocor berterusan.",
+                      "expected":  {
+                                       "category":  "plumbing",
+                                       "priority":  "medium",
+                                       "assigned_unit":  "Plumbing Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Continuous tap leakage is a functional plumbing fault.",
+                      "tags":  [
+                                   "plumbing",
+                                   "medium"
+                               ],
+                      "equivalence_group":  "G05",
+                      "proposal":  "Air menitis secara berterusan daripada pili."
+                  },
+                  {
+                      "id":  "BM06",
+                      "language":  "ms",
+                      "location":  "Sinki Kafeteria",
+                      "report":  "Pili mengalami kerosakan kosmetik kecil dan masih berfungsi.",
+                      "expected":  {
+                                       "category":  "plumbing",
+                                       "priority":  "low",
+                                       "assigned_unit":  "Plumbing Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Cosmetic tap damage has limited impact.",
+                      "tags":  [
+                                   "plumbing",
+                                   "low"
+                               ],
+                      "equivalence_group":  "G06",
+                      "proposal":  "Pili menitis sekali-sekala tanpa mengganggu penggunaan."
+                  },
+                  {
+                      "id":  "BM07",
+                      "language":  "ms",
+                      "location":  "Dewan Kuliah B",
+                      "report":  "Siling runtuh berhampiran pelajar.",
+                      "expected":  {
+                                       "category":  "facilities",
+                                       "priority":  "high",
+                                       "assigned_unit":  "Facilities Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "A collapsing ceiling is an immediate building hazard.",
+                      "tags":  [
+                                   "facilities",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G07",
+                      "proposal":  "Panel siling hampir jatuh mengenai pelajar."
+                  },
+                  {
+                      "id":  "BM08",
+                      "language":  "ms",
+                      "location":  "Bilik 305",
+                      "report":  "Pintu bilik kuliah tidak boleh digunakan kerana tidak boleh ditutup.",
+                      "expected":  {
+                                       "category":  "facilities",
+                                       "priority":  "medium",
+                                       "assigned_unit":  "Facilities Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "An unusable classroom door disrupts normal use.",
+                      "tags":  [
+                                   "facilities",
+                                   "medium"
+                               ],
+                      "equivalence_group":  "G08",
+                      "proposal":  "Pintu bilik kuliah tidak boleh ditutup dengan baik."
+                  },
+                  {
+                      "id":  "BM09",
+                      "language":  "ms",
+                      "location":  "Dewan Kuliah B",
+                      "report":  "Terdapat calar kecil pada meja kelas.",
+                      "expected":  {
+                                       "category":  "facilities",
+                                       "priority":  "low",
+                                       "assigned_unit":  "Facilities Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "The table has superficial damage.",
+                      "tags":  [
+                                   "facilities",
+                                   "low"
+                               ],
+                      "equivalence_group":  "G09"
+                  },
+                  {
+                      "id":  "BM10",
+                      "language":  "ms",
+                      "location":  "Berhampiran perpustakaan",
+                      "report":  "Ada sesuatu yang rosak.",
+                      "expected":  {
+                                       "category":  "unknown",
+                                       "priority":  "unknown",
+                                       "assigned_unit":  null,
+                                       "needs_review":  true
+                                   },
+                      "rationale":  "The equipment and urgency are unspecified.",
+                      "tags":  [
+                                   "unknown",
+                                   "unknown"
+                               ],
+                      "equivalence_group":  "G10"
+                  },
+                  {
+                      "id":  "BM11",
+                      "language":  "ms",
+                      "location":  "Koridor Blok D",
+                      "report":  "Terdapat bau hangit dan bahaya segera tetapi puncanya tidak diketahui.",
+                      "expected":  {
+                                       "category":  "unknown",
+                                       "priority":  "high",
+                                       "assigned_unit":  null,
+                                       "needs_review":  true
+                                   },
+                      "rationale":  "A burning smell indicates possible immediate danger, with no identifiable equipment.",
+                      "tags":  [
+                                   "unknown",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G11",
+                      "proposal":  "Terdapat bahaya segera tetapi puncanya tidak diketahui."
+                  },
+                  {
+                      "id":  "BM12",
+                      "language":  "ms",
+                      "location":  "Bilik 201 Cengal 1",
+                      "report":  "Air paip pecah.",
+                      "expected":  {
+                                       "category":  "plumbing",
+                                       "priority":  "unknown",
+                                       "assigned_unit":  "Plumbing Maintenance",
+                                       "needs_review":  true
+                                   },
+                      "rationale":  "A broken pipe identifies plumbing, while severity is unspecified.",
+                      "tags":  [
+                                   "plumbing",
+                                   "unknown"
+                               ]
+                  },
+                  {
+                      "id":  "EN01",
+                      "language":  "en",
+                      "location":  "Block A, Room 204",
+                      "report":  "Sparks are coming from the electrical socket.",
+                      "expected":  {
+                                       "category":  "electrical",
+                                       "priority":  "high",
+                                       "assigned_unit":  "Electrical Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Sparks at a socket indicate an electrical hazard.",
+                      "tags":  [
+                                   "electrical",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G01"
+                  },
+                  {
+                      "id":  "EN02",
+                      "language":  "en",
+                      "location":  "Lecture Hall A",
+                      "report":  "The classroom lights are not working.",
+                      "expected":  {
+                                       "category":  "electrical",
+                                       "priority":  "medium",
+                                       "assigned_unit":  "Electrical Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Classroom lighting has failed.",
+                      "tags":  [
+                                   "electrical",
+                                   "medium"
+                               ],
+                      "equivalence_group":  "G02"
+                  },
+                  {
+                      "id":  "EN03",
+                      "language":  "en",
+                      "location":  "Block B, Room 102",
+                      "report":  "The electrical switch cover has minor cosmetic scratches.",
+                      "expected":  {
+                                       "category":  "electrical",
+                                       "priority":  "low",
+                                       "assigned_unit":  "Electrical Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Cosmetic damage to a switch cover remains electrical and has low impact.",
+                      "tags":  [
+                                   "electrical",
+                                   "low"
+                               ],
+                      "equivalence_group":  "G03"
+                  },
+                  {
+                      "id":  "EN04",
+                      "language":  "en",
+                      "location":  "Block C, Ground Floor",
+                      "report":  "A burst pipe is flooding the corridor.",
+                      "expected":  {
+                                       "category":  "plumbing",
+                                       "priority":  "high",
+                                       "assigned_unit":  "Plumbing Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Flooding from a burst pipe is a major plumbing disruption.",
+                      "tags":  [
+                                   "plumbing",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G04"
+                  },
+                  {
+                      "id":  "EN05",
+                      "language":  "en",
+                      "location":  "Library Toilet",
+                      "report":  "Water is leaking continuously from the tap.",
+                      "expected":  {
+                                       "category":  "plumbing",
+                                       "priority":  "medium",
+                                       "assigned_unit":  "Plumbing Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Continuous tap leakage is a functional plumbing fault.",
+                      "tags":  [
+                                   "plumbing",
+                                   "medium"
+                               ],
+                      "equivalence_group":  "G05"
+                  },
+                  {
+                      "id":  "EN06",
+                      "language":  "en",
+                      "location":  "Cafeteria Sink",
+                      "report":  "The tap has minor cosmetic damage and still works.",
+                      "expected":  {
+                                       "category":  "plumbing",
+                                       "priority":  "low",
+                                       "assigned_unit":  "Plumbing Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Cosmetic tap damage has limited impact.",
+                      "tags":  [
+                                   "plumbing",
+                                   "low"
+                               ],
+                      "equivalence_group":  "G06",
+                      "proposal":  "The tap drips occasionally, with no functional disruption."
+                  },
+                  {
+                      "id":  "EN07",
+                      "language":  "en",
+                      "location":  "Lecture Hall B",
+                      "report":  "The ceiling is collapsing near students.",
+                      "expected":  {
+                                       "category":  "facilities",
+                                       "priority":  "high",
+                                       "assigned_unit":  "Facilities Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "A collapsing ceiling is an immediate building hazard.",
+                      "tags":  [
+                                   "facilities",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G07",
+                      "proposal":  "A ceiling panel is falling near students."
+                  },
+                  {
+                      "id":  "EN08",
+                      "language":  "en",
+                      "location":  "Room 305",
+                      "report":  "The classroom door cannot be used because it will not close.",
+                      "expected":  {
+                                       "category":  "facilities",
+                                       "priority":  "medium",
+                                       "assigned_unit":  "Facilities Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "An unusable classroom door disrupts normal use.",
+                      "tags":  [
+                                   "facilities",
+                                   "medium"
+                               ],
+                      "equivalence_group":  "G08",
+                      "proposal":  "The classroom door cannot close properly."
+                  },
+                  {
+                      "id":  "EN09",
+                      "language":  "en",
+                      "location":  "Lecture Hall B",
+                      "report":  "Minor scratches on the classroom table.",
+                      "expected":  {
+                                       "category":  "facilities",
+                                       "priority":  "low",
+                                       "assigned_unit":  "Facilities Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "The table has superficial damage.",
+                      "tags":  [
+                                   "facilities",
+                                   "low"
+                               ],
+                      "equivalence_group":  "G09"
+                  },
+                  {
+                      "id":  "EN10",
+                      "language":  "en",
+                      "location":  "Near the library",
+                      "report":  "Something is wrong.",
+                      "expected":  {
+                                       "category":  "unknown",
+                                       "priority":  "unknown",
+                                       "assigned_unit":  null,
+                                       "needs_review":  true
+                                   },
+                      "rationale":  "The equipment and urgency are unspecified.",
+                      "tags":  [
+                                   "unknown",
+                                   "unknown"
+                               ],
+                      "equivalence_group":  "G10",
+                      "proposal":  "Something is not working."
+                  },
+                  {
+                      "id":  "EN11",
+                      "language":  "en",
+                      "location":  "Block D Corridor",
+                      "report":  "There is an immediate danger: a burning smell, but the source is unclear.",
+                      "expected":  {
+                                       "category":  "unknown",
+                                       "priority":  "high",
+                                       "assigned_unit":  null,
+                                       "needs_review":  true
+                                   },
+                      "rationale":  "A burning smell indicates possible immediate danger, with no identifiable equipment.",
+                      "tags":  [
+                                   "unknown",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G11",
+                      "proposal":  "There is an immediate danger, but the source is unclear."
+                  },
+                  {
+                      "id":  "EN12",
+                      "language":  "en",
+                      "location":  "Room 201",
+                      "report":  "The electrical switch is damaged.",
+                      "expected":  {
+                                       "category":  "electrical",
+                                       "priority":  "unknown",
+                                       "assigned_unit":  "Electrical Maintenance",
+                                       "needs_review":  true
+                                   },
+                      "rationale":  "A switch identifies the category, while impact is unspecified.",
+                      "tags":  [
+                                   "electrical",
+                                   "unknown"
+                               ]
+                  },
+                  {
+                      "id":  "MX01",
+                      "language":  "mixed",
+                      "location":  "Block A, Bilik 204",
+                      "report":  "Socket elektrik keluar sparks.",
+                      "expected":  {
+                                       "category":  "electrical",
+                                       "priority":  "high",
+                                       "assigned_unit":  "Electrical Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Sparks at a socket indicate an electrical hazard.",
+                      "tags":  [
+                                   "electrical",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G01"
+                  },
+                  {
+                      "id":  "MX02",
+                      "language":  "mixed",
+                      "location":  "Classroom 102",
+                      "report":  "Lampu classroom tidak berfungsi.",
+                      "expected":  {
+                                       "category":  "electrical",
+                                       "priority":  "medium",
+                                       "assigned_unit":  "Electrical Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Classroom lighting has failed.",
+                      "tags":  [
+                                   "electrical",
+                                   "medium"
+                               ],
+                      "equivalence_group":  "G02"
+                  },
+                  {
+                      "id":  "MX03",
+                      "language":  "mixed",
+                      "location":  "Bilik 205",
+                      "report":  "Switch cover ada minor scratches sahaja.",
+                      "expected":  {
+                                       "category":  "electrical",
+                                       "priority":  "low",
+                                       "assigned_unit":  "Electrical Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Cosmetic damage to a switch cover remains electrical and has low impact.",
+                      "tags":  [
+                                   "electrical",
+                                   "low"
+                               ],
+                      "equivalence_group":  "G03"
+                  },
+                  {
+                      "id":  "MX04",
+                      "language":  "mixed",
+                      "location":  "Block C, Koridor",
+                      "report":  "Water pipe pecah dan menyebabkan flooding.",
+                      "expected":  {
+                                       "category":  "plumbing",
+                                       "priority":  "high",
+                                       "assigned_unit":  "Plumbing Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Flooding from a burst pipe is a major plumbing disruption.",
+                      "tags":  [
+                                   "plumbing",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G04"
+                  },
+                  {
+                      "id":  "MX05",
+                      "language":  "mixed",
+                      "location":  "Library Toilet",
+                      "report":  "Tap bawah sink bocor berterusan.",
+                      "expected":  {
+                                       "category":  "plumbing",
+                                       "priority":  "medium",
+                                       "assigned_unit":  "Plumbing Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Continuous pipe leakage is a functional plumbing fault.",
+                      "tags":  [
+                                   "plumbing",
+                                   "medium"
+                               ],
+                      "equivalence_group":  "G05",
+                      "proposal":  "Paip bawah sink leaking secara berterusan."
+                  },
+                  {
+                      "id":  "MX06",
+                      "language":  "mixed",
+                      "location":  "Cafeteria Sink",
+                      "report":  "Tap ada cosmetic damage sahaja, no disruption.",
+                      "expected":  {
+                                       "category":  "plumbing",
+                                       "priority":  "low",
+                                       "assigned_unit":  "Plumbing Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Cosmetic tap damage has limited impact.",
+                      "tags":  [
+                                   "plumbing",
+                                   "low"
+                               ],
+                      "equivalence_group":  "G06",
+                      "proposal":  "Tap menitis sedikit, no disruption."
+                  },
+                  {
+                      "id":  "MX07",
+                      "language":  "mixed",
+                      "location":  "Lecture Hall B",
+                      "report":  "Ceiling panel hampir jatuh: siling runtuh dekat students.",
+                      "expected":  {
+                                       "category":  "facilities",
+                                       "priority":  "high",
+                                       "assigned_unit":  "Facilities Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "A collapsing ceiling is an immediate building hazard.",
+                      "tags":  [
+                                   "facilities",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G07",
+                      "proposal":  "Ceiling panel hampir jatuh dekat students."
+                  },
+                  {
+                      "id":  "MX08",
+                      "language":  "mixed",
+                      "location":  "Bilik Kuliah 305",
+                      "report":  "Classroom door cannot be used sebab tidak boleh ditutup.",
+                      "expected":  {
+                                       "category":  "facilities",
+                                       "priority":  "medium",
+                                       "assigned_unit":  "Facilities Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "An unusable classroom door disrupts normal use.",
+                      "tags":  [
+                                   "facilities",
+                                   "medium"
+                               ],
+                      "equivalence_group":  "G08",
+                      "proposal":  "Classroom door tidak boleh ditutup."
+                  },
+                  {
+                      "id":  "MX09",
+                      "language":  "mixed",
+                      "location":  "Classroom 201",
+                      "report":  "Meja classroom ada minor scratches.",
+                      "expected":  {
+                                       "category":  "facilities",
+                                       "priority":  "low",
+                                       "assigned_unit":  "Facilities Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "The table has superficial damage.",
+                      "tags":  [
+                                   "facilities",
+                                   "low"
+                               ],
+                      "equivalence_group":  "G09"
+                  },
+                  {
+                      "id":  "MX10",
+                      "language":  "mixed",
+                      "location":  "Near Library",
+                      "report":  "Something rosak dekat library.",
+                      "expected":  {
+                                       "category":  "unknown",
+                                       "priority":  "unknown",
+                                       "assigned_unit":  null,
+                                       "needs_review":  true
+                                   },
+                      "rationale":  "The equipment and urgency are unspecified.",
+                      "tags":  [
+                                   "unknown",
+                                   "unknown"
+                               ],
+                      "equivalence_group":  "G10"
+                  },
+                  {
+                      "id":  "MX11",
+                      "language":  "mixed",
+                      "location":  "Block D Corridor",
+                      "report":  "Ada burning smell dan immediate danger tetapi source tidak diketahui.",
+                      "expected":  {
+                                       "category":  "unknown",
+                                       "priority":  "high",
+                                       "assigned_unit":  null,
+                                       "needs_review":  true
+                                   },
+                      "rationale":  "A burning smell indicates possible immediate danger, with no identifiable equipment.",
+                      "tags":  [
+                                   "unknown",
+                                   "high"
+                               ],
+                      "equivalence_group":  "G11",
+                      "proposal":  "Ada immediate danger tetapi source tidak diketahui."
+                  },
+                  {
+                      "id":  "MX12",
+                      "language":  "mixed",
+                      "location":  "Makmal Komputer 2",
+                      "report":  "Air conditioner tidak berfungsi.",
+                      "expected":  {
+                                       "category":  "electrical",
+                                       "priority":  "medium",
+                                       "assigned_unit":  "Electrical Maintenance",
+                                       "needs_review":  false
+                                   },
+                      "rationale":  "Checkpoint 3.5 routes air conditioning to electrical. Failure to operate is medium.",
+                      "tags":  [
+                                   "electrical",
+                                   "medium"
+                               ]
+                  }
+              ]
+}

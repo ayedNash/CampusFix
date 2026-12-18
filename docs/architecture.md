@@ -1,5 +1,9 @@
 # CampusFix architecture
 
+## Checkpoint 3.9 evaluation
+
+`test/fixtures/triage/classification_cases.json` defines independent canonical expectations for English, Malay and mixed-language reports. Service tests evaluate both summary preferences, while workflow tests use representative reports. See the [Phase 3 test plan](testing/phase_3_test_plan.md).
+
 ## Checkpoint 3.8 analysis route
 
 `TriageAnalysisFlow` observes the app-owned controller on a single route above `AppShell`. The Report destination owns route entry and the editable draft. Retry changes the content in place. Completed exits reset analysis state after the route transition and reuse the existing destinations. See the [triage workflow](triage_workflow.md).
@@ -40,7 +44,7 @@ The Report form reaches the JSON boundary through the controller and mock servic
 
 ## Checkpoint 3.1 domain models
 
-Phase 3 is authorized through Checkpoint 3.8. Final Phase 2 manual QA is tracked independently by the user.
+Phase 3 is authorized through Checkpoint 3.9. Final Phase 2 manual QA is tracked independently by the user.
 
 - `lib/models/fault_report.dart` defines an immutable input with required `String location` and `String report`. Construction trims surrounding whitespace and rejects either blank field with an `ArgumentError` that identifies the field without including user text. It preserves internal whitespace, line breaks, punctuation, and Unicode. Any non-blank description is accepted regardless of length or language.
 - `lib/models/enums/fault_category.dart` defines `electrical`, `plumbing`, `facilities`, and `unknown`. `lib/models/enums/fault_priority.dart` defines `low`, `medium`, `high`, and `unknown`. The lowercase enum names are the canonical identifiers. `unknown` expresses uncertainty. The future parser must reject unsupported identifiers.

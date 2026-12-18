@@ -27,9 +27,14 @@ abstract final class MockClassificationRules {
     r'(?! (?:that )?(?:is |are )?(?:blocked|clogged|leak(?:ing|s)?|tersumbat|bocor))',
   );
 
+  // These phrases deny plumbing evidence without removing other fault mentions.
+  static final negatedPlumbingEvidence = _words(
+    r'(?:no|without) water leakage|(?:tiada|tidak ada|tak ada) kebocoran air',
+  );
+
   static final equipment = Map<FaultCategory, RegExp>.unmodifiable({
     FaultCategory.electrical: _words(
-      r'lights?|lamps?|electrical switches?|sockets?|wiring|'
+      r'lights?|lamps?|electrical switch(?:es)?|switch covers?|sockets?|wiring|'
       r'power outages?|electrical faults?|lampu|suis|soket|wayar|'
       r'pendawaian|elektrik|kipas|bekalan elektrik',
     ),
@@ -66,7 +71,7 @@ abstract final class MockClassificationRules {
   );
 
   static final cosmeticDamage = _words(
-    r'minor scratch(?:es)?|faded paint|cosmetic damage|minor cosmetic defects?|'
+    r'minor (?:cosmetic )?scratch(?:es)?|faded paint|cosmetic damage|minor cosmetic defects?|'
     r'calar kecil|cat pudar|kerosakan kosmetik|kerosakan kecil',
   );
 

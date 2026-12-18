@@ -26,7 +26,7 @@ Classification uses only the description. A separate working copy is lowercased 
 
 Specific equipment phrases are handled before generic words. Ceiling lights, ceiling fans, lampu siling, and kipas siling count as electrical. Explicit fan mounting-bracket phrases count as facilities. Toilet light and lampu tandas count as electrical, and toilet door and pintu tandas count as facilities. Common prepositional toilet references such as “in the toilet” are treated as context, with exceptions for immediate plumbing indicators such as “blocked” or “bocor.” This checkpoint uses electrical for air-conditioning faults in the mock. The general classification guide records the earlier provisional discussion.
 
-One category with evidence becomes the result. Zero categories or unresolved categories from multiple sources produce `unknown`. Generic damage or repair words and `air` alone do not assign a category. The context rules handle limited phrase patterns and can miss more complex relationships.
+Explicit denials of water leakage in English or Malay are excluded from category evidence. One category with evidence becomes the result. Zero categories or unresolved categories from multiple sources produce `unknown`. Generic damage or repair words and `air` alone do not assign a category. The context rules handle limited phrase patterns and can miss more complex relationships.
 
 ## Priority and review
 
@@ -89,5 +89,7 @@ Every case also verifies the canonical maintenance unit or null.
 | M16 | The light is not working, but there is no burning smell. | electrical | medium | false |
 | M17 | There is a burning smell. | unknown | high | true |
 | M18 | Minor scratches on a chair. | facilities | low | false |
+
+Checkpoint 3.9 adds bilingual evaluation fixtures and reports coverage gaps for the original proposed wording separately. See the [Phase 3 results](testing/phase_3_test_results.md).
 
 These tests cover development heuristics. Vocabulary and context detection are limited, the templates retain the original language of the quoted report, and the priority rules have not been validated for emergency assessment.

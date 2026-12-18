@@ -31,10 +31,9 @@ abstract final class MockFaultClassifier {
         return ' ';
       },
     );
-    final remaining = withoutSpecificEquipment.replaceAll(
-      MockClassificationRules.toiletContext,
-      ' ',
-    );
+    final remaining = withoutSpecificEquipment
+        .replaceAll(MockClassificationRules.toiletContext, ' ')
+        .replaceAll(MockClassificationRules.negatedPlumbingEvidence, ' ');
     for (final entry in MockClassificationRules.equipment.entries) {
       if (entry.value.hasMatch(remaining)) categories.add(entry.key);
     }

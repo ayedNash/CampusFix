@@ -1,0 +1,4 @@
+> flutter --no-version-check build apk --debug --no-pub
+Running Gradle task 'assembleDebug'...                             24.2s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Exit code: 0

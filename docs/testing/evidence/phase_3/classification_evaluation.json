@@ -1,0 +1,1679 @@
+{
+  "fixture_version": 1,
+  "evaluations": [
+    {
+      "id": "BM01",
+      "summary_language": "english",
+      "expected": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM01",
+      "summary_language": "malay",
+      "expected": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM02",
+      "summary_language": "english",
+      "expected": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM02",
+      "summary_language": "malay",
+      "expected": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM03",
+      "summary_language": "english",
+      "expected": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM03",
+      "summary_language": "malay",
+      "expected": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM04",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM04",
+      "summary_language": "malay",
+      "expected": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM05",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM05",
+      "summary_language": "malay",
+      "expected": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM06",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM06",
+      "summary_language": "malay",
+      "expected": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM07",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM07",
+      "summary_language": "malay",
+      "expected": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM08",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM08",
+      "summary_language": "malay",
+      "expected": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM09",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM09",
+      "summary_language": "malay",
+      "expected": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM10",
+      "summary_language": "english",
+      "expected": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM10",
+      "summary_language": "malay",
+      "expected": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM11",
+      "summary_language": "english",
+      "expected": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM11",
+      "summary_language": "malay",
+      "expected": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM12",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "unknown",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": true
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "unknown",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "BM12",
+      "summary_language": "malay",
+      "expected": {
+        "category": "plumbing",
+        "priority": "unknown",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": true
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "unknown",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN01",
+      "summary_language": "english",
+      "expected": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN01",
+      "summary_language": "malay",
+      "expected": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN02",
+      "summary_language": "english",
+      "expected": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN02",
+      "summary_language": "malay",
+      "expected": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN03",
+      "summary_language": "english",
+      "expected": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN03",
+      "summary_language": "malay",
+      "expected": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN04",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN04",
+      "summary_language": "malay",
+      "expected": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN05",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN05",
+      "summary_language": "malay",
+      "expected": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN06",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN06",
+      "summary_language": "malay",
+      "expected": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN07",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN07",
+      "summary_language": "malay",
+      "expected": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN08",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN08",
+      "summary_language": "malay",
+      "expected": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN09",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN09",
+      "summary_language": "malay",
+      "expected": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN10",
+      "summary_language": "english",
+      "expected": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN10",
+      "summary_language": "malay",
+      "expected": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN11",
+      "summary_language": "english",
+      "expected": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN11",
+      "summary_language": "malay",
+      "expected": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN12",
+      "summary_language": "english",
+      "expected": {
+        "category": "electrical",
+        "priority": "unknown",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": true
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "unknown",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "EN12",
+      "summary_language": "malay",
+      "expected": {
+        "category": "electrical",
+        "priority": "unknown",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": true
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "unknown",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX01",
+      "summary_language": "english",
+      "expected": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX01",
+      "summary_language": "malay",
+      "expected": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "high",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX02",
+      "summary_language": "english",
+      "expected": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX02",
+      "summary_language": "malay",
+      "expected": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX03",
+      "summary_language": "english",
+      "expected": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX03",
+      "summary_language": "malay",
+      "expected": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "low",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX04",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX04",
+      "summary_language": "malay",
+      "expected": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX05",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX05",
+      "summary_language": "malay",
+      "expected": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX06",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX06",
+      "summary_language": "malay",
+      "expected": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX07",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX07",
+      "summary_language": "malay",
+      "expected": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX08",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX08",
+      "summary_language": "malay",
+      "expected": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX09",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX09",
+      "summary_language": "malay",
+      "expected": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "low",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX10",
+      "summary_language": "english",
+      "expected": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX10",
+      "summary_language": "malay",
+      "expected": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX11",
+      "summary_language": "english",
+      "expected": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX11",
+      "summary_language": "malay",
+      "expected": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX12",
+      "summary_language": "english",
+      "expected": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    },
+    {
+      "id": "MX12",
+      "summary_language": "malay",
+      "expected": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "electrical",
+        "priority": "medium",
+        "assigned_unit": "Electrical Maintenance",
+        "needs_review": false
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": true
+    }
+  ],
+  "proposal_audit": [
+    {
+      "id": "BM04",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "high",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "unknown",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "BM05",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "unknown",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "BM06",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "unknown",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "BM07",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "unknown",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "BM08",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "unknown",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "BM11",
+      "summary_language": "english",
+      "expected": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "EN06",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "unknown",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "EN07",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "unknown",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "EN08",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "unknown",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "EN10",
+      "summary_language": "english",
+      "expected": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "medium",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "EN11",
+      "summary_language": "english",
+      "expected": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "MX05",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "medium",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "unknown",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "MX06",
+      "summary_language": "english",
+      "expected": {
+        "category": "plumbing",
+        "priority": "low",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "plumbing",
+        "priority": "unknown",
+        "assigned_unit": "Plumbing Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "MX07",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "high",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "unknown",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "MX08",
+      "summary_language": "english",
+      "expected": {
+        "category": "facilities",
+        "priority": "medium",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": false
+      },
+      "actual": {
+        "category": "facilities",
+        "priority": "unknown",
+        "assigned_unit": "Facilities Maintenance",
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    },
+    {
+      "id": "MX11",
+      "summary_language": "english",
+      "expected": {
+        "category": "unknown",
+        "priority": "high",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "actual": {
+        "category": "unknown",
+        "priority": "unknown",
+        "assigned_unit": null,
+        "needs_review": true
+      },
+      "structured_valid": true,
+      "summary_template_preserved": true,
+      "passed": false
+    }
+  ]
+}

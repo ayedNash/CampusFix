@@ -1,0 +1,14 @@
+> flutter --no-version-check test --no-pub --coverage --reporter expanded
+00:39 +525: C:/Projects/CampusFix/test/report_submission_test.dart: known priority with review preserves the unknown assignment
+00:39 +526: C:/Projects/CampusFix/test/report_submission_test.dart: known priority with review preserves the unknown assignment
+00:39 +527: C:/Projects/CampusFix/test/report_submission_test.dart: known priority with review preserves the unknown assignment
+00:40 +528: C:/Projects/CampusFix/test/report_submission_test.dart: known priority with review preserves the unknown assignment
+00:40 +529: C:/Projects/CampusFix/test/report_submission_test.dart: known priority with review preserves the electrical assignment
+00:40 +530: C:/Projects/CampusFix/test/report_submission_test.dart: actual mock case A displays the report-specific result without configuration
+00:41 +531: C:/Projects/CampusFix/test/report_submission_test.dart: actual mock case B displays the report-specific result without configuration
+00:41 +532: C:/Projects/CampusFix/test/report_submission_test.dart: actual mock case C displays the report-specific result without configuration
+00:42 +533: C:/Projects/CampusFix/test/report_submission_test.dart: actual mock case D displays the report-specific result without configuration
+00:43 +534: C:/Projects/CampusFix/test/report_submission_test.dart: actual mock case E displays the report-specific result without configuration
+00:43 +535: C:/Projects/CampusFix/test/report_submission_test.dart: actual mock case F displays the report-specific result without configuration
+00:44 +536: All tests passed!
+Exit code: 0
