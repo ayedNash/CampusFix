@@ -7,8 +7,8 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 ## Technology and planned architecture
 
 - **Mobile app** uses Flutter, null-safe Dart, and Material 3 with primary colour `#0F766E`.
-- **Planned private AI service** will use Open WebUI and Ollama. The future Android adapter will reach Open WebUI over a private network and send an authenticated `POST /api/chat/completions` request. The service URL and Bearer token will be configurable at runtime.
-- **Response handling** already validates the structured JSON payload. A future transport will extract `choices[0].message.content` before the parser validates `category`, `priority`, `assigned_unit`, `summary`, and `needs_review` before display. The summary must reflect the submitted report. Unknown categories or priorities require human review, and an unknown category has no assigned unit. The maintenance routing table is provisional pending group confirmation.
+- **Private AI service** uses Open WebUI and Ollama over Tailscale. The planned Android adapter will send an authenticated `POST /api/chat/completions` request using a runtime service URL and Bearer token.
+- **Response handling** extracts `choices[0].message.content` and validates `category`, `priority`, `assigned_unit`, `summary`, and `needs_review`. The summary must reflect the submitted report. Unknown categories or priorities require human review, and an unknown category has no assigned unit. The maintenance routing table is provisional pending group confirmation.
 
 ## Development environment
 
@@ -56,6 +56,7 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
 - `lib/app/` owns composition and the Home, Report and Settings shell.
 - `lib/models/` and `lib/core/parsing/` define validated report input, routing and structured response contracts.
+- `lib/core/prompts/` and `lib/core/network/` prepare the versioned classification prompt and non-streaming chat completion payloads.
 - `lib/services/` contains the service interface and the deterministic offline mock.
 - `lib/features/` contains the controller and screens. `lib/l10n/` holds English and Bahasa Melayu resources.
 - `test/` contains unit and widget tests, reusable bilingual fixtures, and the test-only evaluator.
@@ -78,6 +79,8 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
 ## Current status
 
+Checkpoint 4.4 prepares the classification prompt and API request and response handling. The app continues to run offline mock triage. See the [prompt](docs/ai_classification_prompt.md), [API contract](docs/api_integration.md) and [Phase 4 handover](docs/phase_4_handover.md).
+
 Phase 2, Checkpoint 2.9 restores saved language and appearance at startup and always opens Home. Settings automatically saves the selected language and appearance in Android DataStore. When preference storage fails, the app shows localized feedback and remains usable for the session.
 
 Enter a service base URL such as `https://campusfix.example`, a dummy API token, and a model identifier in Settings. **Save Settings** validates the three fields and keeps the last valid save in session memory. HTTP shows an encryption warning. **Configured — Not Tested** means local validation passed. **Test Connection** is disabled.
@@ -86,7 +89,7 @@ Enter a service base URL such as `https://campusfix.example`, a dummy API token,
 
 In a debug build, analyze a valid report and tap **Open UI Preview** to choose a predefined result or error. Android Back closes the preview and returns to the original report. Connection, authentication, and configuration errors can open the same Settings tab. Back from Report or Settings selects Home. Development release builds also provide labelled offline mock analysis.
 
-Checkpoint 3.10 verifies the Phase 3 offline workflow. Analyze Report opens a dedicated route for processing, results, and typed errors. The mock uses bilingual rules and source-preserving summary templates. Results are routing suggestions and no maintenance ticket is submitted. Official maintenance unit names remain provisional. See the [completion report](docs/testing/phase_3_completion_report.md), [test results](docs/testing/phase_3_test_results.md), and [triage workflow](docs/triage_workflow.md). Phase 4 requires explicit approval.
+Checkpoint 3.10 verifies the Phase 3 offline workflow. Analyze Report opens a dedicated route for processing, results, and typed errors. The mock uses bilingual rules and source-preserving summary templates. Results are routing suggestions and no maintenance ticket is submitted. Official maintenance unit names remain provisional. See the [completion report](docs/testing/phase_3_completion_report.md), [test results](docs/testing/phase_3_test_results.md), and [triage workflow](docs/triage_workflow.md).
 
 The official CampusFix logo remains the original campus building and maintenance wrench from Checkpoint 2.4. Home reuses the logo and the native Android splash. The localized tagline is **Report. Review. Route.** in English and **Lapor. Semak. Salur.** in Bahasa Melayu. Find the existing masters, exports, and launcher resources in the [UI design](docs/ui_design.md).
 
