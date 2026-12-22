@@ -174,7 +174,22 @@
   "modelIdentifierExample": "campusfix-triage",
   "modelIdentifierHelper": "Use the exact model ID provided by your service host.",
   "modelIdentifierRequired": "Enter a model identifier.",
-  "serviceConfigurationSaved": "Configuration saved for this session. Connection has not been tested.",
+  "serviceConfigurationSaved": "Configuration saved. API token stored securely. Connection has not been tested.",
+  "serviceConfigurationSaving": "Saving configuration…",
+  "serviceConfigurationRestoreFailed": "Saved service configuration could not be restored. Check the settings and save again, or reset Settings.",
+  "serviceConfigurationSaveFailed": "Configuration could not be saved. Check the settings and try again.",
+  "serviceConfigurationRecoveryRequired": "Saved service configuration could not be recovered. Reset Settings or enter the configuration again.",
+  "serviceConfigurationResetFailed": "Service configuration could not be fully removed. Retry Reset Settings.",
+  "serviceResetting": "Resetting Settings…",
+  "confirmServiceDestinationTitle": "Reuse the API token?",
+  "confirmServiceDestinationMessage": "The service address changed to {destination}. Reuse the saved API token for this address, or cancel and enter a different token.",
+  "@confirmServiceDestinationMessage": {
+    "placeholders": {
+      "destination": { "type": "String" }
+    }
+  },
+  "confirmServiceDestination": "Reuse Token",
+  "serviceDestinationConfirmationRequired": "Confirm token reuse for the new service address or enter a different token.",
   "connectionStatus": "Connection Status",
   "notConfigured": "Not Configured",
   "configuredNotTested": "Configured — Not Tested",
@@ -194,7 +209,7 @@
   "campusFixDevelopmentPreview": "Development preview",
   "resetSettings": "Reset Settings",
   "resetSettingsTitle": "Reset settings?",
-  "resetSettingsMessage": "This will clear the current service configuration and restore the default language and appearance.",
+  "resetSettingsMessage": "This will remove the saved service address, model and API token, and restore the default language and appearance.",
   "reset": "Reset",
   "@applicationVersion": {
     "placeholders": {

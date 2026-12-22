@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="CampusFixCredentials.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureKeyStorage:CampusFixCredentials.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration:CampusFixCredentials.xml" />
+</full-backup-content>

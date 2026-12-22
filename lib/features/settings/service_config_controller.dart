@@ -1,158 +1,158 @@
 import 'package:material_ui/material_ui.dart';
 
-enum ServiceUrlIssue { required, invalid, fullEndpoint }
+import '../../models/service_configuration.dart';
+import '../../services/service_config_repository.dart';
 
-enum ApiTokenIssue { required, invalid }
+export '../../models/service_configuration.dart'
+    show ApiTokenIssue, ServiceConfiguration, ServiceUrlIssue;
 
-/// Validated configuration owned by the current app session.
-final class ServiceConfiguration {
-  const ServiceConfiguration._({
-    required this.baseUrl,
-    required this.apiToken,
-    required this.modelId,
-  });
-
-  final String baseUrl;
-  final String apiToken;
-  final String modelId;
-}
+enum ServiceConfigActivity { loading, idle, saving, resetting }
 
 class ServiceConfigController extends ChangeNotifier {
-  ServiceConfigController() {
+  ServiceConfigController({required this._repository}) {
     for (final field in _fields) {
       field.addListener(notifyListeners);
     }
   }
 
+  final ServiceConfigRepository _repository;
   final TextEditingController baseUrl = TextEditingController();
   final TextEditingController apiToken = _TokenEditingController();
   final TextEditingController modelId = TextEditingController();
-
   List<TextEditingController> get _fields => [baseUrl, apiToken, modelId];
 
+  bool _disposed = false;
+  Future<void>? _initialization;
+  ServiceConfigActivity _activity = ServiceConfigActivity.loading;
   ServiceConfiguration? _saved;
+  ServiceConfigFailure? _failure;
+
+  ServiceConfigActivity get activity => _activity;
+  bool get isBusy => _activity != ServiceConfigActivity.idle;
   ServiceConfiguration? get saved => _saved;
+  ServiceConfigFailure? get failure => _failure;
 
-  static final _authority = RegExp(
-    r'^[a-z][a-z0-9+.-]*://([^/?#]+)',
-    caseSensitive: false,
-  );
-  static final _hostPort = RegExp(r'^(?:\[[^\]]+\]|[^:]+)(?::([0-9]+))?$');
-  static final _spaceOrControl = RegExp(r'[\s\x00-\x1f\x7f-\x9f]');
-  static final _control = RegExp(r'[\x00-\x1f\x7f-\x9f]');
-  static final _invalidEscape = RegExp(r'%(?![0-9a-fA-F]{2})');
-  static final _hostnameLabel = RegExp(
-    r'^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$',
-    caseSensitive: false,
-  );
-  static final _ipv4Shape = RegExp(r'^\d+(?:\.\d+){3}$');
-  static final _trailingSlashes = RegExp(r'/+$');
+  static ServiceUrlIssue? baseUrlIssue(String value) =>
+      ServiceConfigurationValidation.baseUrlIssue(value);
 
-  bool get draftUsesHttp => _parseBaseUrl(baseUrl.text).$1?.scheme == 'http';
+  static ApiTokenIssue? tokenIssue(String value) =>
+      ServiceConfigurationValidation.tokenIssue(value);
+
+  Uri? get _draftUrl =>
+      ServiceConfigurationValidation.parseBaseUrl(baseUrl.text).$1;
+
+  bool get draftUsesHttp => _draftUrl?.scheme == 'http';
 
   bool get hasUnsavedChanges {
     final previous = _saved;
     if (previous == null) return _fields.any((field) => field.text.isNotEmpty);
-    return _parseBaseUrl(baseUrl.text).$1?.toString() != previous.baseUrl ||
+    return _draftUrl?.toString() != previous.baseUrl ||
         tokenIssue(apiToken.text) != null ||
         apiToken.text.trim() != previous.apiToken ||
         modelId.text.trim() != previous.modelId;
   }
 
-  static ServiceUrlIssue? baseUrlIssue(String value) => _parseBaseUrl(value).$2;
-
-  static ApiTokenIssue? tokenIssue(String value) {
-    final trimmed = value.trim();
-    if (trimmed.isEmpty) return ApiTokenIssue.required;
-    if (_control.hasMatch(value) || _spaceOrControl.hasMatch(trimmed)) {
-      return ApiTokenIssue.invalid;
+  String? get destinationRequiringConfirmation {
+    final previous = _saved;
+    final target = _draftUrl?.toString();
+    if (previous != null &&
+        target != null &&
+        previous.baseUrl != target &&
+        previous.apiToken == apiToken.text.trim()) {
+      return target;
     }
     return null;
   }
 
-  static (Uri?, ServiceUrlIssue?) _parseBaseUrl(String value) {
-    final trimmed = value.trim();
-    const invalid = (null, ServiceUrlIssue.invalid);
-    if (trimmed.isEmpty) return (null, ServiceUrlIssue.required);
+  Future<void> initialize() => _initialization ??= _restore();
 
-    final authority = _authority.firstMatch(trimmed)?.group(1);
-    if (authority == null ||
-        authority.contains('@') ||
-        trimmed.contains(r'\') ||
-        _spaceOrControl.hasMatch(trimmed) ||
-        _invalidEscape.hasMatch(trimmed)) {
-      return invalid;
-    }
-    final hostPort = _hostPort.firstMatch(authority);
-    if (hostPort == null) return invalid;
-    if (hostPort.group(1) case final portText?) {
-      final port = int.tryParse(portText);
-      if (port == null || port < 1 || port > 65535) return invalid;
-    }
-
-    final uri = Uri.tryParse(trimmed);
-    if (uri == null ||
-        (uri.scheme != 'http' && uri.scheme != 'https') ||
-        uri.hasQuery ||
-        uri.hasFragment ||
-        !_validHost(uri.host)) {
-      return invalid;
-    }
-
-    final path = uri.path.replaceFirst(_trailingSlashes, '');
-    final endpointPath = path
-        .toLowerCase()
-        .replaceAll('%2f', '/')
-        .replaceFirst(_trailingSlashes, '');
-    if (endpointPath.endsWith('/api/chat/completions')) {
-      return (null, ServiceUrlIssue.fullEndpoint);
-    }
-    return (uri.replace(path: path), null);
-  }
-
-  static bool _validHost(String host) {
-    // Uri has already checked the bracketed IPv6 authority.
-    if (host.contains(':')) return true;
-    final hostname = host.endsWith('.')
-        ? host.substring(0, host.length - 1)
-        : host;
-    if (_ipv4Shape.hasMatch(hostname)) {
-      try {
-        Uri.parseIPv4Address(hostname);
-        return true;
-      } on FormatException {
-        return false;
+  Future<void> _restore() async {
+    if (_disposed) return;
+    try {
+      final configuration = await _repository.load();
+      if (_disposed) return;
+      _saved = configuration;
+      if (configuration != null) {
+        baseUrl.text = configuration.baseUrl;
+        apiToken.text = configuration.apiToken;
+        modelId.text = configuration.modelId;
       }
+    } on ServiceConfigFailure catch (failure) {
+      if (!_disposed) _failure = failure;
+    } finally {
+      _finish();
     }
-    return hostname.length <= 253 &&
-        hostname.split('.').every(_hostnameLabel.hasMatch);
   }
 
-  bool save() {
-    final (url, _) = _parseBaseUrl(baseUrl.text);
-    final model = modelId.text.trim();
-    if (url == null || tokenIssue(apiToken.text) != null || model.isEmpty) {
+  Future<bool> save({String? confirmedDestination}) async {
+    if (_disposed || isBusy) return false;
+    final configuration = ServiceConfigurationValidation.prepare(
+      baseUrl: baseUrl.text,
+      apiToken: apiToken.text,
+      modelId: modelId.text,
+    );
+    if (configuration == null) return false;
+    if (destinationRequiringConfirmation case final String destination
+        when destination != confirmedDestination) {
+      _failure = ServiceConfigFailure.confirmationRequired;
+      notifyListeners();
       return false;
     }
-    _saved = ServiceConfiguration._(
-      baseUrl: url.toString(),
-      apiToken: apiToken.text.trim(),
-      modelId: model,
-    );
-    notifyListeners();
-    return true;
+    _begin(ServiceConfigActivity.saving);
+    try {
+      await _repository.save(
+        configuration,
+        confirmedDestination: confirmedDestination,
+      );
+      if (_disposed) return false;
+      _saved = configuration;
+      return true;
+    } on ServiceConfigFailure catch (failure) {
+      if (_disposed) return false;
+      _failure = failure;
+      if (failure == ServiceConfigFailure.recoveryRequired) {
+        _saved = null;
+        apiToken.clear();
+      }
+      return false;
+    } finally {
+      _finish();
+    }
   }
 
-  void reset() {
+  Future<bool> reset() async {
+    if (_disposed || isBusy) return false;
+    _begin(ServiceConfigActivity.resetting);
     _saved = null;
     for (final field in _fields) {
       field.clear();
     }
+    try {
+      await _repository.clear();
+      return !_disposed;
+    } on ServiceConfigFailure catch (failure) {
+      if (!_disposed) _failure = failure;
+      return false;
+    } finally {
+      _finish();
+    }
+  }
+
+  void _begin(ServiceConfigActivity activity) {
+    _activity = activity;
+    _failure = null;
+    notifyListeners();
+  }
+
+  void _finish() {
+    if (_disposed) return;
+    _activity = ServiceConfigActivity.idle;
     notifyListeners();
   }
 
   @override
   void dispose() {
+    _disposed = true;
     for (final field in _fields) {
       field.dispose();
     }

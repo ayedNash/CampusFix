@@ -79,7 +79,7 @@ class SettingsController extends ChangeNotifier {
     );
   }
 
-  Future<void> reset() {
+  Future<void> reset({bool showSuccess = true}) {
     if (_disposed ||
         (_preferences == null &&
             _locale == PreferencesService.defaultLocale &&
@@ -90,14 +90,14 @@ class SettingsController extends ChangeNotifier {
     _themeMode = PreferencesService.defaultThemeMode;
     return _updatePreferences(
       (storage) => storage.reset(),
-      success: PreferenceNotice.reset,
+      success: showSuccess ? PreferenceNotice.reset : null,
       failure: PreferenceNotice.resetFailed,
     );
   }
 
   Future<void> _updatePreferences(
     Future<void> Function(PreferencesService) operation, {
-    required PreferenceNotice success,
+    required PreferenceNotice? success,
     required PreferenceNotice failure,
   }) {
     final storage = _preferences;

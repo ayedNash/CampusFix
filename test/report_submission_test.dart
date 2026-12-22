@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:campus_fix/app/app.dart';
 import 'package:campus_fix/features/report/report_screen.dart';
 import 'package:campus_fix/app/app_shell.dart';
 import 'package:campus_fix/features/triage/triage_analysis_flow.dart';
@@ -20,6 +19,8 @@ import 'package:campus_fix/services/triage_service_failure.dart';
 import 'package:campus_fix/shared/widgets/app_text_field.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'support/campus_fix_app_fixture.dart';
 
 const _electrical = TriageResult(
   category: FaultCategory.electrical,
@@ -70,8 +71,10 @@ Future<void> _open(
   _PendingService? service,
   bool mock = true,
 }) async {
-  await tester.pumpWidget(
-    CampusFixApp(triageService: service, showMockAnalysis: mock),
+  await pumpCampusFixApp(
+    tester,
+    triageService: service,
+    showMockAnalysis: mock,
   );
   await tester.pumpAndSettle();
   await _tab(tester, 'Report');
@@ -251,7 +254,7 @@ void main() {
         Brightness.dark,
       );
 
-      await tester.pumpWidget(CampusFixApp(triageService: service));
+      await pumpCampusFixApp(tester, triageService: service);
       await tester.pumpAndSettle();
       expect(_screen(tester).triage, same(controller));
       expect(service.calls, hasLength(1));

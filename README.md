@@ -79,13 +79,13 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
 ## Current status
 
-Checkpoint 4.4 prepares the classification prompt and API request and response handling. The app continues to run offline mock triage. See the [prompt](docs/ai_classification_prompt.md), [API contract](docs/api_integration.md) and [Phase 4 handover](docs/phase_4_handover.md).
+Checkpoint 4.5 restores saved service configuration at startup. The app continues to run offline mock triage. See the [secure storage design](docs/secure_storage.md), [prompt](docs/ai_classification_prompt.md), [API contract](docs/api_integration.md) and [Phase 4 handover](docs/phase_4_handover.md).
 
 Phase 2, Checkpoint 2.9 restores saved language and appearance at startup and always opens Home. Settings automatically saves the selected language and appearance in Android DataStore. When preference storage fails, the app shows localized feedback and remains usable for the session.
 
-Enter a service base URL such as `https://campusfix.example`, a dummy API token, and a model identifier in Settings. **Save Settings** validates the three fields and keeps the last valid save in session memory. HTTP shows an encryption warning. **Configured — Not Tested** means local validation passed. **Test Connection** is disabled.
+Enter a service base URL such as `https://campusfix.example`, a dummy API token, and a model identifier in Settings. **Save Settings** validates all three fields and stores the token securely. HTTP shows an encryption warning. Reusing the saved token at a different service address requires confirmation. **Configured — Not Tested** means a complete validated configuration is available. **Test Connection** is disabled.
 
-**Reset Settings** asks before clearing session service configuration and restoring English and System. It also removes the two saved preference keys. Report drafts survive Settings changes, Back navigation, and reset within a session. Restarting the process clears the report draft, service configuration, and tab selection.
+**Reset Settings** asks before removing stored service configuration and restoring English and System. Report drafts survive Settings changes, Back navigation, and reset within a session. Restarting the process clears the report draft and opens Home.
 
 In a debug build, analyze a valid report and tap **Open UI Preview** to choose a predefined result or error. Android Back closes the preview and returns to the original report. Connection, authentication, and configuration errors can open the same Settings tab. Back from Report or Settings selects Home. Development release builds also provide labelled offline mock analysis.
 
@@ -99,5 +99,5 @@ Edit matching translation keys in `lib/l10n/app_en.arb` and `lib/l10n/app_ms.arb
 
 1. Enter a sample report and dummy service configuration. Choose Bahasa Melayu and Dark and wait for the save confirmation.
 2. Run `adb shell am force-stop com.campusfix.campus_fix`. Use `adb shell pidof com.campusfix.campus_fix` to confirm the process stopped. Launch CampusFix again from the launcher.
-3. Check that Home opens in Malay with Dark appearance. Open Report and Settings and check for empty form fields and the **Belum Dikonfigurasi** status.
+3. Check that Home opens in Malay with Dark appearance. Report starts empty. Settings restores the saved address and model, masks the token and displays **Dikonfigurasi — Belum Diuji**.
 4. Confirm **Tetapkan Semula Tetapan**, wait for the reset confirmation, and repeat the process restart. Check for English and System. Press Android Back from Report or Settings to check that it returns to Home with drafts intact within the session.

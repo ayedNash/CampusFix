@@ -1,6 +1,5 @@
 import 'dart:ui' as ui;
 
-import 'package:campus_fix/app/app.dart';
 import 'package:campus_fix/features/home/home_screen.dart';
 import 'package:campus_fix/features/splash/splash_screen.dart';
 import 'package:campus_fix/l10n/app_localizations.dart';
@@ -8,6 +7,8 @@ import 'package:campus_fix/shared/widgets/campusfix_logo.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'support/campus_fix_app_fixture.dart';
 
 Widget localizedApp(Widget child, {Locale locale = const Locale('en')}) {
   return MaterialApp(
@@ -54,7 +55,7 @@ void main() {
   ) async {
     final ready = ValueNotifier(false);
     addTearDown(ready.dispose);
-    await tester.pumpWidget(CampusFixApp(startupReady: ready));
+    await tester.pumpWidget(campusFixAppFixture(startupReady: ready));
     expect(find.byType(SplashScreen), findsOneWidget);
     expect(find.byType(CampusFixLogo), findsOneWidget);
     expect(find.text('CampusFix'), findsOneWidget);
@@ -91,7 +92,7 @@ void main() {
     (tester) async {
       final ready = ValueNotifier(false);
       addTearDown(ready.dispose);
-      await tester.pumpWidget(CampusFixApp(startupReady: ready));
+      await tester.pumpWidget(campusFixAppFixture(startupReady: ready));
       ready.value = true;
       await tester.pumpAndSettle();
       final home = find.byType(HomeScreen);
@@ -101,27 +102,29 @@ void main() {
     },
   );
 
-  testWidgets('Ready and default startup open Home on the first frame', (
-    tester,
-  ) async {
-    final ready = ValueNotifier(true);
-    addTearDown(ready.dispose);
-    for (final app in [
-      CampusFixApp(startupReady: ready),
-      const CampusFixApp(),
-    ]) {
-      await tester.pumpWidget(app);
-      expect(find.byType(HomeScreen), findsOneWidget);
-      expect(find.byType(SplashScreen), findsNothing);
-    }
-  });
+  testWidgets(
+    'Ready and default startup open Home after configuration restoration',
+    (tester) async {
+      final ready = ValueNotifier(true);
+      addTearDown(ready.dispose);
+      for (final app in [
+        campusFixAppFixture(startupReady: ready),
+        campusFixAppFixture(),
+      ]) {
+        await tester.pumpWidget(app);
+        await tester.pumpAndSettle();
+        expect(find.byType(HomeScreen), findsOneWidget);
+        expect(find.byType(SplashScreen), findsNothing);
+      }
+    },
+  );
 
   testWidgets('Initialization completion is safe after disposal', (
     tester,
   ) async {
     final ready = ValueNotifier(false);
     addTearDown(ready.dispose);
-    await tester.pumpWidget(CampusFixApp(startupReady: ready));
+    await tester.pumpWidget(campusFixAppFixture(startupReady: ready));
     await tester.pumpWidget(const SizedBox.shrink());
     ready.value = true;
     await tester.pump();

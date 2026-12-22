@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 4 is authorized through Checkpoint 4.4. Final Phase 2 manual QA is tracked independently by the user.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 4 is authorized through Checkpoint 4.5. Final Phase 2 manual QA is tracked independently by the user.
 
 | Phase | Scope |
 | --- | --- |
@@ -70,13 +70,13 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 
 - Use the global Material 3 light and dark themes in `lib/core/theme`. Default to System appearance and English. Support English and Bahasa Melayu, including the localized tagline “Lapor. Semak. Salur.”
 - Use `AppLocalizations` for user-facing copy. Update both ARB files, run `flutter gen-l10n`, and include the generated files with translation changes. Keep API fields, enum values and routing identifiers in English.
-- Use one `SettingsController` for language and appearance. Apply changes immediately and serialize automatic saves through `PreferencesService` using `SharedPreferencesAsync`. Store only `campusfix.locale` (`en` or `ms`) and `campusfix.theme_mode` (`system`, `light`, or `dark`). Reset may remove only these keys.
-- Restore preferences before showing Home. Use English and System when stored values are missing or invalid, and fall back with localized feedback if the startup read fails or times out. Preserve entered text when settings change. Keep service configuration, credentials, report drafts, triage state, and the selected tab in session memory.
+- Use one `SettingsController` for language and appearance. Apply changes immediately and serialize automatic saves through `PreferencesService` using `SharedPreferencesAsync`. The language and appearance operations own only `campusfix.locale` (`en` or `ms`) and `campusfix.theme_mode` (`system`, `light`, or `dark`).
+- Restore preferences before showing Home. Use English and System when stored values are missing or invalid, and fall back with localized feedback if the startup read fails or times out. Preserve entered text when settings change. Keep unsaved service drafts, report drafts, triage state and the selected tab in session memory.
 - The application shell owns the localized Home, Report and Settings navigation. The foundation preview is retained for component and local validation regression tests. See [architecture](docs/architecture.md) and [UI design](docs/ui_design.md).
 - Keep the Report draft in memory for the app session. Require non-blank `location` and `report`, trim their edges for the prepared values, and preserve what the user typed. Analyze validates the draft and submits it for offline mock triage. Clear requires confirmation and resets both fields and their feedback.
 - Keep the Checkpoint 2.7 processing, result, and error screens presentation-only. Restrict the explicitly labelled sample workflow to debug builds and keep its fixtures separate from report drafts. Display the supplied result fields and treat unknown category or priority as a review state in the fixtures.
-- Keep the Settings configuration draft and the last locally validated save in session memory. Validate an HTTP or HTTPS base URL, an API token, and a model identifier before replacing a save. Keep the token masked by default, use dummy credentials for development, and keep token values out of diagnostics, files, and screenshots.
-- Settings displays Not Configured or Configured — Not Tested. Keep Test Connection disabled until Phase 4. Confirm before resetting Settings, restore English and System, and preserve the Report draft.
+- Keep the Settings configuration draft separate from the last validated save. Validate an HTTP or HTTPS base URL, an API token, and a model identifier before replacing a save. Keep the token masked by default, use dummy credentials for development, and keep token values out of diagnostics, source files, and screenshots.
+- Settings displays Not Configured or Configured — Not Tested. Keep Test Connection disabled until Checkpoint 4.7. Confirm before resetting Settings, restore English and System, and preserve the Report draft.
 - Within the shell, Android Back from Report or Settings selects Home and preserves the tab state. Back on Home follows Android behavior. Back dismisses the current preview or dialog first. The preview uses one route and returns to the existing Report or Settings tab.
 - Checkpoint 2.10 requires explicit approval and its own brief. Production response validation, mock services, live requests, connection testing, and secure token storage belong to their authorized phases.
 
@@ -93,7 +93,8 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 ## Phase 4 API preparation
 
 - Checkpoint 4.4 adds a versioned classification prompt and pure Dart non-streaming request and response handling. Build request data from the validated report, explicit summary language and runtime model ID. Validate the first completion's content through the strict triage parser and use safe failure identifiers. See the [prompt](docs/ai_classification_prompt.md), [API contract](docs/api_integration.md) and [handover](docs/phase_4_handover.md).
-- Keep the app on offline mock triage. Secure credential storage, HTTP transport, Android networking changes, Test Connection and live injection require explicit checkpoint approval.
+- Checkpoint 4.5 stores the base URL and model in a revisioned non-secret record and the bound API token in platform secure storage. Validate and match both records before publishing restored configuration. Confirm saved token reuse for changed destinations. Reset only owned keys, preserve report drafts and expose safe localized recovery guidance. See [secure storage](docs/secure_storage.md).
+- Keep the app on offline mock triage. HTTP transport, Android networking changes, Test Connection and live injection require explicit checkpoint approval.
 
 ## Branding and startup
 

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_spacing.dart';
@@ -12,20 +10,29 @@ import 'widgets/connection_status_card.dart';
 import 'widgets/service_config_section.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key, required this.settings});
+  const SettingsScreen({
+    super.key,
+    required this.settings,
+    required this.service,
+  });
 
   final SettingsController settings;
+  final ServiceConfigController service;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  final _service = ServiceConfigController();
   int _formRevision = 0;
+  bool _resetting = false;
 
   Future<void> _confirmReset() async {
-    if (ModalRoute.of(context)?.isCurrent != true) return;
+    if (_resetting ||
+        widget.service.isBusy ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
     final strings = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
@@ -47,21 +54,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
     if (confirmed != true || !mounted) return;
     FocusScope.of(context).unfocus();
-    _service.reset();
-    unawaited(widget.settings.reset());
-    setState(() => _formRevision++);
-  }
-
-  @override
-  void dispose() {
-    _service.dispose();
-    super.dispose();
+    setState(() {
+      _resetting = true;
+      _formRevision++;
+    });
+    final cleared = await widget.service.reset();
+    if (!mounted) return;
+    await widget.settings.reset(showSuccess: cleared);
+    if (mounted) setState(() => _resetting = false);
   }
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final settings = widget.settings;
+    final service = widget.service;
     return SafeArea(
       top: false,
       bottom: false,
@@ -73,7 +80,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: ListenableBuilder(
-              listenable: settings,
+              listenable: Listenable.merge([settings, service]),
               builder: (context, _) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: AppSpacing.standard,
@@ -84,9 +91,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   ServiceConfigSection(
                     key: ValueKey(_formRevision),
-                    controller: _service,
+                    controller: service,
+                    resetting: _resetting,
                   ),
-                  ConnectionStatusCard(controller: _service),
+                  ConnectionStatusCard(controller: service),
                   Text(strings.preferencesAutoSave),
                   _SettingsChoices(
                     heading: strings.language,
@@ -96,7 +104,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       const Locale('ms'): strings.malay,
                     },
                     selected: settings.locale,
-                    onSelected: settings.setLocale,
+                    onSelected: _resetting ? null : settings.setLocale,
                   ),
                   _SettingsChoices(
                     heading: strings.appearance,
@@ -107,17 +115,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ThemeMode.dark: strings.darkAppearance,
                     },
                     selected: settings.themeMode,
-                    onSelected: settings.setThemeMode,
+                    onSelected: _resetting ? null : settings.setThemeMode,
                   ),
                   const AboutSection(),
                   OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(48, 48),
                     ),
-                    onPressed: _confirmReset,
+                    onPressed: _resetting || service.isBusy
+                        ? null
+                        : _confirmReset,
                     icon: const Icon(Icons.restart_alt),
                     label: Text(
-                      strings.resetSettings,
+                      _resetting
+                          ? strings.serviceResetting
+                          : strings.resetSettings,
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -144,7 +156,7 @@ class _SettingsChoices<T> extends StatelessWidget {
   final String helper;
   final Map<T, String> values;
   final T selected;
-  final ValueChanged<T> onSelected;
+  final ValueChanged<T>? onSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -167,7 +179,9 @@ class _SettingsChoices<T> extends StatelessWidget {
                   materialTapTargetSize: MaterialTapTargetSize.padded,
                   selected: entry.key == selected,
                   label: Text(entry.value),
-                  onSelected: (_) => onSelected(entry.key),
+                  onSelected: onSelected == null
+                      ? null
+                      : (_) => onSelected!(entry.key),
                 ),
             ],
           ),

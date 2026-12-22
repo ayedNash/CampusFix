@@ -575,7 +575,44 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get serviceConfigurationSaved =>
-      'Konfigurasi disimpan untuk sesi ini. Sambungan belum diuji.';
+      'Konfigurasi disimpan. Token API disimpan dengan selamat. Sambungan belum diuji.';
+
+  @override
+  String get serviceConfigurationSaving => 'Menyimpan konfigurasi…';
+
+  @override
+  String get serviceConfigurationRestoreFailed =>
+      'Konfigurasi perkhidmatan yang disimpan tidak dapat dipulihkan. Semak tetapan dan simpan sekali lagi, atau tetapkan semula Tetapan.';
+
+  @override
+  String get serviceConfigurationSaveFailed =>
+      'Konfigurasi tidak dapat disimpan. Semak tetapan dan cuba lagi.';
+
+  @override
+  String get serviceConfigurationRecoveryRequired =>
+      'Konfigurasi perkhidmatan yang disimpan tidak dapat dipulihkan. Tetapkan semula Tetapan atau masukkan konfigurasi sekali lagi.';
+
+  @override
+  String get serviceConfigurationResetFailed =>
+      'Konfigurasi perkhidmatan tidak dapat dipadam sepenuhnya. Cuba tetapkan semula Tetapan sekali lagi.';
+
+  @override
+  String get serviceResetting => 'Menetapkan semula Tetapan…';
+
+  @override
+  String get confirmServiceDestinationTitle => 'Guna semula token API?';
+
+  @override
+  String confirmServiceDestinationMessage(String destination) {
+    return 'Alamat perkhidmatan berubah kepada $destination. Guna semula token API yang disimpan untuk alamat ini, atau batalkan dan masukkan token lain.';
+  }
+
+  @override
+  String get confirmServiceDestination => 'Guna Semula Token';
+
+  @override
+  String get serviceDestinationConfirmationRequired =>
+      'Sahkan penggunaan semula token untuk alamat perkhidmatan baharu atau masukkan token lain.';
 
   @override
   String get connectionStatus => 'Status Sambungan';
@@ -643,7 +680,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get resetSettingsMessage =>
-      'Tindakan ini akan mengosongkan konfigurasi perkhidmatan semasa dan memulihkan bahasa serta paparan lalai.';
+      'Tindakan ini akan memadam alamat perkhidmatan, model dan token API yang disimpan serta memulihkan bahasa dan paparan lalai.';
 
   @override
   String get reset => 'Tetapkan Semula';

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/theme/app_spacing.dart';
 import '../features/home/home_screen.dart';
 import '../features/report/report_screen.dart';
+import '../features/settings/service_config_controller.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/triage/triage_controller.dart';
@@ -17,11 +18,13 @@ class AppShell extends StatefulWidget {
   const AppShell({
     super.key,
     required this.settings,
+    required this.serviceConfig,
     required this.triage,
     required this.showMockAnalysis,
   });
 
   final SettingsController settings;
+  final ServiceConfigController serviceConfig;
   final TriageController triage;
   final bool showMockAnalysis;
 
@@ -120,7 +123,10 @@ class _AppShellState extends State<AppShell> {
                 onOpenSettings: () => _select(_Destination.settings),
               ),
             ),
-            SettingsScreen(settings: widget.settings),
+            SettingsScreen(
+              settings: widget.settings,
+              service: widget.serviceConfig,
+            ),
           ],
         ),
         bottomNavigationBar: NavigationBar(

@@ -1118,8 +1118,68 @@ abstract class AppLocalizations {
   /// No description provided for @serviceConfigurationSaved.
   ///
   /// In en, this message translates to:
-  /// **'Configuration saved for this session. Connection has not been tested.'**
+  /// **'Configuration saved. API token stored securely. Connection has not been tested.'**
   String get serviceConfigurationSaved;
+
+  /// No description provided for @serviceConfigurationSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving configuration…'**
+  String get serviceConfigurationSaving;
+
+  /// No description provided for @serviceConfigurationRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved service configuration could not be restored. Check the settings and save again, or reset Settings.'**
+  String get serviceConfigurationRestoreFailed;
+
+  /// No description provided for @serviceConfigurationSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration could not be saved. Check the settings and try again.'**
+  String get serviceConfigurationSaveFailed;
+
+  /// No description provided for @serviceConfigurationRecoveryRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved service configuration could not be recovered. Reset Settings or enter the configuration again.'**
+  String get serviceConfigurationRecoveryRequired;
+
+  /// No description provided for @serviceConfigurationResetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Service configuration could not be fully removed. Retry Reset Settings.'**
+  String get serviceConfigurationResetFailed;
+
+  /// No description provided for @serviceResetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Resetting Settings…'**
+  String get serviceResetting;
+
+  /// No description provided for @confirmServiceDestinationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reuse the API token?'**
+  String get confirmServiceDestinationTitle;
+
+  /// No description provided for @confirmServiceDestinationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The service address changed to {destination}. Reuse the saved API token for this address, or cancel and enter a different token.'**
+  String confirmServiceDestinationMessage(String destination);
+
+  /// No description provided for @confirmServiceDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Reuse Token'**
+  String get confirmServiceDestination;
+
+  /// No description provided for @serviceDestinationConfirmationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm token reuse for the new service address or enter a different token.'**
+  String get serviceDestinationConfirmationRequired;
 
   /// No description provided for @connectionStatus.
   ///
@@ -1238,7 +1298,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetSettingsMessage.
   ///
   /// In en, this message translates to:
-  /// **'This will clear the current service configuration and restore the default language and appearance.'**
+  /// **'This will remove the saved service address, model and API token, and restore the default language and appearance.'**
   String get resetSettingsMessage;
 
   /// No description provided for @reset.

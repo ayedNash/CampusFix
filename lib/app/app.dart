@@ -4,12 +4,14 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_theme.dart';
+import '../features/settings/service_config_controller.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/triage/triage_controller.dart';
 import '../l10n/app_localizations.dart';
 import '../services/mock_triage_service.dart';
 import '../services/preferences_service.dart';
+import '../services/service_config_repository.dart';
 import '../services/triage_service.dart';
 import 'app_shell.dart';
 
@@ -17,12 +19,14 @@ class CampusFixApp extends StatefulWidget {
   const CampusFixApp({
     super.key,
     this.preferences,
+    this.serviceConfigRepository,
     this.startupReady,
     this.triageService,
     this.showMockAnalysis = true,
   });
 
   final PreferencesService? preferences;
+  final ServiceConfigRepository? serviceConfigRepository;
 
   /// Optional session service. The caller retains ownership.
   final TriageService? triageService;
@@ -40,6 +44,13 @@ class _CampusFixAppState extends State<CampusFixApp> {
   late final TriageController _triage;
   late final bool _showMockAnalysis;
   late final _settings = SettingsController(preferences: widget.preferences);
+  late final _serviceConfig = ServiceConfigController(
+    repository:
+        widget.serviceConfigRepository ??
+        ServiceConfigRepository(
+          preferences: widget.preferences ?? PreferencesService(),
+        ),
+  );
 
   @override
   void initState() {
@@ -48,12 +59,19 @@ class _CampusFixAppState extends State<CampusFixApp> {
     _showMockAnalysis = service == null || widget.showMockAnalysis;
     _triage = TriageController(service: service ?? MockTriageService());
     unawaited(_settings.initialize());
+    unawaited(_restoreServiceConfig());
+  }
+
+  Future<void> _restoreServiceConfig() async {
+    await _serviceConfig.initialize();
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
     _triage.dispose();
     _settings.dispose();
+    _serviceConfig.dispose();
     super.dispose();
   }
 
@@ -62,6 +80,7 @@ class _CampusFixAppState extends State<CampusFixApp> {
     final readiness = widget.startupReady;
     final shell = AppShell(
       settings: _settings,
+      serviceConfig: _serviceConfig,
       triage: _triage,
       showMockAnalysis: _showMockAnalysis,
     );
@@ -85,7 +104,11 @@ class _CampusFixAppState extends State<CampusFixApp> {
         locale: _settings.locale,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        home: _settings.isInitialized ? child : const SplashScreen(),
+        home:
+            _settings.isInitialized &&
+                _serviceConfig.activity != ServiceConfigActivity.loading
+            ? child
+            : const SplashScreen(),
       ),
     );
   }

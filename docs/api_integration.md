@@ -31,4 +31,4 @@ The existing `TriageResponseParser` validates the content as received. It requir
 
 ## Next checkpoint
 
-Checkpoint 4.5 requires explicit approval before secure credential storage work. Settings holds its locally validated configuration in session memory. Keep credentials and production host addresses out of source, shared examples, logs and screenshots. Transport, Android cleartext policy, Test Connection and live app wiring require separate authorization.
+Checkpoint 4.5 restores validated service settings at startup and binds the securely stored token to its saved destination. The future adapter should consume the validated saved snapshot. Never use an unsaved Settings draft as a credential source. Keep credentials and production host addresses out of source, shared examples, logs and screenshots. Checkpoint 4.6 requires explicit approval for the live service adapter and HTTP transport. Test Connection remains disabled until Checkpoint 4.7. [Secure storage](secure_storage.md)
