@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 4 is authorized through Checkpoint 4.5. Final Phase 2 manual QA is tracked independently by the user.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 4 is authorized through Checkpoint 4.6. Final Phase 2 manual QA is tracked independently by the user.
 
 | Phase | Scope |
 | --- | --- |
@@ -94,7 +94,8 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 
 - Checkpoint 4.4 adds a versioned classification prompt and pure Dart non-streaming request and response handling. Build request data from the validated report, explicit summary language and runtime model ID. Validate the first completion's content through the strict triage parser and use safe failure identifiers. See the [prompt](docs/ai_classification_prompt.md), [API contract](docs/api_integration.md) and [handover](docs/phase_4_handover.md).
 - Checkpoint 4.5 stores the base URL and model in a revisioned non-secret record and the bound API token in platform secure storage. Validate and match both records before publishing restored configuration. Confirm saved token reuse for changed destinations. Reset only owned keys, preserve report drafts and expose safe localized recovery guidance. See [secure storage](docs/secure_storage.md).
-- Keep the app on offline mock triage. HTTP transport, Android networking changes, Test Connection and live injection require explicit checkpoint approval.
+- Checkpoint 4.6 adds the opt-in HTTP adapter with saved configuration snapshots, strict responses, bounded deadlines, per-request client ownership and redirect rejection. HTTPS is the default. Debug may explicitly allow one exact normalized HTTP base URL. Keep actual hosts and credentials out of source and diagnostics. See [live service architecture](docs/live_service_architecture.md).
+- Keep the app on offline mock triage. Test Connection and live Report injection require explicit checkpoint approval.
 
 ## Branding and startup
 

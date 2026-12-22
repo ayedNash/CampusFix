@@ -1,12 +1,12 @@
 # CampusFix API integration
 
-Checkpoint 4.4 prepares pure Dart request and response handling. The app uses offline mock triage. The deployed gateway is Open WebUI with Ollama over Tailscale. The project owner reported that an authenticated laptop smoke test used HTTP with model `gemma4:e2b` and returned HTTP 200 OK in 17.69 seconds. This is one observed response time. Further authentication checks, Android connectivity, structured live classification and different-network tests remain deferred. [Phase 4 handover](phase_4_handover.md)
+Checkpoint 4.6 implements an injectable live adapter. The app uses offline mock triage. The deployed gateway is Open WebUI with Ollama over Tailscale. The project owner reported that an authenticated Apidog laptop smoke test used HTTP with model `gemma4:e2b` and returned HTTP 200 with assistant content `OK` in 17.69 seconds. Further authentication checks, Android connectivity, structured live classification and different-network tests remain deferred. [Live service architecture](live_service_architecture.md) · [Phase 4 handover](phase_4_handover.md)
 
 ## Request
 
-The planned transport sends `POST /api/chat/completions` with `Authorization: Bearer <api-token>` and `Content-Type: application/json`. The builder accepts a runtime model ID, a `FaultReport` and a `TriageLanguage`. It produces `model`, `messages`, `stream: false` and a configurable `temperature` with provisional default `0`.
+The adapter appends `/api/chat/completions` to the validated saved base URL and sends one POST with `Authorization: Bearer <api-token>`, `Content-Type: application/json; charset=utf-8` and `Accept: application/json`. The builder accepts a runtime model ID, a `FaultReport` and a `TriageLanguage`. It produces `model`, `messages`, `stream: false` and a configurable `temperature` with provisional default `0`.
 
-The first message has role `system` and contains the versioned prompt. The second has role `user` and its content is a JSON string containing `location`, `report` and `summary_language`. The language code is `en` for English or `ms` for Bahasa Melayu. The builder uses the validated model's edge-trimmed text. JSON serialization preserves internal whitespace, quotes and Unicode. The runtime transport will supply credentials in the request header. [Prompt details](ai_classification_prompt.md)
+The first message has role `system` and contains the versioned prompt. The second has role `user` and its content is a JSON string containing `location`, `report` and `summary_language`. The language code is `en` for English or `ms` for Bahasa Melayu. The builder uses the validated model's edge-trimmed text. JSON serialization preserves internal whitespace, quotes and Unicode. [Prompt details](ai_classification_prompt.md)
 
 ## Response
 
@@ -31,4 +31,4 @@ The existing `TriageResponseParser` validates the content as received. It requir
 
 ## Next checkpoint
 
-Checkpoint 4.5 restores validated service settings at startup and binds the securely stored token to its saved destination. The future adapter should consume the validated saved snapshot. Never use an unsaved Settings draft as a credential source. Keep credentials and production host addresses out of source, shared examples, logs and screenshots. Checkpoint 4.6 requires explicit approval for the live service adapter and HTTP transport. Test Connection remains disabled until Checkpoint 4.7. [Secure storage](secure_storage.md)
+The adapter loads a new validated saved snapshot for each analysis. It checks the destination before creating a client and rejects redirects. Checkpoint 4.7 requires explicit approval for Test Connection. Release access to the current HTTP deployment requires an HTTPS endpoint. [Secure storage](secure_storage.md) · [Live service architecture](live_service_architecture.md)

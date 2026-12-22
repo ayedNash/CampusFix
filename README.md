@@ -79,7 +79,7 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 
 ## Current status
 
-Checkpoint 4.5 restores saved service configuration at startup. The app continues to run offline mock triage. See the [secure storage design](docs/secure_storage.md), [prompt](docs/ai_classification_prompt.md), [API contract](docs/api_integration.md) and [Phase 4 handover](docs/phase_4_handover.md).
+Checkpoint 4.6 adds an injectable Open WebUI adapter that reads the securely saved configuration per analysis. The app runs offline mock triage. The adapter requires HTTPS in profile and release and supports explicit approval for one exact HTTP base URL in debug. See the [live service architecture](docs/live_service_architecture.md), [secure storage design](docs/secure_storage.md), [API contract](docs/api_integration.md) and [Phase 4 handover](docs/phase_4_handover.md).
 
 Phase 2, Checkpoint 2.9 restores saved language and appearance at startup and always opens Home. Settings automatically saves the selected language and appearance in Android DataStore. When preference storage fails, the app shows localized feedback and remains usable for the session.
 

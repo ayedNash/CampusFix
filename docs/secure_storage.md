@@ -39,4 +39,4 @@ On an Android test device, use a reserved example address, a dummy token and a d
 3. Change the address while keeping the token. Cancel the confirmation and verify that a further restart restores the previous address.
 4. Confirm **Reset Settings**. Verify that the current report remains in the same process. Force-stop and relaunch again. Confirm English/System, empty service fields and **Not Configured**.
 
-Further API authentication, Android service reachability, structured live classification and different-network checks remain deferred. Checkpoint 4.6 requires approval for the live transport adapter. [API contract](api_integration.md) · [Phase 4 handover](phase_4_handover.md)
+The Checkpoint 4.6 adapter loads the repository per analysis and uses one validated snapshot throughout the operation. An unsaved form edit, later reset or later save does not redirect an already-running request. Further API authentication, Android service reachability, structured live classification and different-network checks remain deferred. [Live service architecture](live_service_architecture.md) · [Phase 4 handover](phase_4_handover.md)
