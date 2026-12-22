@@ -3,15 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../services/service_config_repository.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/app_text_field.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../service_config_controller.dart';
 
 class ServiceConfigSection extends StatefulWidget {
-  const ServiceConfigSection({super.key, required this.controller});
+  const ServiceConfigSection({
+    super.key,
+    required this.controller,
+    this.resetting = false,
+  });
 
   final ServiceConfigController controller;
+  final bool resetting;
 
   @override
   State<ServiceConfigSection> createState() => _ServiceConfigSectionState();
@@ -28,19 +34,54 @@ class _ServiceConfigSectionState extends State<ServiceConfigSection> {
     if (_showConfirmation) setState(() => _showConfirmation = false);
   }
 
-  void _save() {
-    final valid = _formKey.currentState!.validate() && widget.controller.save();
-    if (valid) FocusScope.of(context).unfocus();
+  Future<void> _save() async {
+    final controller = widget.controller;
+    if (controller.isBusy ||
+        widget.resetting ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
     setState(() {
       _attemptedSave = true;
-      _showConfirmation = valid;
-      if (valid) _showToken = false;
+      _showConfirmation = false;
+    });
+    final formValid = _formKey.currentState!.validate();
+    final destination = controller.destinationRequiringConfirmation;
+    if (formValid && destination != null) {
+      final strings = AppLocalizations.of(context)!;
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          scrollable: true,
+          title: Text(strings.confirmServiceDestinationTitle),
+          content: Text(strings.confirmServiceDestinationMessage(destination)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(strings.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(strings.confirmServiceDestination),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || confirmed != true) return;
+    }
+    if (formValid) FocusScope.of(context).unfocus();
+    final saved =
+        formValid && await controller.save(confirmedDestination: destination);
+    if (!mounted) return;
+    setState(() {
+      _showConfirmation = saved && !controller.hasUnsavedChanges;
+      if (saved) _showToken = false;
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final target = (valid ? _confirmationKey : _formKey).currentContext;
+      final target = (formValid ? _confirmationKey : _formKey).currentContext;
       if (target != null) {
-        Scrollable.ensureVisible(target, alignment: valid ? 0.85 : 0);
+        Scrollable.ensureVisible(target, alignment: formValid ? 0.85 : 0);
       }
     });
   }
@@ -50,6 +91,8 @@ class _ServiceConfigSectionState extends State<ServiceConfigSection> {
     final strings = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final controller = widget.controller;
+    final enabled = !controller.isBusy && !widget.resetting;
+    final failure = controller.failure;
     final validationMode = _attemptedSave
         ? AutovalidateMode.always
         : AutovalidateMode.disabled;
@@ -72,6 +115,7 @@ class _ServiceConfigSectionState extends State<ServiceConfigSection> {
               child: AppTextField(
                 key: const ValueKey('baseUrl'),
                 controller: controller.baseUrl,
+                enabled: enabled,
                 label: strings.serviceBaseUrl,
                 hint: strings.serviceBaseUrlExample,
                 helperText: strings.serviceBaseUrlHelper,
@@ -115,6 +159,7 @@ class _ServiceConfigSectionState extends State<ServiceConfigSection> {
             AppTextField(
               key: const ValueKey('apiToken'),
               controller: controller.apiToken,
+              enabled: enabled,
               label: strings.apiToken,
               helperText: strings.apiTokenHelper,
               prefixIcon: Icons.key_outlined,
@@ -133,7 +178,9 @@ class _ServiceConfigSectionState extends State<ServiceConfigSection> {
                 tooltip: _showToken
                     ? strings.hideApiToken
                     : strings.showApiToken,
-                onPressed: () => setState(() => _showToken = !_showToken),
+                onPressed: enabled
+                    ? () => setState(() => _showToken = !_showToken)
+                    : null,
                 icon: Icon(
                   _showToken
                       ? Icons.visibility_off_outlined
@@ -145,6 +192,7 @@ class _ServiceConfigSectionState extends State<ServiceConfigSection> {
             AppTextField(
               key: const ValueKey('modelId'),
               controller: controller.modelId,
+              enabled: enabled,
               label: strings.modelIdentifier,
               hint: strings.modelIdentifierExample,
               helperText: strings.modelIdentifierHelper,
@@ -157,15 +205,30 @@ class _ServiceConfigSectionState extends State<ServiceConfigSection> {
               onChanged: _onEdit,
             ),
             PrimaryButton(
-              label: strings.saveSettings,
+              label: controller.activity == ServiceConfigActivity.saving
+                  ? strings.serviceConfigurationSaving
+                  : strings.saveSettings,
               icon: Icons.save_outlined,
-              onPressed: _save,
+              onPressed: enabled ? _save : null,
             ),
-            if (_showConfirmation)
+            if (failure != null || _showConfirmation)
               Semantics(
                 key: _confirmationKey,
                 liveRegion: true,
-                child: Text(strings.serviceConfigurationSaved),
+                child: Text(switch (failure) {
+                  null => strings.serviceConfigurationSaved,
+                  ServiceConfigFailure.invalidStoredConfiguration ||
+                  ServiceConfigFailure.readFailed =>
+                    strings.serviceConfigurationRestoreFailed,
+                  ServiceConfigFailure.saveFailed =>
+                    strings.serviceConfigurationSaveFailed,
+                  ServiceConfigFailure.confirmationRequired =>
+                    strings.serviceDestinationConfirmationRequired,
+                  ServiceConfigFailure.recoveryRequired =>
+                    strings.serviceConfigurationRecoveryRequired,
+                  ServiceConfigFailure.resetFailed =>
+                    strings.serviceConfigurationResetFailed,
+                }),
               ),
           ],
         ),

@@ -123,6 +123,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Provide clear details to help identify the maintenance issue.';
 
   @override
+  String get liveAnalysisDescription =>
+      'Analyze Report sends this draft to the configured AI service for classification and a routing recommendation.';
+
+  @override
   String get reportLocationHint => 'e.g. Block A, Room 204';
 
   @override
@@ -244,7 +248,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get processingDescription =>
-      'Identifying the fault category, priority and appropriate maintenance unit.';
+      'The AI service is assessing the fault, priority and suggested maintenance unit. Loading the model can take extra time.';
 
   @override
   String get processingReport => 'Processing report...';
@@ -305,6 +309,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Routing suggestion only. No maintenance ticket has been submitted.';
 
   @override
+  String get aiRoutingRecommendation => 'AI-generated routing recommendation';
+
+  @override
+  String analysisElapsed(String seconds) {
+    return 'Analysis time: $seconds s';
+  }
+
+  @override
   String get analysisError => 'Analysis Error';
 
   @override
@@ -337,7 +349,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notConfiguredDescription =>
-      'Configure the service URL and API token before analyzing a report.';
+      'Save a valid service URL, API token and model in Settings. Use HTTPS or the approved HTTP address in a debug build.';
 
   @override
   String get originalReportAvailable =>
@@ -547,8 +559,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get apiToken => 'API Token';
 
   @override
-  String get apiTokenHelper =>
-      'Use dummy credentials during this development stage.';
+  String get apiTokenHelper => 'Enter the API token issued for this service.';
 
   @override
   String get apiTokenRequired => 'Enter an API token.';
@@ -578,7 +589,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serviceConfigurationSaved =>
-      'Configuration saved for this session. Connection has not been tested.';
+      'Configuration saved. API token stored securely. Connection has not been tested.';
+
+  @override
+  String get serviceConfigurationSaving => 'Saving configuration…';
+
+  @override
+  String get serviceConfigurationRestoreFailed =>
+      'Saved service configuration could not be restored. Check the settings and save again, or reset Settings.';
+
+  @override
+  String get serviceConfigurationSaveFailed =>
+      'Configuration could not be saved. Check the settings and try again.';
+
+  @override
+  String get serviceConfigurationRecoveryRequired =>
+      'Saved service configuration could not be recovered. Reset Settings or enter the configuration again.';
+
+  @override
+  String get serviceConfigurationResetFailed =>
+      'Service configuration could not be fully removed. Retry Reset Settings.';
+
+  @override
+  String get serviceResetting => 'Resetting Settings…';
+
+  @override
+  String get confirmServiceDestinationTitle => 'Reuse the API token?';
+
+  @override
+  String confirmServiceDestinationMessage(String destination) {
+    return 'The service address changed to $destination. Reuse the saved API token for this address, or cancel and enter a different token.';
+  }
+
+  @override
+  String get confirmServiceDestination => 'Reuse Token';
+
+  @override
+  String get serviceDestinationConfirmationRequired =>
+      'Confirm token reuse for the new service address or enter a different token.';
 
   @override
   String get connectionStatus => 'Connection Status';
@@ -597,7 +645,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get testConnectionUnavailable =>
-      'Connection testing will be available after live service integration.';
+      'Test Connection is currently unavailable. You can analyze reports with a valid saved configuration.';
 
   @override
   String get languagePreferenceHelper =>
@@ -645,7 +693,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetSettingsMessage =>
-      'This will clear the current service configuration and restore the default language and appearance.';
+      'This will remove the saved service address, model and API token, and restore the default language and appearance.';
 
   @override
   String get reset => 'Reset';

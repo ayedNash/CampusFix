@@ -125,11 +125,14 @@ void main() {
 
   test('new requests clear earlier success and failure snapshots', () async {
     final a = start(first);
+    expect(controller.state.elapsed, isNull);
     service.calls.last.completion.complete(_electrical);
     await a;
+    expect(controller.state.elapsed, isA<Duration>());
 
     final b = start(second);
     expect(controller.state.result, isNull);
+    expect(controller.state.elapsed, isNull);
     expect(controller.state.failure, isNull);
     service.calls.last.completion.completeError(_timeout);
     await b;

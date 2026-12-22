@@ -1,4 +1,3 @@
-import 'package:campus_fix/app/app.dart';
 import 'package:campus_fix/features/settings/settings_screen.dart';
 import 'package:campus_fix/features/triage/preview/triage_preview_flow.dart';
 import 'package:campus_fix/features/triage/processing_screen.dart';
@@ -7,6 +6,8 @@ import 'package:campus_fix/shared/widgets/app_text_field.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'support/campus_fix_app_fixture.dart';
 
 const _location = '  Real draft, Block D  ';
 const _description = '  Door sticks.\nIt closes slowly.  ';
@@ -43,7 +44,7 @@ Future<void> _tab(WidgetTester tester, String label) => _tap(
 );
 
 Future<void> _validateDraft(WidgetTester tester) async {
-  await tester.pumpWidget(const CampusFixApp());
+  await pumpCampusFixApp(tester);
   await _tab(tester, 'Report');
   for (final (name, value) in [
     ('location', _location),
@@ -109,7 +110,7 @@ void main() {
   testWidgets(
     'Preview entry follows the debug-only policy and requires valid input',
     (tester) async {
-      await tester.pumpWidget(const CampusFixApp());
+      await pumpCampusFixApp(tester);
       await _tab(tester, 'Report');
       expect(find.text(_openPreview), findsNothing);
       await _tap(tester, find.text('Analyze Report'));

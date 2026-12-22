@@ -1,4 +1,3 @@
-import 'package:campus_fix/app/app.dart';
 import 'package:campus_fix/features/home/home_screen.dart';
 import 'package:campus_fix/features/report/report_screen.dart';
 import 'package:campus_fix/features/settings/settings_screen.dart';
@@ -6,6 +5,8 @@ import 'package:campus_fix/shared/widgets/app_text_field.dart';
 import 'package:campus_fix/shared/widgets/campusfix_logo.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'support/campus_fix_app_fixture.dart';
 
 int selectedDestination(WidgetTester tester) =>
     tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
@@ -27,7 +28,7 @@ void main() {
   testWidgets(
     'Android Back returns to Home and preserves both forms and the shell route',
     (tester) async {
-      await tester.pumpWidget(const CampusFixApp());
+      await pumpCampusFixApp(tester);
       await selectDestination(tester, 'Report');
       await selectDestination(tester, 'Report');
       final location = find.byKey(const ValueKey('location'));
@@ -94,7 +95,7 @@ void main() {
   testWidgets(
     'Home opens with the original brand, reporting action, and guidance',
     (tester) async {
-      await tester.pumpWidget(const CampusFixApp());
+      await pumpCampusFixApp(tester);
 
       expect(find.byType(HomeScreen), findsOneWidget);
       expect(selectedDestination(tester), 0);
@@ -125,7 +126,7 @@ void main() {
   testWidgets('Home action and Report tab open the same fault form', (
     tester,
   ) async {
-    await tester.pumpWidget(const CampusFixApp());
+    await pumpCampusFixApp(tester);
     await tapVisible(
       tester,
       find.widgetWithText(FilledButton, 'Report a Fault'),
@@ -151,7 +152,7 @@ void main() {
   testWidgets(
     'Settings shortcut and Settings tab select the same destination',
     (tester) async {
-      await tester.pumpWidget(const CampusFixApp());
+      await pumpCampusFixApp(tester);
       await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
       expect(selectedDestination(tester), 2);
@@ -171,7 +172,7 @@ void main() {
   testWidgets(
     'Changing language retains Settings and localizes Home and Report',
     (tester) async {
-      await tester.pumpWidget(const CampusFixApp());
+      await pumpCampusFixApp(tester);
       await selectDestination(tester, 'Settings');
       await tapVisible(tester, find.text('Bahasa Melayu'));
       expect(selectedDestination(tester), 2);
@@ -207,7 +208,7 @@ void main() {
       final platform = tester.binding.platformDispatcher;
       platform.platformBrightnessTestValue = Brightness.dark;
       addTearDown(platform.clearPlatformBrightnessTestValue);
-      await tester.pumpWidget(const CampusFixApp());
+      await pumpCampusFixApp(tester);
       expect(
         Theme.of(tester.element(find.byType(HomeScreen))).brightness,
         Brightness.dark,
@@ -250,7 +251,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(platform.clearTextScaleFactorTestValue);
 
-      await tester.pumpWidget(const CampusFixApp());
+      await pumpCampusFixApp(tester);
       await tester.ensureVisible(find.text('Important Information'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

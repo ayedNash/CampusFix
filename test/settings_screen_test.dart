@@ -8,6 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import 'home_navigation_test.dart'
     show selectDestination, selectedDestination, tapVisible;
 
+import 'support/fake_service_config_storage.dart';
+
 const _dummyToken = 'dummy-settings-fixture';
 const _exampleUrl = 'https://campusfix.example';
 const _model = 'Team/model.v2:Preview';
@@ -32,8 +34,17 @@ Future<void> _enter(WidgetTester tester, String name, String value) async {
 Future<void> _tap(WidgetTester tester, String label) =>
     tapVisible(tester, find.text(label));
 
-Future<void> _openSettings(WidgetTester tester) async {
-  await tester.pumpWidget(const CampusFixApp());
+Future<void> _openSettings(
+  WidgetTester tester, {
+  FakeServiceConfigStorage? storage,
+}) async {
+  await tester.pumpWidget(
+    CampusFixApp(
+      serviceConfigRepository: (storage ?? FakeServiceConfigStorage())
+          .repository(),
+    ),
+  );
+  await tester.pumpAndSettle();
   await selectDestination(tester, 'Settings');
 }
 
@@ -44,6 +55,62 @@ Future<void> _fill(WidgetTester tester, {String url = _exampleUrl}) async {
 }
 
 void main() {
+  testWidgets('Changing address asks before reusing a saved token', (
+    tester,
+  ) async {
+    final storage = FakeServiceConfigStorage();
+    await _openSettings(tester, storage: storage);
+    await _fill(tester);
+    await _tap(tester, 'Save Settings');
+    await _enter(tester, 'baseUrl', 'https://other.example.invalid');
+    await _tap(tester, 'Save Settings');
+    expect(find.text('Reuse the API token?'), findsOneWidget);
+    await _tap(tester, 'Cancel');
+    expect((await storage.repository().load())?.baseUrl, _exampleUrl);
+    expect(find.text(_unsaved), findsOneWidget);
+    await _tap(tester, 'Save Settings');
+    await _tap(tester, 'Reuse Token');
+    expect(
+      (await storage.repository().load())?.baseUrl,
+      'https://other.example.invalid',
+    );
+    expect(_editor(tester, 'apiToken').obscureText, isTrue);
+    expect(find.text(_configured), findsOneWidget);
+  });
+
+  testWidgets(
+    'Storage failure shows localized recovery without false confirmation',
+    (tester) async {
+      final storage = FakeServiceConfigStorage();
+      await _openSettings(tester, storage: storage);
+      await _fill(tester);
+      storage.credentials.beforeWrite = () async =>
+          throw StateError('private platform details');
+      await _tap(tester, 'Save Settings');
+      expect(
+        find.text(
+          'Configuration could not be saved. Check the settings and try again.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.text(
+          'Configuration saved. API token stored securely. Connection has not been tested.',
+        ),
+        findsNothing,
+      );
+      expect(find.text('Not Configured'), findsOneWidget);
+      expect(find.textContaining('private platform details'), findsNothing);
+      await _tap(tester, 'Bahasa Melayu');
+      expect(
+        find.text(
+          'Konfigurasi tidak dapat disimpan. Semak tetapan dan cuba lagi.',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
   testWidgets(
     'Settings shows local status, preferences, About and a disabled connection action',
     (tester) async {
@@ -55,7 +122,7 @@ void main() {
         'API Token',
         'Model Identifier',
         'Not Configured',
-        'Connection testing will be available after live service integration.',
+        'Test Connection is currently unavailable. You can analyze reports with a valid saved configuration.',
         'About CampusFix',
         'Report. Review. Route.',
         'Version 1.0.0 (1)',
@@ -136,7 +203,7 @@ void main() {
       expect(_editor(tester, 'apiToken').obscureText, isTrue);
       expect(
         find.text(
-          'Configuration saved for this session. Connection has not been tested.',
+          'Configuration saved. API token stored securely. Connection has not been tested.',
         ),
         findsOneWidget,
       );

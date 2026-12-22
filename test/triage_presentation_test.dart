@@ -239,7 +239,7 @@ void main() {
     (
       TriageError.notConfigured,
       'Service Not Configured',
-      'Configure the service URL and API token before analyzing a report.',
+      'Save a valid service URL, API token and model in Settings. Use HTTPS or the approved HTTP address in a debug build.',
       ['Open Settings', 'Edit Report'],
     ),
   ]) {

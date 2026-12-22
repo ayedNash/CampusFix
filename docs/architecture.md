@@ -1,5 +1,9 @@
 # CampusFix architecture
 
+## Checkpoint 4.8 live Report workflow
+
+`CampusFixApp` owns the triage controller and selects the live API adapter for normal analysis. Settings and the adapter share the saved configuration repository. The adapter obtains a snapshot per attempt. The controller tracks elapsed time and signals client cancellation without changing the five-field result contract. [Live workflow integration](live_workflow_integration.md)
+
 ## Checkpoint 3.10 verification
 
 The app composition owns one controller and selects the offline service. The final check covers both Android build modes, the bilingual dataset, and the UI regressions. See the [completion report](testing/phase_3_completion_report.md) and [Phase 4 handover](phase_4_handover.md).
@@ -80,11 +84,11 @@ The Report form validates required text, prepares edge-trimmed strings, and subm
 
 `lib/features/triage/preview` provides six predefined results and five error cases. The debug-only entry opens one guarded route, which replaces its contents when a user selects an outcome or retries. No report text is passed to the fixture code. Cancel, Android Back and Edit return to Report. Recovery waits for the preview route's exit transition to finish and verifies the report route is still current before acting on the exit. A future asynchronous service will need to guard results after cancellation or disposal. The current preview runs without requests or timers.
 
-`SettingsScreen` owns a `ServiceConfigController` for the lifetime of the shell destination. The controller owns three draft text controllers and an optional immutable snapshot of the last valid save. It normalizes base URLs and trims token and model input before replacing that snapshot. Invalid saves leave the previous snapshot available. Connection status derives from the snapshot, and an unsaved indicator compares the current draft to it.
+`CampusFixApp` owns the `ServiceConfigController` and restores service configuration before opening the shell. The controller owns three draft text controllers and an optional immutable snapshot of the last valid save. It normalizes base URLs and trims token and model input before persistence. Invalid saves leave the previous snapshot available. Connection status derives from the snapshot, and an unsaved indicator compares the current draft to it.
 
 ### Preference storage
 
-`lib/services/preferences_service.dart` uses `SharedPreferencesAsync` with Android's default DataStore backend. The service filters reads and resets to the same two keys and accepts only these stored values:
+`lib/services/preferences_service.dart` uses `SharedPreferencesAsync` with Android's default DataStore backend. Language and appearance operations filter reads and resets to these two keys:
 
 | Key | Values | Default |
 | --- | --- | --- |
@@ -93,9 +97,7 @@ The Report form validates required text, prepares edge-trimmed strings, and subm
 
 Each invalid or missing value falls back independently. The controller applies changes in memory immediately and queues a snapshot of both preferences. Each operation completes before the next begins. A confirmed reset clears the approved keys after all earlier writes, restores English and System, and clears the session service form. The latest operation reports its result in the active language. A failed write leaves the current UI usable and does not establish that the new choices will survive restart.
 
-The storage service never receives the API token, URL, model identifier, report input, triage state, or tab selection. The Home destination, blank report, and unconfigured service are recreated on process restart.
-
-Token values exist in session memory only. The editing controller redacts its diagnostic description. The UI masks the token by default and after a save, disables text assistance, and clears the draft and saved reference on reset. Secure token storage and connection testing are Phase 4 work.
+The service configuration repository stores a non-secret URL and model record through the preferences service. It stores the corresponding token only through secure storage. Home and a blank report are recreated on process restart. The editor redacts its diagnostic description, disables token text assistance, and masks the value by default and after save or reset. See the [Checkpoint 4.5 storage design](secure_storage.md).
 
 `lib/core/theme` contains the palette, spacing and Material 3 theme definitions. Shared widgets use the active theme. Screen strings come from generated `AppLocalizations`, with English and Bahasa Melayu resources in `lib/l10n`. The foundation preview is kept for regression tests of form text retention and local sample validation.
 

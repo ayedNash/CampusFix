@@ -1,9 +1,10 @@
 import 'dart:io';
 
-import 'package:campus_fix/app/app.dart';
 import 'package:campus_fix/shared/widgets/app_text_field.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'support/campus_fix_app_fixture.dart';
 
 Finder _input(String key) => find.byKey(ValueKey(key));
 
@@ -25,7 +26,7 @@ Future<void> _tap(WidgetTester tester, String label) async {
 }
 
 Future<void> _openReport(WidgetTester tester, {bool malay = false}) async {
-  await tester.pumpWidget(const CampusFixApp());
+  await pumpCampusFixApp(tester);
   if (malay) {
     await _selectTab(tester, 'Settings');
     await _tap(tester, 'Bahasa Melayu');

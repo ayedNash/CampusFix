@@ -11,6 +11,9 @@ import 'package:material_ui/material_ui.dart';
 import 'home_navigation_test.dart'
     show selectDestination, selectedDestination, tapVisible;
 import 'support/fake_preferences_storage.dart';
+import 'support/fake_service_config_storage.dart';
+
+import 'package:campus_fix/services/secure_storage_service.dart';
 
 Finder _field(String name) => find.byKey(ValueKey(name));
 String _value(WidgetTester tester, String name) =>
@@ -23,6 +26,29 @@ Future<void> _enter(WidgetTester tester, String name, String value) async {
 }
 
 void main() {
+  testWidgets(
+    'Service startup timeout opens Home and offers Settings recovery',
+    (tester) async {
+      final storage = FakeServiceConfigStorage();
+      storage.credentials.beforeRead = () => Completer<void>().future;
+      await tester.pumpWidget(
+        CampusFixApp(serviceConfigRepository: storage.repository()),
+      );
+      expect(find.byType(SplashScreen), findsOneWidget);
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+      expect(selectedDestination(tester), 0);
+      await selectDestination(tester, 'Settings');
+      expect(find.text('Not Configured'), findsOneWidget);
+      expect(
+        find.text(
+          'Saved service configuration could not be restored. Check the settings and save again, or reset Settings.',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
   testWidgets('The first Home frame uses restored language and appearance', (
     tester,
   ) async {
@@ -32,7 +58,10 @@ void main() {
       'campusfix.theme_mode': 'dark',
     })..hooks.beforeRead = () => pending.future;
     await tester.pumpWidget(
-      CampusFixApp(preferences: PreferencesService(storage: storage)),
+      CampusFixApp(
+        preferences: PreferencesService(storage: storage),
+        serviceConfigRepository: FakeServiceConfigStorage().repository(),
+      ),
     );
     expect(find.byType(SplashScreen), findsOneWidget);
     expect(find.byType(HomeScreen), findsNothing);
@@ -86,11 +115,16 @@ void main() {
   }
 
   testWidgets(
-    'Only preferences carry over to a new app instance using the same store',
+    'Saved settings and credentials restore while report drafts stay in memory',
     (tester) async {
       final storage = FakePreferencesStorage();
       final preferences = PreferencesService(storage: storage);
-      await tester.pumpWidget(CampusFixApp(preferences: preferences));
+      final serviceStorage = FakeServiceConfigStorage(preferences: storage);
+      CampusFixApp appWithSavedSettings() => CampusFixApp(
+        preferences: preferences,
+        serviceConfigRepository: serviceStorage.repository(),
+      );
+      await tester.pumpWidget(appWithSavedSettings());
       await tester.pumpAndSettle();
       expect(selectedDestination(tester), 0);
       final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
@@ -111,10 +145,20 @@ void main() {
       expect(storage.values, {
         'campusfix.locale': 'ms',
         'campusfix.theme_mode': 'dark',
+        PreferencesService.serviceKey: isA<String>(),
       });
+      expect(
+        storage.values[PreferencesService.serviceKey].toString().contains(
+          'dummy-startup-fixture',
+        ),
+        isFalse,
+      );
+      expect(serviceStorage.credentials.values.keys, [
+        SecureStorageService.tokenKey,
+      ]);
 
       await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pumpWidget(CampusFixApp(preferences: preferences));
+      await tester.pumpWidget(appWithSavedSettings());
       await tester.pumpAndSettle();
       expect(selectedDestination(tester), 0);
       expect(find.text('Lapor Kerosakan'), findsOneWidget);
@@ -126,10 +170,15 @@ void main() {
       expect(_value(tester, 'location'), isEmpty);
       expect(_value(tester, 'report'), isEmpty);
       await selectDestination(tester, 'Tetapan');
-      expect(_value(tester, 'baseUrl'), isEmpty);
-      expect(_value(tester, 'apiToken').isEmpty, isTrue);
-      expect(_value(tester, 'modelId'), isEmpty);
-      expect(find.text('Belum Dikonfigurasi'), findsOneWidget);
+      expect(_value(tester, 'baseUrl'), 'https://campusfix.example');
+      expect(_value(tester, 'apiToken') == 'dummy-startup-fixture', isTrue);
+      final editor = find.descendant(
+        of: _field('apiToken'),
+        matching: find.byType(EditableText),
+      );
+      expect(tester.widget<EditableText>(editor).obscureText, isTrue);
+      expect(_value(tester, 'modelId'), 'CampusFix/fixture:Preview');
+      expect(find.text('Dikonfigurasi — Belum Diuji'), findsOneWidget);
     },
   );
 
@@ -140,7 +189,10 @@ void main() {
           throw StateError('Private storage error details');
       final storage = FakePreferencesStorage()..hooks.beforeWrite = fail;
       await tester.pumpWidget(
-        CampusFixApp(preferences: PreferencesService(storage: storage)),
+        CampusFixApp(
+          preferences: PreferencesService(storage: storage),
+          serviceConfigRepository: FakeServiceConfigStorage().repository(),
+        ),
       );
       await tester.pumpAndSettle();
       await selectDestination(tester, 'Settings');

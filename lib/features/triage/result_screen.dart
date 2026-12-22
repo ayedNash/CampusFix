@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -24,6 +25,7 @@ class ResultScreen extends StatelessWidget {
     this.sampleDescription,
     this.showMockAnalysis = false,
     this.showBothReportActions = false,
+    this.elapsed,
   });
 
   final String location;
@@ -38,16 +40,33 @@ class ResultScreen extends StatelessWidget {
   final String? sampleDescription;
   final bool showMockAnalysis;
   final bool showBothReportActions;
+  final Duration? elapsed;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final duration = elapsed;
+    final isLive =
+        duration != null && !showMockAnalysis && sampleDescription == null;
     return TriagePage(
       title: strings.triageResult,
       children: [
         if (sampleDescription != null) const PreviewNotice(),
         if (showMockAnalysis) Text(strings.mockAnalysisCompleted),
+        if (isLive) ...[
+          Text(strings.aiRoutingRecommendation),
+          Text(
+            strings.analysisElapsed(
+              NumberFormat.decimalPatternDigits(
+                locale: strings.localeName,
+                decimalDigits: 1,
+              ).format(
+                duration.inMicroseconds / Duration.microsecondsPerSecond,
+              ),
+            ),
+          ),
+        ],
         ReviewStatusCard(needsReview: needsReview),
         ResultDetailCard(
           label: strings.campusLocation,
@@ -68,6 +87,8 @@ class ResultScreen extends StatelessWidget {
         ),
         AssignedUnitCard(assignedUnit: assignedUnit),
         ReportSummaryCard(summary: summary),
+        if (isLive && priority == TriagePriority.high)
+          Text(strings.safetyNotice),
         Text(
           strings.routingDisclaimer,
           style: theme.textTheme.bodyMedium?.copyWith(
