@@ -1,4 +1,5 @@
 import 'package:campus_fix/app/app.dart';
+import 'package:campus_fix/services/mock_triage_service.dart';
 import 'package:campus_fix/services/triage_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,7 +12,7 @@ CampusFixApp campusFixAppFixture({
   bool showMockAnalysis = true,
 }) => CampusFixApp(
   startupReady: startupReady,
-  triageService: triageService,
+  triageService: triageService ?? MockTriageService(),
   showMockAnalysis: showMockAnalysis,
   serviceConfigRepository: FakeServiceConfigStorage().repository(),
 );

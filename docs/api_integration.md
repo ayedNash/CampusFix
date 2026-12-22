@@ -1,6 +1,6 @@
 # CampusFix API integration
 
-Checkpoint 4.6 implements an injectable live adapter. The app uses offline mock triage. The deployed gateway is Open WebUI with Ollama over Tailscale. The project owner reported that an authenticated Apidog laptop smoke test used HTTP with model `gemma4:e2b` and returned HTTP 200 with assistant content `OK` in 17.69 seconds. Further authentication checks, Android connectivity, structured live classification and different-network tests remain deferred. [Live service architecture](live_service_architecture.md) · [Phase 4 handover](phase_4_handover.md)
+CampusFix uses the live adapter for normal Report analysis. The deployed gateway is Open WebUI with Ollama over Tailscale. The project owner reported that an authenticated Apidog laptop smoke test used HTTP with model `gemma4:e2b` and returned HTTP 200 with assistant content `OK` in 17.69 seconds. The owner also reported emulator browser reachability. Authenticated Android requests, authentication rejection, structured live classification and different-network tests remain pending. [Live workflow integration](live_workflow_integration.md) · [Phase 4 handover](phase_4_handover.md)
 
 ## Request
 
@@ -31,4 +31,4 @@ The existing `TriageResponseParser` validates the content as received. It requir
 
 ## Next checkpoint
 
-The adapter loads a new validated saved snapshot for each analysis. It checks the destination before creating a client and rejects redirects. Checkpoint 4.7 requires explicit approval for Test Connection. Release access to the current HTTP deployment requires an HTTPS endpoint. [Secure storage](secure_storage.md) · [Live service architecture](live_service_architecture.md)
+The adapter loads a new validated saved snapshot for each analysis. It checks the destination before creating a client and rejects redirects. Test Connection is explicitly deferred. Profile and release access require an HTTPS endpoint. Checkpoint 4.9 live verification requires explicit approval. [Secure storage](secure_storage.md) · [Live service architecture](live_service_architecture.md)

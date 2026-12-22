@@ -1,6 +1,6 @@
 # CampusFix live service architecture
 
-Checkpoint 4.6 adds `ApiTriageService` behind the existing `TriageService` interface. Normal Report analysis uses the offline mock. Settings shows locally validated configuration and keeps Test Connection disabled.
+Checkpoint 4.6 adds `ApiTriageService` behind the existing `TriageService` interface. Checkpoint 4.8 binds it to normal Report analysis. Settings shows locally validated configuration and keeps Test Connection disabled. [Live workflow integration](live_workflow_integration.md)
 
 ## Request and response
 
@@ -20,7 +20,7 @@ The debug exception is an explicit trusted-caller decision. It does not prove th
 
 ## Timeouts and resources
 
-The default Dart client allows 10 seconds for new connections. The adapter has a 90-second overall deadline covering configuration retrieval, request sending, response headers and body receipt. Both values are injectable. If the deadline expires during configuration lookup, the lookup may finish later but it cannot start a request. During transport the deadline completes an `AbortableRequest` trigger and closes the owned client. `Future.timeout` bounds the caller's wait. The abort and close are what release client resources. Local abort does not establish that the host stopped inference. The existing controller retains its generation-based cancellation and stale-result behavior. [Dart connection timeout](https://api.dart.dev/dart-io/HttpClient/connectionTimeout.html) · [Abortable HTTP requests](https://pub.dev/packages/http/versions/1.7.0#aborting-requests)
+The default Dart client allows 10 seconds for new connections. The adapter has a 90-second overall deadline covering configuration retrieval, request sending, response headers and body receipt. Both values are injectable. Deadline or user cancellation during configuration lookup prevents a later send. During transport either condition completes an `AbortableRequest` trigger and closes the owned client. `Future.timeout` bounds the caller's wait. The abort and close release client resources. Local abort does not establish that the host stopped inference. The controller invalidates stale completions independently of the transport. [Dart connection timeout](https://api.dart.dev/dart-io/HttpClient/connectionTimeout.html) · [Abortable HTTP requests](https://pub.dev/packages/http/versions/1.7.0#aborting-requests)
 
 The adapter creates one fresh client per operation and closes it in `finally`. An injected factory transfers ownership of each returned client and must honor abort or release its requests on close. Use a fresh client per call. The default transport uses a direct connection and its existing TLS validation. Non-success bodies are cancelled without decoding. Late transport errors after the deadline are consumed by the bounded future.
 
@@ -38,6 +38,6 @@ Diagnostics expose trusted identifiers. Programming errors remain observable. Th
 
 ## Verification and follow-on checkpoints
 
-All 663 Flutter tests passed, including 65 new endpoint and transport tests that use injected clients and fake local stores. Static analysis reported no issues. The project owner's earlier Apidog laptop smoke test returned HTTP 200 with assistant content `OK` in 17.69 seconds. That response did not exercise the structured classification contract. Android-to-host reachability, additional authentication, structured bilingual live evaluation and different-network verification remain deferred.
+Checkpoint 4.6 passed 663 Flutter tests, including endpoint and transport cases that use injected clients and fake local stores. Checkpoint 4.8 adds app workflow coverage. The project owner's earlier Apidog laptop smoke test returned HTTP 200 with assistant content `OK` in 17.69 seconds. That response did not exercise the structured classification contract. Authenticated Android-to-host requests, authentication rejection, structured bilingual live evaluation and different-network verification remain deferred.
 
-Checkpoint 4.7 is reserved for Test Connection. The planned follow-on work is live Report composition in 4.8 and end-to-end verification in 4.9, subject to their approved briefs. [Phase 4 handover](phase_4_handover.md)
+Checkpoint 4.7 Test Connection is deferred. End-to-end evaluation in Checkpoint 4.9 requires explicit approval. [Phase 4 handover](phase_4_handover.md)

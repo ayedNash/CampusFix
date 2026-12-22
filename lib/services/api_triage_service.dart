@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 
 import '../core/network/api_endpoints.dart';
+import '../core/network/api_triage_diagnostics.dart';
 import '../core/network/api_timeouts.dart';
 import '../core/network/chat_completion_request_builder.dart';
 import '../core/network/chat_completion_response_parser.dart';
@@ -21,7 +22,7 @@ import 'triage_service_exception.dart';
 import 'triage_service_failure.dart';
 
 /// An opt-in adapter. Each request owns the fresh client returned by its factory.
-final class ApiTriageService implements TriageService {
+final class ApiTriageService implements CancellableTriageService {
   ApiTriageService({
     required this._repository,
     ApiTimeouts timeouts = const ApiTimeouts(),
@@ -59,12 +60,36 @@ final class ApiTriageService implements TriageService {
   Future<TriageResult> analyze(
     FaultReport report, {
     required TriageLanguage language,
+  }) => _analyze(report, language);
+
+  @override
+  Future<TriageResult> analyzeWithCancellation(
+    FaultReport report, {
+    required TriageLanguage language,
+    required Future<void> cancelled,
+  }) => _analyze(report, language, cancelled: cancelled);
+
+  Future<TriageResult> _analyze(
+    FaultReport report,
+    TriageLanguage language, {
+    Future<void>? cancelled,
   }) async {
     final elapsed = Stopwatch()..start();
-    final configuration = await _loadConfiguration().timeout(
-      _timeouts.request,
-      onTimeout: () => throw _timeout,
-    );
+    final abort = Completer<void>();
+    if (cancelled != null) {
+      unawaited(
+        cancelled.then((_) {
+          if (!abort.isCompleted) abort.complete();
+        }),
+      );
+    }
+    Future<T> untilCancelled<T>(Future<T> operation) => cancelled == null
+        ? operation
+        : Future.any([operation, cancelled.then<T>((_) => throw _connection)]);
+
+    final configuration = await untilCancelled(_loadConfiguration())
+        .timeout(_timeouts.request, onTimeout: () => throw _timeout);
+    if (abort.isCompleted) throw _connection;
     final Uri endpoint;
     try {
       endpoint = ApiEndpoints.chatCompletions(configuration.baseUrl);
@@ -78,7 +103,6 @@ final class ApiTriageService implements TriageService {
       throw _notConfigured;
     }
 
-    final abort = Completer<void>();
     final request =
         http.AbortableRequest('POST', endpoint, abortTrigger: abort.future)
           ..followRedirects = false
@@ -98,36 +122,56 @@ final class ApiTriageService implements TriageService {
             ),
           );
 
+    final diagnostics =
+        ApiTriageDiagnostics.enabled && ApiTriageDiagnostics.accepts(report)
+        ? ApiTriageDiagnostics(configuration.apiToken)
+        : null;
+    var validated = false;
+    Never fail(TriageServiceException error) {
+      diagnostics?.failure = error.failure.name;
+      throw error;
+    }
+
     http.Client? client;
     try {
       if (elapsed.elapsed >= _timeouts.request) throw _timeout;
       client = _createClient();
       final remaining = _timeouts.request - elapsed.elapsed;
       if (remaining <= Duration.zero) throw _timeout;
-      return await _receive(client, request, abort).timeout(
-        remaining,
-        onTimeout: () {
-          abort.complete();
-          throw _timeout;
-        },
-      );
-    } on TriageServiceException {
+      final result =
+          await untilCancelled(_receive(client, request, abort, diagnostics))
+              .timeout(
+                remaining,
+                onTimeout: () {
+                  if (!abort.isCompleted) abort.complete();
+                  final status = diagnostics?.httpStatus;
+                  throw (status == null ? null : _statusFailure(status)) ??
+                      _timeout;
+                },
+              );
+      validated = true;
+      return result;
+    } on TriageServiceException catch (error) {
+      diagnostics?.failure = error.failure.name;
       rethrow;
     } on TimeoutException {
-      throw _timeout;
+      fail(_timeout);
     } on SocketException catch (error) {
       // dart:io represents its configured connection timeout as a SocketException.
-      throw error.message.startsWith('HTTP connection timed out after ')
-          ? _timeout
-          : _connection;
+      fail(
+        error.message.startsWith('HTTP connection timed out after ')
+            ? _timeout
+            : _connection,
+      );
     } on http.ClientException {
-      throw _connection;
+      fail(_connection);
     } on IOException {
-      throw _connection;
+      fail(_connection);
     } on Exception {
-      throw const TriageServiceException(TriageServiceFailure.unexpected);
+      fail(const TriageServiceException(TriageServiceFailure.unexpected));
     } finally {
       client?.close();
+      diagnostics?.finish(elapsed.elapsed, validated: validated);
     }
   }
 
@@ -143,41 +187,65 @@ final class ApiTriageService implements TriageService {
     http.Client client,
     http.AbortableRequest request,
     Completer<void> abort,
+    ApiTriageDiagnostics? diagnostics,
   ) async {
     final response = await client.send(request);
     final status = response.statusCode;
+    final statusFailure = _statusFailure(status);
+    diagnostics?.httpStatus = status;
     if (abort.isCompleted ||
-        status < 200 ||
-        status >= 300 ||
+        (statusFailure != null && diagnostics == null) ||
         (response.contentLength ?? 0) > maxResponseBytes) {
-      await response.stream.listen(null, onError: (Object _) {}).cancel();
-      if (abort.isCompleted) throw _timeout;
-      if (status == 401 || status == 403) {
-        throw const TriageServiceException(TriageServiceFailure.authentication);
-      }
-      if (status < 200 || status >= 300) {
-        throw const TriageServiceException(
-          TriageServiceFailure.serviceUnavailable,
-        );
-      }
-      throw _invalidResponse;
+      // Closing the owned client in finally also releases the connection.
+      // A slow stream cancellation must not mask a known HTTP status.
+      unawaited(
+        response.stream
+            .listen(null, onError: (Object _) {})
+            .cancel()
+            .then<void>((_) {}, onError: (Object _) {}),
+      );
+      if (abort.isCompleted) throw _connection;
+      throw statusFailure ?? _invalidResponse;
     }
 
     final bytes = BytesBuilder();
-    await for (final chunk in response.stream) {
-      if (chunk.length > maxResponseBytes - bytes.length) {
-        throw _invalidResponse;
-      }
-      bytes.add(chunk);
-    }
     final String body;
     try {
-      body = utf8.decode(bytes.takeBytes());
-    } on FormatException {
-      throw _invalidResponse;
+      await for (final chunk in response.stream) {
+        if (chunk.length > maxResponseBytes - bytes.length) {
+          throw _invalidResponse;
+        }
+        bytes.add(chunk);
+      }
+      try {
+        body = utf8.decode(bytes.takeBytes());
+      } on FormatException catch (error) {
+        diagnostics?.jsonError = {'stage': 'utf8', 'offset': error.offset};
+        throw _invalidResponse;
+      }
+    } on Exception {
+      if (statusFailure != null) throw statusFailure;
+      rethrow;
     }
-    return ChatCompletionResponseParser.parse(body);
+    diagnostics?.captureBody(body);
+    if (statusFailure != null) throw statusFailure;
+    return ChatCompletionResponseParser.parse(
+      body,
+      onContent: diagnostics?.captureContent,
+      onEnvelopeDecodeError: diagnostics == null
+          ? null
+          : (offset) =>
+                diagnostics.jsonError = {'stage': 'envelope', 'offset': offset},
+      onClassificationError: diagnostics?.captureClassificationError,
+    );
   }
+
+  static TriageServiceException? _statusFailure(int status) => switch (status) {
+    >= 200 && < 300 => null,
+    401 ||
+    403 => const TriageServiceException(TriageServiceFailure.authentication),
+    _ => const TriageServiceException(TriageServiceFailure.serviceUnavailable),
+  };
 
   static http.Client _createIoClient(ApiTimeouts timeouts) => IOClient(
     HttpClient()

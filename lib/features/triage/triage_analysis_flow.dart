@@ -133,6 +133,7 @@ class _TriageAnalysisFlowState extends State<TriageAnalysisFlow> {
       assignedUnit: result.assignedUnit,
       summary: result.summary,
       needsReview: result.needsReview,
+      elapsed: state.elapsed,
       showMockAnalysis: widget.showMockAnalysis,
       showBothReportActions: true,
       onEditReport: _close,

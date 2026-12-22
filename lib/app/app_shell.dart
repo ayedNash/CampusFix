@@ -113,7 +113,10 @@ class _AppShellState extends State<AppShell> {
         body: IndexedStack(
           index: _destination.index,
           children: [
-            HomeScreen(onReport: () => _select(_Destination.report)),
+            HomeScreen(
+              onReport: () => _select(_Destination.report),
+              showPlannedWorkflow: widget.showMockAnalysis,
+            ),
             TickerMode(
               enabled: _destination == _Destination.report,
               child: ReportScreen(

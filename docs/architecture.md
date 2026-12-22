@@ -1,5 +1,9 @@
 # CampusFix architecture
 
+## Checkpoint 4.8 live Report workflow
+
+`CampusFixApp` owns the triage controller and selects the live API adapter for normal analysis. Settings and the adapter share the saved configuration repository. The adapter obtains a snapshot per attempt. The controller tracks elapsed time and signals client cancellation without changing the five-field result contract. [Live workflow integration](live_workflow_integration.md)
+
 ## Checkpoint 3.10 verification
 
 The app composition owns one controller and selects the offline service. The final check covers both Android build modes, the bilingual dataset, and the UI regressions. See the [completion report](testing/phase_3_completion_report.md) and [Phase 4 handover](phase_4_handover.md).

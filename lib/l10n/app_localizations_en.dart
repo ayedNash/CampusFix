@@ -123,6 +123,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Provide clear details to help identify the maintenance issue.';
 
   @override
+  String get liveAnalysisDescription =>
+      'Analyze Report sends this draft to the configured AI service for classification and a routing recommendation.';
+
+  @override
   String get reportLocationHint => 'e.g. Block A, Room 204';
 
   @override
@@ -244,7 +248,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get processingDescription =>
-      'Identifying the fault category, priority and appropriate maintenance unit.';
+      'The AI service is assessing the fault, priority and suggested maintenance unit. Loading the model can take extra time.';
 
   @override
   String get processingReport => 'Processing report...';
@@ -305,6 +309,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Routing suggestion only. No maintenance ticket has been submitted.';
 
   @override
+  String get aiRoutingRecommendation => 'AI-generated routing recommendation';
+
+  @override
+  String analysisElapsed(String seconds) {
+    return 'Analysis time: $seconds s';
+  }
+
+  @override
   String get analysisError => 'Analysis Error';
 
   @override
@@ -337,7 +349,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notConfiguredDescription =>
-      'Configure the service URL and API token before analyzing a report.';
+      'Save a valid service URL, API token and model in Settings. Use HTTPS or the approved HTTP address in a debug build.';
 
   @override
   String get originalReportAvailable =>
@@ -547,8 +559,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get apiToken => 'API Token';
 
   @override
-  String get apiTokenHelper =>
-      'Use dummy credentials during this development stage.';
+  String get apiTokenHelper => 'Enter the API token issued for this service.';
 
   @override
   String get apiTokenRequired => 'Enter an API token.';
@@ -634,7 +645,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get testConnectionUnavailable =>
-      'Connection testing will be available after live service integration.';
+      'Test Connection is currently unavailable. You can analyze reports with a valid saved configuration.';
 
   @override
   String get languagePreferenceHelper =>

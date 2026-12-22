@@ -1,10 +1,10 @@
 # CampusFix analysis workflow
 
-Checkpoint 3.8 moves actual analysis into one state-driven route above the existing app shell. The app still owns one controller and uses the normal deterministic offline mock by default.
+The normal app uses one app-owned controller and the live API adapter. Analysis runs in the single state-driven route introduced in Checkpoint 3.8. Injected clients and explicit mock services support deterministic tests. [Live workflow integration](live_workflow_integration.md)
 
 The Report form validates both fields, captures the trimmed report and summary language, and claims route ownership before starting the controller. It pushes immediately without waiting for analysis. The route reads the current state, so synchronous typed failures and zero-delay results can render directly. The Report guard stays active through the route's exit transition. The controller keeps its operation-generation protection.
 
-`lib/features/triage/triage_analysis_flow.dart` reuses the existing processing, result, and error screens. Processing uses accessible indeterminate progress. The result displays the service's category, priority, route suggestion, unchanged summary, and manual-review flag with the submitted location. Both report actions are available. Mock mode uses the app's explicit presentation configuration, and the result discloses that no ticket was submitted.
+`lib/features/triage/triage_analysis_flow.dart` reuses the existing processing, result, and error screens. Processing uses accessible indeterminate progress and model-loading guidance. The live result displays the service's category, priority, route suggestion, unchanged summary and manual-review flag with the submitted location and measured elapsed time. Both report actions are available, and the result discloses that no ticket was submitted.
 
 | Exit or action | Behaviour |
 | --- | --- |
@@ -15,10 +15,10 @@ The Report form validates both fields, captures the trimmed report and summary l
 | Open Settings | Close the analysis route, reset completed state and select the existing Settings tab. A new submission must be explicit. |
 | Try Again | Reuse the route, report, and captured summary language |
 
-Back from the confirmation dialog dismisses the dialog. The route reacts to externally cancelled or reset state after the frame and guards pops against inactive routes. Unexpected route dismissal invalidates remaining loading work. Cancellation is logical. The underlying operation may finish, and the controller ignores its stale completion. Unexpected programming errors retain the controller's existing observable policy.
+Back from the confirmation dialog dismisses the dialog. The route reacts to externally cancelled or reset state after the frame and guards pops against inactive routes. Unexpected route dismissal invalidates remaining loading work. The controller signals cancellation to the live client and ignores stale completions. Server-side inference may continue. Unexpected programming errors retain the controller's existing observable policy.
 
-Mock errors identify the simulation and offer retry and editing. In non-mock presentation, configuration and authentication prioritize Settings and editing. Connection offers retry, Settings and editing. Timeout, invalid response, service unavailability and unexpected operational errors offer retry and editing. Failure text uses typed identifiers. Settings remains independent of the offline mock, and Test Connection is disabled.
+Configuration and authentication failures prioritize Settings and editing. Connection offers retry, Settings and editing. Timeout, invalid response, service unavailability and unexpected operational errors offer retry and editing. Failure text uses typed identifiers. Test Connection is deferred and a valid saved configuration suffices for analysis.
 
-The temporary inline result and error panel has been retired. Report retains the mock notice and cancellation acknowledgement. The debug preview remains gated by `kDebugMode` and uses its existing five error fixtures independently of the analysis route. Both flows share the presentation screens. English and Bahasa Melayu UI labels follow the current locale, and the returned summary keeps its captured language.
+Report retains the cancellation acknowledgement. The debug preview remains gated by `kDebugMode` and uses predefined fixtures independently of the analysis route. Both flows share the presentation screens. English and Bahasa Melayu UI labels follow the current locale, and the request keeps its captured summary language.
 
-Workflow tests use controlled futures for duplicate submissions, back, cancellation, recovery and repeated retry, and the real mock for cases A–F. They cover long results in a narrow Dark-mode viewport with increased text scaling. Android Back is exercised through Flutter's test binding. Release exclusion is checked through the debug gate. Live inference, transport cancellation and maintenance dispatch remain outside this checkpoint.
+Workflow tests use injected HTTP responses for the live composition and controlled futures and explicit mock services for regressions. They cover long results in a narrow Dark-mode viewport with increased text scaling. Android Back is exercised through Flutter's test binding. Actual Android-to-host communication remains a separate verification step.

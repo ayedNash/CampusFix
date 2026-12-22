@@ -305,6 +305,12 @@ abstract class AppLocalizations {
   /// **'Provide clear details to help identify the maintenance issue.'**
   String get reportInstructions;
 
+  /// No description provided for @liveAnalysisDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze Report sends this draft to the configured AI service for classification and a routing recommendation.'**
+  String get liveAnalysisDescription;
+
   /// No description provided for @reportLocationHint.
   ///
   /// In en, this message translates to:
@@ -518,7 +524,7 @@ abstract class AppLocalizations {
   /// No description provided for @processingDescription.
   ///
   /// In en, this message translates to:
-  /// **'Identifying the fault category, priority and appropriate maintenance unit.'**
+  /// **'The AI service is assessing the fault, priority and suggested maintenance unit. Loading the model can take extra time.'**
   String get processingDescription;
 
   /// No description provided for @processingReport.
@@ -629,6 +635,18 @@ abstract class AppLocalizations {
   /// **'Routing suggestion only. No maintenance ticket has been submitted.'**
   String get routingDisclaimer;
 
+  /// No description provided for @aiRoutingRecommendation.
+  ///
+  /// In en, this message translates to:
+  /// **'AI-generated routing recommendation'**
+  String get aiRoutingRecommendation;
+
+  /// No description provided for @analysisElapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis time: {seconds} s'**
+  String analysisElapsed(String seconds);
+
   /// No description provided for @analysisError.
   ///
   /// In en, this message translates to:
@@ -686,7 +704,7 @@ abstract class AppLocalizations {
   /// No description provided for @notConfiguredDescription.
   ///
   /// In en, this message translates to:
-  /// **'Configure the service URL and API token before analyzing a report.'**
+  /// **'Save a valid service URL, API token and model in Settings. Use HTTPS or the approved HTTP address in a debug build.'**
   String get notConfiguredDescription;
 
   /// No description provided for @originalReportAvailable.
@@ -1064,7 +1082,7 @@ abstract class AppLocalizations {
   /// No description provided for @apiTokenHelper.
   ///
   /// In en, this message translates to:
-  /// **'Use dummy credentials during this development stage.'**
+  /// **'Enter the API token issued for this service.'**
   String get apiTokenHelper;
 
   /// No description provided for @apiTokenRequired.
@@ -1214,7 +1232,7 @@ abstract class AppLocalizations {
   /// No description provided for @testConnectionUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Connection testing will be available after live service integration.'**
+  /// **'Test Connection is currently unavailable. You can analyze reports with a valid saved configuration.'**
   String get testConnectionUnavailable;
 
   /// No description provided for @languagePreferenceHelper.

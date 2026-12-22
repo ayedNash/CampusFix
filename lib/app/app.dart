@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/foundation.dart' show ValueListenable, kDebugMode;
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_theme.dart';
@@ -9,7 +10,8 @@ import '../features/settings/settings_controller.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/triage/triage_controller.dart';
 import '../l10n/app_localizations.dart';
-import '../services/mock_triage_service.dart';
+import '../models/service_configuration.dart';
+import '../services/api_triage_service.dart';
 import '../services/preferences_service.dart';
 import '../services/service_config_repository.dart';
 import '../services/triage_service.dart';
@@ -23,6 +25,7 @@ class CampusFixApp extends StatefulWidget {
     this.startupReady,
     this.triageService,
     this.showMockAnalysis = true,
+    this.triageClientFactory,
   });
 
   final PreferencesService? preferences;
@@ -31,6 +34,7 @@ class CampusFixApp extends StatefulWidget {
   /// Optional session service. The caller retains ownership.
   final TriageService? triageService;
   final bool showMockAnalysis;
+  final http.Client Function()? triageClientFactory;
 
   /// Supply this only when startup has work to finish. Readiness is permanent
   /// for this app session. The caller owns the listenable.
@@ -44,20 +48,35 @@ class _CampusFixAppState extends State<CampusFixApp> {
   late final TriageController _triage;
   late final bool _showMockAnalysis;
   late final _settings = SettingsController(preferences: widget.preferences);
-  late final _serviceConfig = ServiceConfigController(
-    repository:
-        widget.serviceConfigRepository ??
-        ServiceConfigRepository(
-          preferences: widget.preferences ?? PreferencesService(),
-        ),
+  static const _debugHttpBaseUrl = String.fromEnvironment(
+    'CAMPUSFIX_DEBUG_HTTP_BASE_URL',
   );
+  late final _repository =
+      widget.serviceConfigRepository ??
+      ServiceConfigRepository(
+        preferences: widget.preferences ?? PreferencesService(),
+      );
+  late final _serviceConfig = ServiceConfigController(repository: _repository);
 
   @override
   void initState() {
     super.initState();
     final service = widget.triageService;
-    _showMockAnalysis = service == null || widget.showMockAnalysis;
-    _triage = TriageController(service: service ?? MockTriageService());
+    final debugBase = kDebugMode
+        ? ServiceConfigurationValidation.parseBaseUrl(_debugHttpBaseUrl).$1
+        : null;
+    _showMockAnalysis = service != null && widget.showMockAnalysis;
+    _triage = TriageController(
+      service:
+          service ??
+          ApiTriageService(
+            repository: _repository,
+            clientFactory: widget.triageClientFactory,
+            allowedDebugHttpBaseUrl: debugBase?.scheme == 'http'
+                ? debugBase.toString()
+                : null,
+          ),
+    );
     unawaited(_settings.initialize());
     unawaited(_restoreServiceConfig());
   }

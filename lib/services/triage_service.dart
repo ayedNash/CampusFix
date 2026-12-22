@@ -18,3 +18,12 @@ abstract interface class TriageService {
     required TriageLanguage language,
   });
 }
+
+/// Optional support for stopping the client work of one submission.
+abstract interface class CancellableTriageService implements TriageService {
+  Future<TriageResult> analyzeWithCancellation(
+    FaultReport report, {
+    required TriageLanguage language,
+    required Future<void> cancelled,
+  });
+}

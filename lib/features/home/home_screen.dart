@@ -7,9 +7,14 @@ import '../../shared/widgets/app_card.dart';
 import 'widgets/report_action_card.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.onReport});
+  const HomeScreen({
+    super.key,
+    required this.onReport,
+    this.showPlannedWorkflow = false,
+  });
 
   final VoidCallback onReport;
+  final bool showPlannedWorkflow;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +62,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 ReportActionCard(onReport: onReport),
                 const _FaultCategories(),
-                const _HowItWorks(),
+                _HowItWorks(showPlannedWorkflow: showPlannedWorkflow),
                 AppCard(
                   color: theme.colorScheme.primaryContainer,
                   showBorder: false,
@@ -149,7 +154,9 @@ class _FaultCategories extends StatelessWidget {
 }
 
 class _HowItWorks extends StatelessWidget {
-  const _HowItWorks();
+  const _HowItWorks({required this.showPlannedWorkflow});
+
+  final bool showPlannedWorkflow;
 
   @override
   Widget build(BuildContext context) {
@@ -164,12 +171,13 @@ class _HowItWorks extends StatelessWidget {
           spacing: AppSpacing.extraSmall,
           children: [
             _SectionHeading(strings.howItWorks),
-            Text(
-              strings.plannedWorkflow,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+            if (showPlannedWorkflow)
+              Text(
+                strings.plannedWorkflow,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
-            ),
           ],
         ),
         AppCard(

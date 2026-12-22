@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../models/enums/triage_language.dart';
@@ -14,6 +16,7 @@ final class TriageController extends ChangeNotifier {
 
   TriageState _state = const TriageState.idle();
   ({FaultReport report, TriageLanguage language})? _submission;
+  ({Stopwatch watch, Completer<void> cancel})? _active;
   int _generation = 0;
   int _notificationDepth = 0;
   bool _disposed = false;
@@ -38,6 +41,8 @@ final class TriageController extends ChangeNotifier {
 
   Future<void> _analyze(FaultReport report, TriageLanguage language) async {
     final generation = ++_generation;
+    final operation = (watch: Stopwatch()..start(), cancel: Completer<void>());
+    _active = operation;
     _submission = (report: report, language: language);
     _publish(const TriageState.loading());
 
@@ -46,16 +51,24 @@ final class TriageController extends ChangeNotifier {
 
     final TriageState success;
     try {
-      final result = await _service.analyze(report, language: language);
+      final service = _service;
+      final result = await (service is CancellableTriageService
+          ? service.analyzeWithCancellation(
+              report,
+              language: language,
+              cancelled: operation.cancel.future,
+            )
+          : service.analyze(report, language: language));
       if (!_isCurrent(generation)) return;
-      success = TriageState.success(result);
+      success = TriageState.success(result, elapsed: _stopTiming());
     } on TriageServiceException catch (error) {
       if (_isCurrent(generation)) {
-        _publish(TriageState.failure(error.failure));
+        _publish(TriageState.failure(error.failure, elapsed: _stopTiming()));
       }
       return;
     } catch (_) {
       if (_isCurrent(generation)) {
+        _stopTiming();
         _submission = null;
         _publish(const TriageState.idle());
       }
@@ -66,12 +79,12 @@ final class TriageController extends ChangeNotifier {
     _publish(success);
   }
 
-  /// Invalidates the active operation without stopping the underlying future.
+  /// Invalidates the UI operation and signals client cancellation if supported.
   void cancel() {
     _ensureActive();
     if (!_state.isLoading) return;
-    _invalidate();
-    _publish(const TriageState.cancelled());
+    final elapsed = _invalidate();
+    _publish(TriageState.cancelled(elapsed: elapsed));
   }
 
   void reset() {
@@ -92,9 +105,20 @@ final class TriageController extends ChangeNotifier {
 
   bool _isCurrent(int generation) => !_disposed && _generation == generation;
 
-  void _invalidate() {
+  Duration? _invalidate() {
     _generation++;
     _submission = null;
+    final operation = _active;
+    final elapsed = _stopTiming();
+    operation?.cancel.complete();
+    return elapsed;
+  }
+
+  Duration? _stopTiming() {
+    final watch = _active?.watch;
+    _active = null;
+    watch?.stop();
+    return watch?.elapsed;
   }
 
   void _ensureActive() {

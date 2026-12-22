@@ -122,6 +122,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Berikan maklumat yang jelas untuk membantu mengenal pasti masalah penyelenggaraan.';
 
   @override
+  String get liveAnalysisDescription =>
+      'Analisis Laporan menghantar draf ini kepada perkhidmatan AI yang dikonfigurasi untuk pengelasan dan cadangan penyaluran.';
+
+  @override
   String get reportLocationHint => 'cth. Blok A, Bilik 204';
 
   @override
@@ -240,7 +244,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get processingDescription =>
-      'Mengenal pasti kategori kerosakan, keutamaan dan unit penyelenggaraan yang sesuai.';
+      'Perkhidmatan AI sedang menilai kerosakan, keutamaan dan unit penyelenggaraan yang dicadangkan. Pemuatan model mungkin mengambil masa tambahan.';
 
   @override
   String get processingReport => 'Sedang memproses laporan...';
@@ -301,6 +305,15 @@ class AppLocalizationsMs extends AppLocalizations {
       'Cadangan penyaluran sahaja. Tiada tiket penyelenggaraan dihantar.';
 
   @override
+  String get aiRoutingRecommendation =>
+      'Cadangan penyaluran yang dijana oleh AI';
+
+  @override
+  String analysisElapsed(String seconds) {
+    return 'Masa analisis: $seconds s';
+  }
+
+  @override
   String get analysisError => 'Ralat Analisis';
 
   @override
@@ -333,7 +346,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get notConfiguredDescription =>
-      'Konfigurasikan URL perkhidmatan dan token API sebelum menganalisis laporan.';
+      'Simpan URL perkhidmatan, token API dan model yang sah dalam Tetapan. Gunakan HTTPS atau alamat HTTP yang diluluskan dalam binaan nyahpepijat.';
 
   @override
   String get originalReportAvailable => 'Laporan asal anda masih boleh diedit.';
@@ -545,7 +558,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get apiTokenHelper =>
-      'Gunakan bukti kelayakan contoh semasa peringkat pembangunan ini.';
+      'Masukkan token API yang dikeluarkan untuk perkhidmatan ini.';
 
   @override
   String get apiTokenRequired => 'Masukkan token API.';
@@ -632,7 +645,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get testConnectionUnavailable =>
-      'Ujian sambungan akan tersedia selepas integrasi perkhidmatan langsung.';
+      'Uji Sambungan belum tersedia. Anda boleh menganalisis laporan dengan konfigurasi sah yang disimpan.';
 
   @override
   String get languagePreferenceHelper =>

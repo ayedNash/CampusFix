@@ -267,6 +267,8 @@ class _ReportScreenState extends State<ReportScreen> {
                       ],
                     ),
                   ),
+                if (!widget.showMockAnalysis)
+                  Text(strings.liveAnalysisDescription),
                 AppCard(
                   child: Form(
                     key: _formKey,

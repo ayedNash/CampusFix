@@ -52,7 +52,7 @@ Confirm these assignments with the group before treating them as final.
 
 ## Phase authorization
 
-Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Phase 4 is authorized through Checkpoint 4.6. Final Phase 2 manual QA is tracked independently by the user.
+Implement only the phase and checkpoint explicitly authorized by the user. Stop after completing the authorized checkpoint and wait for explicit approval before advancing. Checkpoint 4.8 is authorized and Checkpoint 4.7 is explicitly deferred. Final Phase 2 manual QA is tracked independently by the user.
 
 | Phase | Scope |
 | --- | --- |
@@ -73,7 +73,7 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 - Use one `SettingsController` for language and appearance. Apply changes immediately and serialize automatic saves through `PreferencesService` using `SharedPreferencesAsync`. The language and appearance operations own only `campusfix.locale` (`en` or `ms`) and `campusfix.theme_mode` (`system`, `light`, or `dark`).
 - Restore preferences before showing Home. Use English and System when stored values are missing or invalid, and fall back with localized feedback if the startup read fails or times out. Preserve entered text when settings change. Keep unsaved service drafts, report drafts, triage state and the selected tab in session memory.
 - The application shell owns the localized Home, Report and Settings navigation. The foundation preview is retained for component and local validation regression tests. See [architecture](docs/architecture.md) and [UI design](docs/ui_design.md).
-- Keep the Report draft in memory for the app session. Require non-blank `location` and `report`, trim their edges for the prepared values, and preserve what the user typed. Analyze validates the draft and submits it for offline mock triage. Clear requires confirmation and resets both fields and their feedback.
+- Keep the Report draft in memory for the app session. Require non-blank `location` and `report`, trim their edges for the prepared values, and preserve what the user typed. Analyze validates the draft before submission. Clear requires confirmation and resets both fields and their feedback.
 - Keep the Checkpoint 2.7 processing, result, and error screens presentation-only. Restrict the explicitly labelled sample workflow to debug builds and keep its fixtures separate from report drafts. Display the supplied result fields and treat unknown category or priority as a review state in the fixtures.
 - Keep the Settings configuration draft separate from the last validated save. Validate an HTTP or HTTPS base URL, an API token, and a model identifier before replacing a save. Keep the token masked by default, use dummy credentials for development, and keep token values out of diagnostics, source files, and screenshots.
 - Settings displays Not Configured or Configured — Not Tested. Keep Test Connection disabled until Checkpoint 4.7. Confirm before resetting Settings, restore English and System, and preserve the Report draft.
@@ -95,7 +95,7 @@ Run `flutter pub get`, `flutter analyze`, and `flutter test`, then review the fi
 - Checkpoint 4.4 adds a versioned classification prompt and pure Dart non-streaming request and response handling. Build request data from the validated report, explicit summary language and runtime model ID. Validate the first completion's content through the strict triage parser and use safe failure identifiers. See the [prompt](docs/ai_classification_prompt.md), [API contract](docs/api_integration.md) and [handover](docs/phase_4_handover.md).
 - Checkpoint 4.5 stores the base URL and model in a revisioned non-secret record and the bound API token in platform secure storage. Validate and match both records before publishing restored configuration. Confirm saved token reuse for changed destinations. Reset only owned keys, preserve report drafts and expose safe localized recovery guidance. See [secure storage](docs/secure_storage.md).
 - Checkpoint 4.6 adds the opt-in HTTP adapter with saved configuration snapshots, strict responses, bounded deadlines, per-request client ownership and redirect rejection. HTTPS is the default. Debug may explicitly allow one exact normalized HTTP base URL. Keep actual hosts and credentials out of source and diagnostics. See [live service architecture](docs/live_service_architecture.md).
-- Keep the app on offline mock triage. Test Connection and live Report injection require explicit checkpoint approval.
+- Checkpoint 4.8 binds Report to the live adapter and shares the validated saved configuration repository with Settings. Keep the draft in memory, preserve retry snapshots, measure actual elapsed time outside the classification JSON and cancel stale UI work. Test Connection stays disabled. Keep the offline mock available through explicit test injection. See [live workflow integration](docs/live_workflow_integration.md).
 
 ## Branding and startup
 

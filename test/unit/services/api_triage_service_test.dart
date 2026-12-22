@@ -17,6 +17,7 @@ import 'package:campus_fix/services/service_config_repository.dart';
 import 'package:campus_fix/services/triage_service_exception.dart';
 import 'package:campus_fix/services/triage_service_failure.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../support/fake_service_config_storage.dart';
@@ -92,6 +93,89 @@ void main() {
       modelId: model,
     )!,
   );
+
+  for (final (body, status, expected, stage) in [
+    (_validBody, 200, 'passed', null),
+    ('{"choices":', 200, 'failed', 'envelope'),
+    (envelope('{"category":'), 200, 'failed', 'classification'),
+    (
+      envelope(jsonEncode({..._valid, 'assigned_unit': null})),
+      200,
+      'failed',
+      null,
+    ),
+    (
+      '{"error":"Bearer $_token; cookie=private-cookie; $_url"}',
+      401,
+      'failed',
+      null,
+    ),
+  ]) {
+    test(
+      'diagnostic capture for $expected response at HTTP $status ($stage)',
+      () async {
+        await save();
+        final logs = <String>[];
+        final previous = debugPrint;
+        debugPrint = (message, {wrapWidth}) => logs.add(message!);
+        addTearDown(() => debugPrint = previous);
+        final client = _Client((_) async => _response(body, status: status));
+        final service = ApiTriageService(
+          repository: repository,
+          clientFactory: () => client,
+        );
+        final result = service.analyze(
+          FaultReport(
+            location: 'Synthetic Test Block A',
+            report: 'The classroom lights are not working.',
+          ),
+          language: TriageLanguage.english,
+        );
+        if (expected == 'passed') {
+          await result;
+        } else {
+          await expectLater(
+            result,
+            _fails(
+              status == 401
+                  ? TriageServiceFailure.authentication
+                  : TriageServiceFailure.invalidResponse,
+            ),
+          );
+        }
+        if (!const bool.fromEnvironment('CAMPUSFIX_API_DIAGNOSTICS')) {
+          expect(logs, isEmpty);
+          return;
+        }
+        final log = logs.single;
+        expect(log, isNot(contains(_token)));
+        expect(log, isNot(contains(_url)));
+        expect(log, isNot(contains('private-cookie')));
+        final data = jsonDecode(log.substring(log.indexOf('{'))) as Map;
+        expect(data['http_status'], status);
+        expect(data['body_capture'], 'complete');
+        expect(data['validation_status'], expected);
+        expect(data['request_duration_ms'], isNonNegative);
+        expect((data['json_decoding_error'] as Map?)?['stage'], stage);
+        if (status == 200 && body.startsWith('{"id"')) {
+          expect(data['message_content_chunks'], isNotNull);
+          if (expected == 'failed' && stage == null) {
+            expect(
+              (data['classification_error'] as Map)['violations'],
+              isNotEmpty,
+            );
+          }
+        }
+
+        final otherClient = _Client((_) async => _response(_validBody));
+        await ApiTriageService(
+          repository: repository,
+          clientFactory: () => otherClient,
+        ).analyze(report, language: TriageLanguage.english);
+        expect(logs, hasLength(1));
+      },
+    );
+  }
 
   for (final (language, code) in [
     (TriageLanguage.english, 'en'),
@@ -460,6 +544,34 @@ void main() {
     await aborted.future;
     expect(client.closes, 1);
   });
+
+  test(
+    'cancellation during storage lookup prevents any client allocation',
+    () async {
+      await save();
+      final readStarted = Completer<void>();
+      final read = Completer<void>();
+      final cancel = Completer<void>();
+      storage.credentials.beforeRead = () {
+        if (!readStarted.isCompleted) readStarted.complete();
+        return read.future;
+      };
+      final service = ApiTriageService(
+        repository: repository,
+        clientFactory: () => throw StateError('Unexpected client allocation'),
+      );
+      final pending = service.analyzeWithCancellation(
+        report,
+        language: TriageLanguage.english,
+        cancelled: cancel.future,
+      );
+      await readStarted.future;
+      cancel.complete();
+      await expectLater(pending, _fails(TriageServiceFailure.connection));
+      read.complete();
+      await repository.load();
+    },
+  );
 
   test('deadline also bounds waiting for saved configuration', () async {
     await save();

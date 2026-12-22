@@ -122,7 +122,7 @@ void main() {
         'API Token',
         'Model Identifier',
         'Not Configured',
-        'Connection testing will be available after live service integration.',
+        'Test Connection is currently unavailable. You can analyze reports with a valid saved configuration.',
         'About CampusFix',
         'Report. Review. Route.',
         'Version 1.0.0 (1)',
