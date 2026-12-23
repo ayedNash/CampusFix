@@ -7,7 +7,7 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
 ## Technology and planned architecture
 
 - **Mobile app** uses Flutter, null-safe Dart, and Material 3 with primary colour `#0F766E`.
-- **Private AI service** uses Open WebUI and Ollama over Tailscale. The planned Android adapter will send an authenticated `POST /api/chat/completions` request using a runtime service URL and Bearer token.
+- **Private AI service** uses Open WebUI and Ollama over Tailscale. The Android and Web clients send an authenticated `POST /api/chat/completions` request using a runtime service URL and Bearer token.
 - **Response handling** extracts `choices[0].message.content` and validates `category`, `priority`, `assigned_unit`, `summary`, and `needs_review`. The summary must reflect the submitted report. Unknown categories or priorities require human review, and an unknown category has no assigned unit. The maintenance routing table is provisional pending group confirmation.
 
 ## Development environment
@@ -51,6 +51,22 @@ CampusFix is an Android application for ITT632 Mobile Computing, Option 1 (Campu
    ```
 
    APKs are generated under `build/app/outputs/flutter-apk/`. The current release build uses debug signing for local verification. See the [Phase 4 handover](docs/phase_4_handover.md) for the future live integration.
+
+### Run in Chrome with Open WebUI
+
+Run these commands from the project root.
+
+```powershell
+flutter pub get
+flutter run -d chrome
+```
+
+For a shared Open WebUI server, connect to the tailnet and use the HTTPS URL provided by the server operator, such as `https://your-server.your-tailnet.ts.net`. If you host Open WebUI yourself, enable MagicDNS and HTTPS certificates for the tailnet, then run `tailscale serve --bg http://127.0.0.1:3000` on the Open WebUI host. Use the URL shown by `tailscale serve status`. [Tailscale Serve setup](https://tailscale.com/docs/features/tailscale-serve)
+
+1. Open **Settings** and enter the HTTPS base URL, your Open WebUI API token and the model ID provided by the server operator, such as `campusfix-ai`.
+2. Select **Save Settings**, then open **Report**, enter a location and description, and select **Analyze Report**. CampusFix adds `/api/chat/completions` to the base URL.
+
+Use `flutter run -d chrome --web-port 5173` to keep the same Chrome origin across launches. For Open WebUI running locally on HTTP, use the [local Chrome debug command](docs/live_workflow_integration.md#local-chrome-verification).
 
 ## Project structure
 
