@@ -1,12 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:http/http.dart' as http;
-import 'package:http/io_client.dart';
 
+import '../core/network/api_client_io.dart'
+    if (dart.library.js_interop) '../core/network/api_client_web.dart'
+    as platform;
 import '../core/network/api_endpoints.dart';
 import '../core/network/api_triage_diagnostics.dart';
 import '../core/network/api_timeouts.dart';
@@ -29,7 +30,8 @@ final class ApiTriageService implements CancellableTriageService {
     http.Client Function()? clientFactory,
     String? allowedDebugHttpBaseUrl,
   }) : _timeouts = timeouts,
-       _createClient = clientFactory ?? (() => _createIoClient(timeouts)),
+       _createClient =
+           clientFactory ?? (() => platform.createApiClient(timeouts)),
        _debugHttpEndpoint = kDebugMode && allowedDebugHttpBaseUrl != null
            ? ApiEndpoints.chatCompletions(allowedDebugHttpBaseUrl)
            : null {
@@ -156,19 +158,13 @@ final class ApiTriageService implements CancellableTriageService {
       rethrow;
     } on TimeoutException {
       fail(_timeout);
-    } on SocketException catch (error) {
-      // dart:io represents its configured connection timeout as a SocketException.
-      fail(
-        error.message.startsWith('HTTP connection timed out after ')
-            ? _timeout
-            : _connection,
-      );
-    } on http.ClientException {
-      fail(_connection);
-    } on IOException {
-      fail(_connection);
-    } on Exception {
-      fail(const TriageServiceException(TriageServiceFailure.unexpected));
+    } on Exception catch (error) {
+      final failure =
+          platform.platformTransportFailure(error) ??
+          (error is http.ClientException
+              ? TriageServiceFailure.connection
+              : TriageServiceFailure.unexpected);
+      fail(TriageServiceException(failure));
     } finally {
       client?.close();
       diagnostics?.finish(elapsed.elapsed, validated: validated);
@@ -246,10 +242,4 @@ final class ApiTriageService implements CancellableTriageService {
     403 => const TriageServiceException(TriageServiceFailure.authentication),
     _ => const TriageServiceException(TriageServiceFailure.serviceUnavailable),
   };
-
-  static http.Client _createIoClient(ApiTimeouts timeouts) => IOClient(
-    HttpClient()
-      ..connectionTimeout = timeouts.connection
-      ..findProxy = (_) => 'DIRECT',
-  );
 }

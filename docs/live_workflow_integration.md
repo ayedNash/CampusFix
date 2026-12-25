@@ -8,7 +8,7 @@ Checkpoint 4.8 binds the normal app to one `ApiTriageService` and one app-owned 
 
 Checkpoint 4.7 is deferred. Test Connection remains visible and disabled, with guidance in English and Bahasa Melayu. The workflow starts from an explicit Report action and has no model-list preflight, startup request or persisted connection-success flag.
 
-Processing uses an indeterminate indicator and explains that loading the model can take extra time. A monotonic stopwatch starts when the controller accepts the attempt and stops at its terminal outcome, including cancellation. It measures end-to-end app time, including configuration retrieval and response validation. Each new attempt starts fresh. The successful live result formats elapsed seconds in the current UI locale. Timing stays in session state outside the five-field JSON contract. The transport retains the 10-second connection limit and 90-second overall deadline.
+Processing uses an indeterminate indicator and explains that loading the model can take extra time. A monotonic stopwatch starts when the controller accepts the attempt and stops at its terminal outcome, including cancellation. It measures end-to-end app time, including configuration retrieval and response validation. Each new attempt starts fresh. The successful live result formats elapsed seconds in the current UI locale. Timing stays in session state outside the five-field JSON contract. The adapter has a 90-second overall deadline. The native transport also has a 10-second connection limit.
 
 The result shows the submitted location, localized category and priority, assigned unit, returned summary, and manual-review indicator. Unknown categories display the existing **Not Assigned** label. A result requiring review remains a successful result. The screen identifies the AI-generated routing recommendation, keeps the no-ticket disclosure and shows the existing safety guidance for high-priority live results.
 
@@ -34,3 +34,13 @@ Use an authorized test deployment, a synthetic report and a runtime token entere
 4. Check cancellation and Android Back during processing, then confirm the draft survives. Check an approved rejected credential and relevant recoverable failures. Confirm that retries are explicit and Settings recovery does not resubmit automatically. Verify different-network behaviour only with an approved test configuration.
 
 The project owner reported successful browser connectivity from the Android emulator and a laptop Apidog HTTP 200 smoke test in 17.69 seconds. Browser reachability and the earlier assistant response `OK` do not establish authenticated app access or structured classification. Android authenticated API requests, authentication rejection, structured live classification and different-network verification remain pending. Checkpoint 4.9 is planned for live evaluation and requires approval. [Live service architecture](live_service_architecture.md) · [Phase 4 handover](phase_4_handover.md)
+
+## Local Chrome verification
+
+For Open WebUI on HTTP loopback, launch Flutter Web in debug mode with a fixed origin.
+
+```powershell
+flutter run -d chrome --web-hostname localhost --web-port 5173 --dart-define=CAMPUSFIX_DEBUG_HTTP_BASE_URL=http://localhost:3000
+```
+
+In Settings, save `http://localhost:3000`, the Open WebUI model ID (for example `campusfix-ai`), and the token entered at runtime. In Report, submit a synthetic report using **Analyze Report**. If Chrome reports a CORS error, check that the preflight allows `http://localhost:5173`, `POST`, `Authorization` and `Content-Type`, and that the POST response also permits the Flutter origin. The browser client sends the explicitly supplied Bearer header and uses the browser's default same-origin cookie policy. [Open WebUI CORS settings](https://docs.openwebui.com/reference/env-configuration/#cors)
