@@ -704,7 +704,7 @@ abstract class AppLocalizations {
   /// No description provided for @notConfiguredDescription.
   ///
   /// In en, this message translates to:
-  /// **'Save a valid service URL, API token and model in Settings. Use HTTPS or the approved HTTP address in a debug build.'**
+  /// **'Save a valid service URL, API token and model in Settings. Debug builds accept HTTP or HTTPS. Profile and release builds require HTTPS.'**
   String get notConfiguredDescription;
 
   /// No description provided for @originalReportAvailable.

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show ValueListenable, kDebugMode;
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
@@ -10,7 +10,6 @@ import '../features/settings/settings_controller.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/triage/triage_controller.dart';
 import '../l10n/app_localizations.dart';
-import '../models/service_configuration.dart';
 import '../services/api_triage_service.dart';
 import '../services/preferences_service.dart';
 import '../services/service_config_repository.dart';
@@ -48,9 +47,6 @@ class _CampusFixAppState extends State<CampusFixApp> {
   late final TriageController _triage;
   late final bool _showMockAnalysis;
   late final _settings = SettingsController(preferences: widget.preferences);
-  static const _debugHttpBaseUrl = String.fromEnvironment(
-    'CAMPUSFIX_DEBUG_HTTP_BASE_URL',
-  );
   late final _repository =
       widget.serviceConfigRepository ??
       ServiceConfigRepository(
@@ -62,9 +58,6 @@ class _CampusFixAppState extends State<CampusFixApp> {
   void initState() {
     super.initState();
     final service = widget.triageService;
-    final debugBase = kDebugMode
-        ? ServiceConfigurationValidation.parseBaseUrl(_debugHttpBaseUrl).$1
-        : null;
     _showMockAnalysis = service != null && widget.showMockAnalysis;
     _triage = TriageController(
       service:
@@ -72,9 +65,6 @@ class _CampusFixAppState extends State<CampusFixApp> {
           ApiTriageService(
             repository: _repository,
             clientFactory: widget.triageClientFactory,
-            allowedDebugHttpBaseUrl: debugBase?.scheme == 'http'
-                ? debugBase.toString()
-                : null,
           ),
     );
     unawaited(_settings.initialize());

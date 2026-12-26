@@ -101,7 +101,7 @@
   "serviceNotConfigured": "Perkhidmatan Belum Dikonfigurasi",
   "aiRoutingRecommendation": "Cadangan penyaluran yang dijana oleh AI",
   "analysisElapsed": "Masa analisis: {seconds} s",
-  "notConfiguredDescription": "Simpan URL perkhidmatan, token API dan model yang sah dalam Tetapan. Gunakan HTTPS atau alamat HTTP yang diluluskan dalam binaan nyahpepijat.",
+  "notConfiguredDescription": "Simpan URL perkhidmatan, token API dan model yang sah dalam Tetapan. Binaan nyahpepijat menerima HTTP atau HTTPS. Binaan profil dan keluaran memerlukan HTTPS.",
   "originalReportAvailable": "Laporan asal anda masih boleh diedit.",
   "openSettings": "Buka Tetapan",
   "previewElectricalHigh": "Elektrik · Tinggi",

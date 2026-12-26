@@ -304,8 +304,6 @@ void main() {
     'partial',
     'corrupted',
     'secure read failure',
-    'HTTP not approved',
-    'different HTTP path',
     'non-ASCII header',
   ]) {
     test('rejects $reason before allocating a network client', () async {
@@ -320,18 +318,11 @@ void main() {
         case 'secure read failure':
           storage.credentials.beforeRead = () async =>
               throw StateError('private-marker');
-        case 'HTTP not approved':
-          await save(url: 'http://192.168.0.2');
-        case 'different HTTP path':
-          await save(url: 'http://service.example.invalid/other');
         case 'non-ASCII header':
           await save(token: 'dummy-⚡');
       }
       final service = ApiTriageService(
         repository: repository,
-        allowedDebugHttpBaseUrl: reason == 'different HTTP path'
-            ? 'http://service.example.invalid/approved/'
-            : null,
         clientFactory: () => throw StateError('Unexpected client allocation'),
       );
       await expectLater(
@@ -341,24 +332,25 @@ void main() {
     });
   }
 
-  test('permits exactly the approved HTTP base in debug', () async {
-    await save(url: 'http://service.example.invalid:8080/approved');
-    final client = _Client((request) async {
-      expect(
-        request.url.toString(),
-        'http://service.example.invalid:8080/approved/api/chat/completions',
+  test(
+    'uses the saved HTTP base in debug without an address override',
+    () async {
+      await save(url: 'http://service.example.invalid:8080/deployment');
+      final client = _Client((request) async {
+        expect(
+          request.url.toString(),
+          'http://service.example.invalid:8080/deployment/api/chat/completions',
+        );
+        return _response(_validBody);
+      });
+      final service = ApiTriageService(
+        repository: repository,
+        clientFactory: () => client,
       );
-      return _response(_validBody);
-    });
-    final service = ApiTriageService(
-      repository: repository,
-      allowedDebugHttpBaseUrl:
-          'http://SERVICE.example.invalid:8080/approved///',
-      clientFactory: () => client,
-    );
-    await service.analyze(report, language: TriageLanguage.english);
-    expect(client.sends, 1);
-  });
+      await service.analyze(report, language: TriageLanguage.english);
+      expect(client.sends, 1);
+    },
+  );
 
   for (final status in [
     302,

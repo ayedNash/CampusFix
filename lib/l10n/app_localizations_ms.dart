@@ -346,7 +346,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get notConfiguredDescription =>
-      'Simpan URL perkhidmatan, token API dan model yang sah dalam Tetapan. Gunakan HTTPS atau alamat HTTP yang diluluskan dalam binaan nyahpepijat.';
+      'Simpan URL perkhidmatan, token API dan model yang sah dalam Tetapan. Binaan nyahpepijat menerima HTTP atau HTTPS. Binaan profil dan keluaran memerlukan HTTPS.';
 
   @override
   String get originalReportAvailable => 'Laporan asal anda masih boleh diedit.';

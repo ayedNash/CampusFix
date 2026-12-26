@@ -19,6 +19,6 @@ Back from the confirmation dialog dismisses the dialog. The route reacts to exte
 
 Configuration and authentication failures prioritize Settings and editing. Connection offers retry, Settings and editing. Timeout, invalid response, service unavailability and unexpected operational errors offer retry and editing. Failure text uses typed identifiers. Test Connection is deferred and a valid saved configuration suffices for analysis.
 
-Report retains the cancellation acknowledgement. The debug preview remains gated by `kDebugMode` and uses predefined fixtures independently of the analysis route. Both flows share the presentation screens. English and Bahasa Melayu UI labels follow the current locale, and the request keeps its captured summary language.
+Report retains the cancellation acknowledgement. Sample presentation fixtures remain available for testing. English and Bahasa Melayu UI labels follow the current locale, and the request keeps its captured summary language.
 
 Workflow tests use injected HTTP responses for the live composition and controlled futures and explicit mock services for regressions. They cover long results in a narrow Dark-mode viewport with increased text scaling. Android Back is exercised through Flutter's test binding. Actual Android-to-host communication remains a separate verification step.

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_spacing.dart';
@@ -10,7 +9,6 @@ import '../../models/fault_report.dart';
 import '../../shared/widgets/app_card.dart';
 import '../../shared/widgets/app_text_field.dart';
 import '../../shared/widgets/primary_button.dart';
-import '../triage/preview/triage_preview_flow.dart';
 import '../triage/triage_analysis_flow.dart';
 import '../triage/triage_controller.dart';
 import '../triage/triage_state.dart';
@@ -49,9 +47,7 @@ class _ReportScreenState extends State<ReportScreen> {
   late final _draft = Listenable.merge([_location, _report]);
 
   bool _attemptedAnalysis = false;
-  bool _previewOpen = false;
   bool _flowOpen = false;
-  bool _submittedValidDraft = false;
 
   @override
   void dispose() {
@@ -66,7 +62,6 @@ class _ReportScreenState extends State<ReportScreen> {
       value == null || value.trim().isEmpty ? error : null;
 
   void _onEdit(String _) {
-    if (_submittedValidDraft) setState(() => _submittedValidDraft = false);
     widget.triage.reset();
   }
 
@@ -80,7 +75,6 @@ class _ReportScreenState extends State<ReportScreen> {
 
   Future<void> _analyze() async {
     if (_flowOpen ||
-        _previewOpen ||
         widget.triage.state.isLoading ||
         ModalRoute.of(context)?.isCurrent != true) {
       return;
@@ -102,7 +96,6 @@ class _ReportScreenState extends State<ReportScreen> {
     FocusScope.of(context).unfocus();
     setState(() {
       _flowOpen = true;
-      _submittedValidDraft = true;
     });
     final triage = widget.triage;
     final route = MaterialPageRoute<TriageAnalysisExit>(
@@ -151,41 +144,8 @@ class _ReportScreenState extends State<ReportScreen> {
     widget.triage.reset();
     setState(() {
       _attemptedAnalysis = false;
-      _submittedValidDraft = false;
     });
   }
-
-  Future<void> _openPreview() async {
-    if (_previewOpen ||
-        !_canPreview ||
-        ModalRoute.of(context)?.isCurrent != true) {
-      return;
-    }
-    _previewOpen = true;
-    final route = MaterialPageRoute<TriagePreviewExit>(
-      builder: (_) => const TriagePreviewFlow(),
-    );
-    final TriagePreviewExit? exit;
-    try {
-      exit = await Navigator.of(context).push(route);
-      await route.completed;
-    } finally {
-      _previewOpen = false;
-    }
-    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
-    switch (exit) {
-      case TriagePreviewExit.home:
-        widget.onHome();
-      case TriagePreviewExit.settings:
-        widget.onOpenSettings();
-      case TriagePreviewExit.newReport:
-        await _confirmClear();
-      case null:
-        break;
-    }
-  }
-
-  bool get _canPreview => kDebugMode && !_flowOpen && _submittedValidDraft;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -364,15 +324,6 @@ class _ReportScreenState extends State<ReportScreen> {
                   Semantics(
                     liveRegion: true,
                     child: Text(strings.reportAnalysisCancelled),
-                  ),
-                if (_canPreview)
-                  OutlinedButton.icon(
-                    onPressed: _openPreview,
-                    icon: const Icon(Icons.preview_outlined),
-                    label: Text(
-                      strings.openTriagePreview,
-                      textAlign: TextAlign.center,
-                    ),
                   ),
               ],
             ),

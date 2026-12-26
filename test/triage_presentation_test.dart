@@ -239,7 +239,7 @@ void main() {
     (
       TriageError.notConfigured,
       'Service Not Configured',
-      'Save a valid service URL, API token and model in Settings. Use HTTPS or the approved HTTP address in a debug build.',
+      'Save a valid service URL, API token and model in Settings. Debug builds accept HTTP or HTTPS. Profile and release builds require HTTPS.',
       ['Open Settings', 'Edit Report'],
     ),
   ]) {
