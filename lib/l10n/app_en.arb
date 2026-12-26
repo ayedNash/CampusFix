@@ -108,7 +108,7 @@
   "invalidAiResponse": "Invalid AI Response",
   "invalidAiResponseDescription": "The returned result could not be validated. No classification has been displayed.",
   "serviceNotConfigured": "Service Not Configured",
-  "notConfiguredDescription": "Save a valid service URL, API token and model in Settings. Use HTTPS or the approved HTTP address in a debug build.",
+  "notConfiguredDescription": "Save a valid service URL, API token and model in Settings. Debug builds accept HTTP or HTTPS. Profile and release builds require HTTPS.",
   "originalReportAvailable": "Your original report is still available to edit.",
   "openSettings": "Open Settings",
   "previewElectricalHigh": "Electrical · High",

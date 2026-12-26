@@ -28,13 +28,9 @@ final class ApiTriageService implements CancellableTriageService {
     required this._repository,
     ApiTimeouts timeouts = const ApiTimeouts(),
     http.Client Function()? clientFactory,
-    String? allowedDebugHttpBaseUrl,
   }) : _timeouts = timeouts,
        _createClient =
-           clientFactory ?? (() => platform.createApiClient(timeouts)),
-       _debugHttpEndpoint = kDebugMode && allowedDebugHttpBaseUrl != null
-           ? ApiEndpoints.chatCompletions(allowedDebugHttpBaseUrl)
-           : null {
+           clientFactory ?? (() => platform.createApiClient(timeouts)) {
     if (timeouts.connection <= Duration.zero ||
         timeouts.request <= Duration.zero) {
       throw ArgumentError('API timeouts must be positive');
@@ -56,7 +52,6 @@ final class ApiTriageService implements CancellableTriageService {
   final ServiceConfigRepository _repository;
   final ApiTimeouts _timeouts;
   final http.Client Function() _createClient;
-  final Uri? _debugHttpEndpoint;
 
   @override
   Future<TriageResult> analyze(
@@ -98,7 +93,8 @@ final class ApiTriageService implements CancellableTriageService {
     } on FormatException {
       throw _notConfigured;
     }
-    if ((endpoint.scheme != 'https' && endpoint != _debugHttpEndpoint) ||
+    if ((endpoint.scheme != 'https' &&
+            !(kDebugMode && endpoint.scheme == 'http')) ||
         configuration.apiToken.codeUnits.any(
           (unit) => unit < 33 || unit > 126,
         )) {

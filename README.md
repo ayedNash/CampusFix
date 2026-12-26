@@ -95,7 +95,7 @@ Use `flutter run -d chrome --web-port 5173` to keep the same Chrome origin acros
 
 ## Current status
 
-Checkpoint 4.8 uses the live Open WebUI adapter for normal Report analysis. Save a valid service configuration and select **Analyze Report** to see the validated routing recommendation and measured duration. Profile and release require HTTPS. A debug build can explicitly allow one exact HTTP base URL. See the [live workflow and Android verification procedure](docs/live_workflow_integration.md), [secure storage design](docs/secure_storage.md), and [Phase 4 handover](docs/phase_4_handover.md).
+Checkpoint 4.8 uses the live Open WebUI adapter for normal Report analysis. Save a valid service configuration and select **Analyze Report** to see the validated routing recommendation and measured duration. Profile and release require HTTPS. Debug builds accept valid HTTP base URLs saved in Settings. See the [live workflow and Android verification procedure](docs/live_workflow_integration.md), [secure storage design](docs/secure_storage.md), and [Phase 4 handover](docs/phase_4_handover.md).
 
 Phase 2, Checkpoint 2.9 restores saved language and appearance at startup and always opens Home. Settings automatically saves the selected language and appearance in Android DataStore. When preference storage fails, the app shows localized feedback and remains usable for the session.
 
@@ -103,7 +103,7 @@ Enter a service base URL such as `https://campusfix.example`, a dummy API token,
 
 **Reset Settings** asks before removing stored service configuration and restoring English and System. Report drafts survive Settings changes, Back navigation, and reset within a session. Restarting the process clears the report draft and opens Home.
 
-In a debug build, use **Open UI Preview** to choose a predefined result or error independently of live analysis. Android Back closes the preview and returns to the original report. Connection, authentication and configuration errors can open the existing Settings tab. Back from Report or Settings selects Home. The offline mock is available to explicit tests.
+Connection, authentication and configuration errors can open the existing Settings tab. Back from Report or Settings selects Home. The offline mock is available to explicit tests.
 
 Checkpoint 3.10 verifies the Phase 3 offline workflow. Analyze Report opens a dedicated route for processing, results, and typed errors. The mock uses bilingual rules and source-preserving summary templates. Results are routing suggestions and no maintenance ticket is submitted. Official maintenance unit names remain provisional. See the [completion report](docs/testing/phase_3_completion_report.md), [test results](docs/testing/phase_3_test_results.md), and [triage workflow](docs/triage_workflow.md).
 

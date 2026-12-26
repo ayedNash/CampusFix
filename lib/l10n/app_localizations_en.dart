@@ -349,7 +349,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notConfiguredDescription =>
-      'Save a valid service URL, API token and model in Settings. Use HTTPS or the approved HTTP address in a debug build.';
+      'Save a valid service URL, API token and model in Settings. Debug builds accept HTTP or HTTPS. Profile and release builds require HTTPS.';
 
   @override
   String get originalReportAvailable =>

@@ -23,4 +23,4 @@ The project owner reported successful Android emulator browser connectivity. Aut
 - Evaluate end-to-end authenticated analysis in Checkpoint 4.9 after approval. Test Connection stays disabled and is independent of that workflow.
 - Reuse the [bilingual fixtures](../test/fixtures/triage/classification_cases.json) after authorization. Compare canonical classification fields and assess summary grounding independently. The mock wrapper is not a live summary oracle.
 
-Pending decisions include token authorization and retention policy and an HTTPS endpoint for profile and release. Only a debug caller can explicitly permit one exact saved HTTP base URL. Device routing needs separate verification. Production signing and distribution are separate from the current debug-signed verification build.
+Pending decisions include token authorization and retention policy and an HTTPS endpoint for profile and release. Debug builds accept validated HTTP base URLs saved in Settings. Device routing needs separate verification. Production signing and distribution are separate from the current debug-signed verification build.
