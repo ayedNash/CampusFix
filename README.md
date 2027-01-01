@@ -66,50 +66,11 @@ For a shared Open WebUI server, connect to the tailnet and use the HTTPS URL pro
 1. Open **Settings** and enter the HTTPS base URL, your Open WebUI API token and the model ID provided by the server operator, such as `campusfix-ai`.
 2. Select **Save Settings**, then open **Report**, enter a location and description, and select **Analyze Report**. CampusFix adds `/api/chat/completions` to the base URL.
 
-Use `flutter run -d chrome --web-port 5173` to keep the same Chrome origin across launches. For Open WebUI running locally on HTTP, use the [local Chrome debug command](docs/live_workflow_integration.md#local-chrome-verification).
-
-## Project structure
-
-- `lib/app/` owns composition and the Home, Report and Settings shell.
-- `lib/models/` and `lib/core/parsing/` define validated report input, routing and structured response contracts.
-- `lib/core/prompts/` and `lib/core/network/` prepare the versioned classification prompt and non-streaming chat completion payloads.
-- `lib/services/` contains the service interface, live adapter and explicit offline mock.
-- `lib/features/` contains the controller and screens. `lib/l10n/` holds English and Bahasa Melayu resources.
-- `test/` contains unit and widget tests, reusable bilingual fixtures, and the test-only evaluator.
-
-## Development phases
-
-| Phase | Scope |
-| --- | --- |
-| 1 | Project foundation and environment verification |
-| 2 | UI/UX, Material 3 branding, navigation, and application screens |
-| 3 | Mock service, application logic, structured data models, and validation |
-| 4 | Live AI service integration, authentication, and private connectivity |
-| 5 | Testing, documentation, demonstration, and final submission |
-
 ## Security guidelines
 
 - Keep real API tokens out of source, build-time configuration, logs, screenshots, and commits. For live integration, supply the service URL and token at runtime and keep credentials local.
 - Keep local environment and secret files out of Git. Use placeholder values in any shared configuration examples.
 - Use the private network and Bearer authentication for live API requests. Validate every service response before displaying it.
-
-## Current status
-
-Checkpoint 4.8 uses the live Open WebUI adapter for normal Report analysis. Save a valid service configuration and select **Analyze Report** to see the validated routing recommendation and measured duration. Profile and release require HTTPS. Debug builds accept valid HTTP base URLs saved in Settings. See the [live workflow and Android verification procedure](docs/live_workflow_integration.md), [secure storage design](docs/secure_storage.md), and [Phase 4 handover](docs/phase_4_handover.md).
-
-Phase 2, Checkpoint 2.9 restores saved language and appearance at startup and always opens Home. Settings automatically saves the selected language and appearance in Android DataStore. When preference storage fails, the app shows localized feedback and remains usable for the session.
-
-Enter a service base URL such as `https://campusfix.example`, a dummy API token, and a model identifier in Settings. **Save Settings** validates all three fields and stores the token securely. HTTP shows an encryption warning. Reusing the saved token at a different service address requires confirmation. **Configured — Not Tested** means a complete validated configuration is available. **Test Connection** is disabled.
-
-**Reset Settings** asks before removing stored service configuration and restoring English and System. Report drafts survive Settings changes, Back navigation, and reset within a session. Restarting the process clears the report draft and opens Home.
-
-Connection, authentication and configuration errors can open the existing Settings tab. Back from Report or Settings selects Home. The offline mock is available to explicit tests.
-
-Checkpoint 3.10 verifies the Phase 3 offline workflow. Analyze Report opens a dedicated route for processing, results, and typed errors. The mock uses bilingual rules and source-preserving summary templates. Results are routing suggestions and no maintenance ticket is submitted. Official maintenance unit names remain provisional. See the [completion report](docs/testing/phase_3_completion_report.md), [test results](docs/testing/phase_3_test_results.md), and [triage workflow](docs/triage_workflow.md).
-
-The official CampusFix logo remains the original campus building and maintenance wrench from Checkpoint 2.4. Home reuses the logo and the native Android splash. The localized tagline is **Report. Review. Route.** in English and **Lapor. Semak. Salur.** in Bahasa Melayu. Find the existing masters, exports, and launcher resources in the [UI design](docs/ui_design.md).
-
-Edit matching translation keys in `lib/l10n/app_en.arb` and `lib/l10n/app_ms.arb`, then run `flutter gen-l10n` and include the generated Dart files with the change. [Project instructions](AGENTS.md) · [Architecture](docs/architecture.md) · [UI design](docs/ui_design.md)
 
 ## Verify preferences on Android
 
